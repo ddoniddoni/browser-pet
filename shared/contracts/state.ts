@@ -34,7 +34,8 @@ export interface SharedScene {
   };
   pettedAt: number;
   five?: HighFive;
-  play?: { at: number; x: number; y: number; toy?: 'mouse' };
+  // tx, ty는 마우스로 던진 공이 떨어질 중심점의 화면 비율이다.
+  play?: { at: number; x: number; y: number; toy?: 'mouse'; tx?: number; ty?: number };
 }
 
 interface Receipt {
@@ -145,8 +146,10 @@ export function isSharedScene(value: unknown, version: 1 | 2 | 3 | 4): value is 
     const play = value.play;
     if (version === 1 || !isRecord(play)) return false;
     const mouse = version === 4 && play.toy === 'mouse';
-    if (Object.keys(play).length !== (mouse ? 4 : 3) ||
-      !isCounter(play.at) || !isUnitCoordinate(play.x) || !isUnitCoordinate(play.y)) return false;
+    const aimed = version === 4 && !mouse && Object.hasOwn(play, 'tx');
+    if (Object.keys(play).length !== 3 + Number(mouse) + 2 * Number(aimed) ||
+      !isCounter(play.at) || !isUnitCoordinate(play.x) || !isUnitCoordinate(play.y) ||
+      (aimed && (!isUnitCoordinate(play.tx) || !isUnitCoordinate(play.ty)))) return false;
   }
   const anchor = value.anchor;
   if (!isRecord(anchor)) return false;

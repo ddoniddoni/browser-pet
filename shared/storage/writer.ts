@@ -225,7 +225,9 @@ export function createStateWriter(storage: LocalState) {
           const at = Date.now();
           const scene = getSharedScene(stored);
           const { x, y } = command.payload;
-          base = remember({ ...stored, scene: { anchor: scene.anchor, pettedAt: scene.pettedAt, play: { x, y, at, ...(mouse && { toy: 'mouse' as const }) } } },
+          const aim = command.type === 'SCENE_PLAY' && command.payload.tx !== undefined && command.payload.ty !== undefined
+            ? { tx: command.payload.tx, ty: command.payload.ty } : undefined;
+          base = remember({ ...stored, scene: { anchor: scene.anchor, pettedAt: scene.pettedAt, play: { x, y, at, ...(mouse && { toy: 'mouse' as const }), ...aim } } },
             mouse ? 'mouse' : 'ball', at);
           break;
         }

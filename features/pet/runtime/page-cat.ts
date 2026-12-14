@@ -23,7 +23,8 @@ import { wishNews, wishText } from '../../../shared/contracts/wishes';
 import { noteBeat } from '../core/mischief';
 import { createMischief } from '../rendering/mischief';
 import { mouseFrame, mouseDuration } from '../core/mouse-game';
-import { ballFrame, playDuration } from '../core/ball-game';
+import { ballFrame } from '../core/ball-game';
+import { createBallAim } from '../rendering/ball-aim';
 import type { Facing } from '../core/patrol';
 import { dragPosition, fitToViewport, roamingArea, type Point, type Viewport } from '../core/interaction';
 import { habitMs, pinnedHabitAt } from '../core/habit-clock';
@@ -78,6 +79,15 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   const mischiefLayer = document.createElement('div');
   container.before(mischiefLayer);
   const mischief = createMischief(mischiefLayer);
+  // 마우스로 던질 공은 펫 상자 밖의 층에 내려놓아야 펫과 함께 움직이지 않는다.
+  const toyLayer = document.createElement('div');
+  toyLayer.className = 'pet-aim-layer';
+  container.before(toyLayer);
+  let aiming = false;
+  const ballAim = createBallAim(toyLayer, {
+    onThrow: target => { aiming = false; void throwBall(target); },
+    onCancel: () => { aiming = false; button.focus({ preventScroll: true }); render(); },
+  });
   let mischiefShown = false;
   // 모험을 떠날 때와 돌아왔을 때 한 번씩만 말한다.
   let adventureCue = '';
@@ -192,7 +202,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     const pinned = scene.anchor.kind === 'pin';
     const five = menu.hidden && !displayedDrag ? activeFive(scene.five, state.pet.speciesId, now) : undefined;
     // 메뉴에서 놀이로 넘어가도 손을 거둘 때까지 같은 산책 지점을 유지한다.
-    const interacting = focused || pressed || !menu.hidden || !!five || (!!alarm && overAlarm);
+    const interacting = focused || pressed || aiming || !menu.hidden || !!five || (!!alarm && overAlarm);
     const systemPausesPath = !!scene.anchor.path && motion.matches && state.settings.reduceMotion === 'system';
     // OS 설정은 저장소 변경을 일으키지 않는다. 응답을 기다리는 동안에도 같은 프레임을 보인다.
     if (systemPausesPath && !scene.anchor.clock?.hold) systemHoldAt ??= lastPatrolFrame ?? now;
@@ -258,7 +268,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       sprite.style.width = sprite.style.height = (2 * game.radius) + 'px';
       sprite.style.transform = `translate(${prop.x - point.x - game.radius}px, ${prop.y - point.y - game.radius}px)` +
         (isMouse && !clay ? ` scaleX(${game.mouseFacing})` : '');
-      next = play.at + (isMouse ? mouseDuration : playDuration);
+      next = 'until' in game ? game.until : play.at + mouseDuration;
     }
 
     if (five) {
@@ -639,8 +649,32 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   }, { signal });
   controls.touch.addEventListener('click', event => { if (event.isTrusted) void hitFive(); }, { signal });
   let tossing = false;
+  async function throwBall(target: Point | null) {
+    if (signal.aborted || document.hidden || tossing) { render(); return; }
+    tossing = true;
+    try {
+      const aim = target && { tx: fraction(target.x, viewport.width, .5), ty: fraction(target.y, viewport.height, .5) };
+      if (await command({ type: 'SCENE_PLAY', payload: { ...asRatio(position), ...aim } }) && !signal.aborted)
+        controls.announcement.textContent = getPetDefinition(state.pet.speciesId).play === 'fetch' ? t('fetchAnnounce') : t('batAnnounce');
+    } finally {
+      tossing = false;
+      render();
+    }
+  }
   async function playToy(event: MouseEvent, mouse: boolean) {
     if (!event.isTrusted || signal.aborted || document.hidden || menu.hidden || tossing) return;
+    // 마우스로 누르면 공을 내려놓고 끌어서 던지게 한다. 키보드와 동작 줄이기는 바로 던진다.
+    const reduced = motion.matches || state.settings.reduceMotion === 'always';
+    if (!mouse && event.detail !== 0 && !reduced) {
+      closeMenu(false);
+      aiming = true;
+      const size = viewport.size;
+      const front = direction === 1 ? position.x + size * 1.1 : position.x - size * .1;
+      ballAim.start({ x: front, y: position.y + size * .78 }, size * .11, viewport);
+      controls.announcement.textContent = t('aimBall');
+      render();
+      return;
+    }
     tossing = true;
     try {
       const location = asRatio(position);
@@ -795,6 +829,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       unschedule();
       speech.hide();
       mischiefLayer.remove();
+      ballAim.stop();
+      toyLayer.remove();
       figure?.dispose();
       imageFigure?.dispose();
       root?.unmount();

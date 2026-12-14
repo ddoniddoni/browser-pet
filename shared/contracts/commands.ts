@@ -22,7 +22,7 @@ export type SceneAction =
   | { type: 'SCENE_FIVE_READY'; payload: { x: number; y: number; facing: -1 | 1; speciesId: string } }
   | { type: 'SCENE_FIVE_HIT' | 'SCENE_FIVE_CANCEL'; payload: { token: string } }
   | { type: 'SCENE_MOUSE'; payload: { x: number; y: number; speciesId: string } }
-  | { type: 'SCENE_PLAY'; payload: { x: number; y: number } }
+  | { type: 'SCENE_PLAY'; payload: { x: number; y: number; tx?: number; ty?: number } }
   | { type: 'SCENE_PIN'; payload: { x: number; y: number } }
   | { type: 'SCENE_HOLD'; payload: { anchorAt:number; at:number } }
   | { type: 'SCENE_UNHOLD'; payload: { token:string } }
@@ -270,7 +270,13 @@ export function parseCommand(message: Record<string, unknown>, source: ReturnTyp
       case 'SCENE_MOUSE':
         if (fields !== 3 || !isPetSpeciesId(payload.speciesId) || !isUnitCoordinate(payload.x) || !isUnitCoordinate(payload.y)) return invalid();
         return { type, expectedPetId, requestId, payload: { x: payload.x, y: payload.y, speciesId: payload.speciesId } };
-      case 'SCENE_PLAY':
+      case 'SCENE_PLAY': {
+        const { x, y, tx, ty } = payload;
+        const aimed = fields === 4;
+        if ((fields !== 2 && !aimed) || !isUnitCoordinate(x) || !isUnitCoordinate(y) ||
+          (aimed && (!isUnitCoordinate(tx) || !isUnitCoordinate(ty)))) return invalid();
+        return { type, expectedPetId, requestId, payload: { x, y, ...(aimed && { tx: tx as number, ty: ty as number }) } };
+      }
       case 'SCENE_PIN':
         if (fields !== 2 || !isUnitCoordinate(payload.x) || !isUnitCoordinate(payload.y)) return invalid();
         return { type, expectedPetId, requestId, payload: { x: payload.x, y: payload.y } };

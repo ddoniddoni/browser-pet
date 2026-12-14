@@ -2195,5 +2195,11 @@
   },
   "souvenirSnowButton": {
     "message": "눈사람 단추"
+  },
+  "aimBall": {
+    "message": "공을 끌어서 던지세요. Enter로 바로 던지고 Esc로 내려놓아요."
+  },
+  "aimHint": {
+    "message": "끌어서 휙!"
   }
 }
