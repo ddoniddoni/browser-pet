@@ -22,6 +22,7 @@ import { MemoryAlbumPage } from './MemoryAlbum';
 import { CarePanel } from './CarePanel';
 import { AdventurePanel } from './AdventurePanel';
 import { HatPanel } from './HatPanel';
+import { DiaryPanel } from './DiaryPanel';
 import { CurrentPageStatus } from './CurrentPageStatus';
 import { FirstMeeting } from './FirstMeeting';
 import { PopupHeader } from './PopupHeader';
@@ -94,7 +95,10 @@ export default function App() {
             pet={portrait} still={state.settings.reduceMotion === 'always'}/>}
         </div>
         <NotebookTabs key={'notebook:' + base.pet.id} label={t('notebookTabs')} tabs={[
-          { id: 'care', label: t('tabCare'), panel: <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} /> },
+          { id: 'care', label: t('tabCare'), panel: <>
+            <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} />
+            <DiaryPanel key={'diary:' + base.pet.id} state={base} />
+          </> },
           { id: 'adventure', label: t('tabAdventure'), panel: <AdventurePanel key={'adventure:' + base.pet.id} base={base} friend={friend} /> },
           { id: 'hats', label: t('tabHats'), panel: <HatPanel key={'hats:' + base.pet.id} base={base} friend={friend} /> },
           ...(center && pending === null ? [{ id: 'walk', label: t('tabWalk'),

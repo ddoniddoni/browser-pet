@@ -2340,5 +2340,110 @@
         "content": "$1"
       }
     }
+  },
+  "diaryTitle": {
+    "message": "屋根裏日記"
+  },
+  "diaryToday": {
+    "message": "今日"
+  },
+  "diaryPrev": {
+    "message": "前のページ"
+  },
+  "diaryNext": {
+    "message": "次のページ"
+  },
+  "diaryEmpty": {
+    "message": "今日のページはまだ白紙です。なでたり遊んだりすると、友だちがここに書きとめます。"
+  },
+  "diaryPet": {
+    "message": "$value$回なでてもらった。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryFeed": {
+    "message": "ごはんを$value$回食べた。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryPlay": {
+    "message": "ボールとぜんまいネズミで$value$回遊んだ。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHighFive": {
+    "message": "ハイタッチを$value$回した。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWalk": {
+    "message": "描いてもらった道を$value$回散歩した。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryTrip": {
+    "message": "$value$から記念品を持って帰ってきた。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHat": {
+    "message": "ぼうしの箱を開けたら$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWishes": {
+    "message": "今日のお願いを全部かなえた。$value$日連続。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryMood": {
+    "message": "その日のスタンプ: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryCozy": {
+    "message": "ぽかぽか"
+  },
+  "diaryBusy": {
+    "message": "にぎやか"
+  },
+  "diaryFestive": {
+    "message": "わくわく"
+  },
+  "diaryEndCozy": {
+    "message": "静かでぽかぽかの一日だった。"
+  },
+  "diaryEndBusy": {
+    "message": "あれこれ忙しい一日だった。"
+  },
+  "diaryEndFestive": {
+    "message": "本当にわくわくする一日だった!"
   }
 }

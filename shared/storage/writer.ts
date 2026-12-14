@@ -11,6 +11,7 @@ import { accessoryLevel, cushionLevel, levelOf } from '../contracts/levels';
 import { countWish, type WishKind } from '../contracts/wishes';
 import { hasReturned, maxSouvenirCount, startAdventure, trips } from '../contracts/adventure';
 import { closetOf, drawHat, grantTicket, wearHat } from '../contracts/hats';
+import { writeDiary } from '../contracts/diary';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -477,12 +478,15 @@ export function createStateWriter(storage: LocalState) {
     }
     base = routedRoot && routedId ? mergeCompanion(routedRoot, base, routedId) : syncCompanion(adoptCompanions(base));
     const wish = wishKindOf(command, careReward);
+    let actor: CompanionId | undefined;
     if (wish) {
       const walker = command.type === 'START_DRAWN_WALK' ? command.payload.speciesId
         : command.type === 'START_SAVED_WALKS' ? atticFor(base).center : null;
-      const actor = routedId ?? walker ?? base.pet.speciesId as CompanionId;
+      actor = routedId ?? walker ?? base.pet.speciesId as CompanionId;
       base = countWish(base, wish, actor, Date.now()).state;
     }
+    // 프로필을 통째로 바꾸는 초기화와 복원은 일기에 적지 않는다.
+    if (!replacing && !('ok' in stored)) base = writeDiary(routedRoot ?? stored, base, { wish, actor }, Date.now());
     if (!base.settings.enabled && base.companions) {
       base = projectSelected(mapCompanions(base, c => c.scene.five ? {
         ...c, scene: { anchor: c.scene.anchor, pettedAt: c.scene.pettedAt },

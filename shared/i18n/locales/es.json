@@ -2340,5 +2340,110 @@
         "content": "$1"
       }
     }
+  },
+  "diaryTitle": {
+    "message": "Diario del desván"
+  },
+  "diaryToday": {
+    "message": "Hoy"
+  },
+  "diaryPrev": {
+    "message": "Página anterior"
+  },
+  "diaryNext": {
+    "message": "Página siguiente"
+  },
+  "diaryEmpty": {
+    "message": "La página de hoy sigue en blanco. Acaricia o juega con tus amigos y lo anotarán aquí."
+  },
+  "diaryPet": {
+    "message": "Recibió $value$ caricias.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryFeed": {
+    "message": "Comió $value$ veces.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryPlay": {
+    "message": "Jugó $value$ veces con la pelota y el ratón de cuerda.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHighFive": {
+    "message": "Chocó los cinco $value$ veces.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWalk": {
+    "message": "Paseó $value$ veces por un camino dibujado.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryTrip": {
+    "message": "Volvió de $value$ con un recuerdo.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHat": {
+    "message": "Abrimos una caja de gorros: ¡$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWishes": {
+    "message": "Cumplimos todos los deseos del día. $value$ días seguidos.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryMood": {
+    "message": "Sello del día: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryCozy": {
+    "message": "Tranquilo"
+  },
+  "diaryBusy": {
+    "message": "Ajetreado"
+  },
+  "diaryFestive": {
+    "message": "Alegre"
+  },
+  "diaryEndCozy": {
+    "message": "Fue un día tranquilo y acogedor."
+  },
+  "diaryEndBusy": {
+    "message": "Fue un día ocupado con muchas cositas."
+  },
+  "diaryEndFestive": {
+    "message": "¡Qué día tan alegre!"
   }
 }
