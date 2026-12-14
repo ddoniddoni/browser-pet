@@ -1902,5 +1902,78 @@
         "content": "$1"
       }
     }
+  },
+  "wishTitle": {
+    "message": "Today's wishes"
+  },
+  "wishPet": {
+    "message": "Pet 3 times"
+  },
+  "wishFeed": {
+    "message": "Feed twice"
+  },
+  "wishPlay": {
+    "message": "Play with the ball or wind-up mouse"
+  },
+  "wishHighFive": {
+    "message": "Give a high five"
+  },
+  "wishWalk": {
+    "message": "Walk a drawn path"
+  },
+  "wishStreak": {
+    "message": "$value$-day streak",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishDoneMark": {
+    "message": "Done"
+  },
+  "wishAllDone": {
+    "message": "You granted every wish today. New wishes arrive tomorrow."
+  },
+  "wishBonusNote": {
+    "message": "Grant all three and the friend with you for the last one gets $value$ bonus XP. Every 7-day streak doubles it.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishFulfilled": {
+    "message": "Wish granted: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishBonus": {
+    "message": "All of today's wishes granted! +$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "speechWishOne": {
+    "message": "Thanks for granting my wish!"
+  },
+  "speechWishAll": {
+    "message": "Every wish came true today! +$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishHintPage": {
+    "message": "For play and high fives, click one of the three original friends on a web page to open its menu."
+  },
+  "wishHintWalk": {
+    "message": "Start walks from the Walks tab."
   }
 }

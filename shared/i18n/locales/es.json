@@ -1902,5 +1902,78 @@
         "content": "$1"
       }
     }
+  },
+  "wishTitle": {
+    "message": "Deseos de hoy"
+  },
+  "wishPet": {
+    "message": "Acariciar 3 veces"
+  },
+  "wishFeed": {
+    "message": "Dar de comer 2 veces"
+  },
+  "wishPlay": {
+    "message": "Jugar con la pelota o el ratón de cuerda"
+  },
+  "wishHighFive": {
+    "message": "Chocar los cinco"
+  },
+  "wishWalk": {
+    "message": "Pasear por un camino dibujado"
+  },
+  "wishStreak": {
+    "message": "Racha de $value$ días",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishDoneMark": {
+    "message": "Hecho"
+  },
+  "wishAllDone": {
+    "message": "Cumpliste todos los deseos de hoy. Mañana llegan deseos nuevos."
+  },
+  "wishBonusNote": {
+    "message": "Cumple los tres y el amigo del último deseo recibe $value$ XP extra. Cada racha de 7 días lo duplica.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishFulfilled": {
+    "message": "Deseo cumplido: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishBonus": {
+    "message": "¡Todos los deseos de hoy cumplidos! ¡+$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "speechWishOne": {
+    "message": "¡Gracias por cumplir mi deseo!"
+  },
+  "speechWishAll": {
+    "message": "¡Hoy se cumplieron todos mis deseos! ¡+$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishHintPage": {
+    "message": "Para jugar y chocar los cinco, haz clic en uno de los tres amigos originales en una página web y abre su menú."
+  },
+  "wishHintWalk": {
+    "message": "Los paseos empiezan en la pestaña Paseos."
   }
 }

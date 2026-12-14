@@ -4,6 +4,7 @@ import { adoptCompanions, validCompanions, type Companions } from './companions'
 import { validAgenda, type Agenda } from './agenda';
 import type { HighFive } from './high-five';
 import { validRooms, type PetRooms } from './room';
+import { validWishDiary, type WishDiary } from './wishes';
 import { validAlbum, validPortrait, type MemoryCard, type Portrait } from './keepsakes';
 import { t } from '../i18n';
 import { defaultPetName, defaultSpeciesId, getPetDefinition, isLegacySpeciesId, legacyStartingCare, petDefinitions } from '../../features/pet/definitions/species';
@@ -79,6 +80,7 @@ export interface PetState extends ProfileState {
   timer?: StudyTimer;
   memories?: MemoryCard[];
   rooms?: PetRooms;
+  wishes?: WishDiary;
   focusPortrait?: Portrait;
   schemaVersion: 4;
   care: CareState;
@@ -223,9 +225,11 @@ function validState(value: unknown, version: 1 | 2 | 3 | 4) {
   if (hasAgenda && (version !== 4 || !validAgenda(value.agenda))) return false;
   const hasRooms = Object.hasOwn(value, 'rooms');
   if (hasRooms && (version !== 4 || !validRooms(value.rooms, memories))) return false;
+  const hasWishes = Object.hasOwn(value, 'wishes');
+  if (hasWishes && (version !== 4 || !validWishDiary(value.wishes))) return false;
   if (hasPortrait && (version !== 4 || !isStudyTimer(value.timer) || value.timer.mode !== 'focus' ||
       value.timer.minutes < 25 || !validPortrait(value.focusPortrait))) return false;
-  if (Object.keys(value).length !== 5 + Number(firstPet) + Number(hasAttic) + Number(hasImagePets) + Number(hasCompanions) + Number(hasAgenda) + Number(hasRooms) + Number(hasAlbum) + Number(hasPortrait) + Number(hasTimer) + Number(hasScene) + Number(version !== 1) + Number(version >= 3) ||
+  if (Object.keys(value).length !== 5 + Number(firstPet) + Number(hasAttic) + Number(hasImagePets) + Number(hasCompanions) + Number(hasAgenda) + Number(hasRooms) + Number(hasWishes) + Number(hasAlbum) + Number(hasPortrait) + Number(hasTimer) + Number(hasScene) + Number(version !== 1) + Number(version >= 3) ||
     (hasScene && !isSharedScene(value.scene, version)) || (version !== 1 && !isCareState(value.care))) return false;
   const { pet, settings, recentRequests, revision } = value;
   if (!isRecord(pet) || Object.keys(pet).length !== 4 || !isId(pet.id) ||
