@@ -2664,5 +2664,152 @@
         "content": "$1"
       }
     }
+  },
+  "badgeTitle": {
+    "message": "배지"
+  },
+  "badgeCount": {
+    "message": "모은 배지 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeEarned": {
+    "message": "새 배지: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeNew": {
+    "message": "새로"
+  },
+  "badgeOn": {
+    "message": "$value$에 받음",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeLocked": {
+    "message": "아직 받지 못한 배지"
+  },
+  "speechBadge": {
+    "message": "배지를 받았어! 팝업 앨범에서 봐 줘."
+  },
+  "badgeFirstPet": {
+    "message": "첫 쓰다듬기"
+  },
+  "badgeFirstPetHint": {
+    "message": "쓰다듬기 1번"
+  },
+  "badgePetMaster": {
+    "message": "쓰다듬기 장인"
+  },
+  "badgePetMasterHint": {
+    "message": "쓰다듬기 100번"
+  },
+  "badgeChef": {
+    "message": "단골 요리사"
+  },
+  "badgeChefHint": {
+    "message": "먹이 주기 50번"
+  },
+  "badgePlaymate": {
+    "message": "공놀이 친구"
+  },
+  "badgePlaymateHint": {
+    "message": "공이나 태엽 쥐로 30번 놀기"
+  },
+  "badgeHighFive": {
+    "message": "하이파이브 달인"
+  },
+  "badgeHighFiveHint": {
+    "message": "하이파이브 20번"
+  },
+  "badgePathPainter": {
+    "message": "산책길 화가"
+  },
+  "badgePathPainterHint": {
+    "message": "그린 길로 10번 산책"
+  },
+  "badgeWishWeek": {
+    "message": "소원 일주일"
+  },
+  "badgeWishWeekHint": {
+    "message": "오늘의 소원 7일 연속"
+  },
+  "badgeFirstTrip": {
+    "message": "첫 모험"
+  },
+  "badgeFirstTripHint": {
+    "message": "모험 기념품 1개"
+  },
+  "badgeWorldTour": {
+    "message": "모험지 완주"
+  },
+  "badgeWorldTourHint": {
+    "message": "여덟 곳의 기념품 모두"
+  },
+  "badgeFirstHat": {
+    "message": "첫 모자"
+  },
+  "badgeFirstHatHint": {
+    "message": "모자 1개"
+  },
+  "badgeLegend": {
+    "message": "전설을 만나다"
+  },
+  "badgeLegendHint": {
+    "message": "전설 모자 1개"
+  },
+  "badgeHatCollector": {
+    "message": "모자 수집가"
+  },
+  "badgeHatCollectorHint": {
+    "message": "뽑기 모자 10종 모두"
+  },
+  "badgeGreenThumb": {
+    "message": "초록 손"
+  },
+  "badgeGreenThumbHint": {
+    "message": "화분 1번 거두기"
+  },
+  "badgeFlorist": {
+    "message": "꽃집 주인"
+  },
+  "badgeFloristHint": {
+    "message": "씨앗 네 가지 모두 거두기"
+  },
+  "badgeTopLevel": {
+    "message": "최고 레벨"
+  },
+  "badgeTopLevelHint": {
+    "message": "친구 하나를 Lv.5까지"
+  },
+  "badgeDiarist": {
+    "message": "일기 한 주"
+  },
+  "badgeDiaristHint": {
+    "message": "일기 7장"
+  },
+  "badgeLuckyYear": {
+    "message": "복 가득한 해"
+  },
+  "badgeLuckyYearHint": {
+    "message": "한 해 복주머니 7개"
+  },
+  "badgeFocusFriend": {
+    "message": "집중 친구"
+  },
+  "badgeFocusFriendHint": {
+    "message": "25분 이상 집중 타이머 끝내기"
+  },
+  "badgeClose": {
+    "message": "배지 알림 닫기"
   }
 }

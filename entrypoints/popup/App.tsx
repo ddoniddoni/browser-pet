@@ -24,6 +24,7 @@ import { AdventurePanel } from './AdventurePanel';
 import { HatPanel } from './HatPanel';
 import { DiaryPanel } from './DiaryPanel';
 import { NewYearCard } from './NewYearCard';
+import { BadgeBoard, BadgeNews } from './BadgeBoard';
 import { CurrentPageStatus } from './CurrentPageStatus';
 import { FirstMeeting } from './FirstMeeting';
 import { PopupHeader } from './PopupHeader';
@@ -95,6 +96,7 @@ export default function App() {
           {portrait && <PhotoBooth key={JSON.stringify([state.pet.id,portrait.speciesId,portrait.name,portrait.scarf,portrait.outfit])}
             pet={portrait} still={state.settings.reduceMotion === 'always'}/>}
         </div>
+        <BadgeNews key={'badge-news:' + base.pet.id} state={base} />
         <NotebookTabs key={'notebook:' + base.pet.id} label={t('notebookTabs')} tabs={[
           { id: 'care', label: t('tabCare'), panel: <>
             <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} />
@@ -105,8 +107,11 @@ export default function App() {
           { id: 'hats', label: t('tabHats'), panel: <HatPanel key={'hats:' + base.pet.id} base={base} friend={friend} /> },
           ...(center && pending === null ? [{ id: 'walk', label: t('tabWalk'),
             panel: <WalkPathPage key={'walk:' + base.pet.id} state={friend} friend={center} order={attic.order} /> }] : []),
-          ...(isPetSpeciesId(friend.pet.speciesId) ? [{ id: 'album', label: t('tabAlbum'),
-            panel: <MemoryAlbumPage cards={cards} decor={decor} picture={friend.rooms?.[friend.pet.speciesId]?.picture ?? null} /> }] : []),
+          { id: 'album', label: t('tabAlbum'), panel: <>
+            {isPetSpeciesId(friend.pet.speciesId) &&
+              <MemoryAlbumPage cards={cards} decor={decor} picture={friend.rooms?.[friend.pet.speciesId]?.picture ?? null} />}
+            <BadgeBoard key={'badges:' + base.pet.id} state={base} />
+          </> },
           { id: 'friends', label: t('tabFriends'), panel: <div className="pet-edit" data-page>
             <ImagePets key={'images-' + state.pet.id} state={state} compact />
             <FriendRoster key={'species-' + state.pet.id} state={state} compact />

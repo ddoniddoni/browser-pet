@@ -2664,5 +2664,152 @@
         "content": "$1"
       }
     }
+  },
+  "badgeTitle": {
+    "message": "Badges"
+  },
+  "badgeCount": {
+    "message": "Badges earned $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeEarned": {
+    "message": "New badge: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeNew": {
+    "message": "New"
+  },
+  "badgeOn": {
+    "message": "Earned $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeLocked": {
+    "message": "Not earned yet"
+  },
+  "speechBadge": {
+    "message": "I got a badge! Check the album in the popup."
+  },
+  "badgeFirstPet": {
+    "message": "First pat"
+  },
+  "badgeFirstPetHint": {
+    "message": "Pet once"
+  },
+  "badgePetMaster": {
+    "message": "Petting pro"
+  },
+  "badgePetMasterHint": {
+    "message": "Pet 100 times"
+  },
+  "badgeChef": {
+    "message": "House chef"
+  },
+  "badgeChefHint": {
+    "message": "Feed 50 times"
+  },
+  "badgePlaymate": {
+    "message": "Playmate"
+  },
+  "badgePlaymateHint": {
+    "message": "Play with the ball or wind-up mouse 30 times"
+  },
+  "badgeHighFive": {
+    "message": "High-five hero"
+  },
+  "badgeHighFiveHint": {
+    "message": "High five 20 times"
+  },
+  "badgePathPainter": {
+    "message": "Path painter"
+  },
+  "badgePathPainterHint": {
+    "message": "Walk a drawn path 10 times"
+  },
+  "badgeWishWeek": {
+    "message": "Week of wishes"
+  },
+  "badgeWishWeekHint": {
+    "message": "Grant all wishes 7 days in a row"
+  },
+  "badgeFirstTrip": {
+    "message": "First trip"
+  },
+  "badgeFirstTripHint": {
+    "message": "Bring home 1 souvenir"
+  },
+  "badgeWorldTour": {
+    "message": "World tour"
+  },
+  "badgeWorldTourHint": {
+    "message": "Souvenirs from all eight places"
+  },
+  "badgeFirstHat": {
+    "message": "First hat"
+  },
+  "badgeFirstHatHint": {
+    "message": "Get 1 hat"
+  },
+  "badgeLegend": {
+    "message": "Met a legend"
+  },
+  "badgeLegendHint": {
+    "message": "Get a legendary hat"
+  },
+  "badgeHatCollector": {
+    "message": "Hat collector"
+  },
+  "badgeHatCollectorHint": {
+    "message": "All 10 draw hats"
+  },
+  "badgeGreenThumb": {
+    "message": "Green thumb"
+  },
+  "badgeGreenThumbHint": {
+    "message": "Harvest the pot once"
+  },
+  "badgeFlorist": {
+    "message": "Florist"
+  },
+  "badgeFloristHint": {
+    "message": "Harvest all four seeds"
+  },
+  "badgeTopLevel": {
+    "message": "Top level"
+  },
+  "badgeTopLevelHint": {
+    "message": "Raise a friend to Lv.5"
+  },
+  "badgeDiarist": {
+    "message": "Diary week"
+  },
+  "badgeDiaristHint": {
+    "message": "7 diary pages"
+  },
+  "badgeLuckyYear": {
+    "message": "Lucky year"
+  },
+  "badgeLuckyYearHint": {
+    "message": "Open 7 pouches in one New Year week"
+  },
+  "badgeFocusFriend": {
+    "message": "Focus friend"
+  },
+  "badgeFocusFriendHint": {
+    "message": "Finish a focus timer of 25+ minutes"
+  },
+  "badgeClose": {
+    "message": "Dismiss badge notice"
   }
 }

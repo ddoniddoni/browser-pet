@@ -2664,5 +2664,152 @@
         "content": "$1"
       }
     }
+  },
+  "badgeTitle": {
+    "message": "Insignias"
+  },
+  "badgeCount": {
+    "message": "Insignias $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeEarned": {
+    "message": "¡Nueva insignia: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeNew": {
+    "message": "Nueva"
+  },
+  "badgeOn": {
+    "message": "Obtenida el $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeLocked": {
+    "message": "Aún no obtenida"
+  },
+  "speechBadge": {
+    "message": "¡Gané una insignia! Mírala en el álbum del menú."
+  },
+  "badgeFirstPet": {
+    "message": "Primera caricia"
+  },
+  "badgeFirstPetHint": {
+    "message": "Acariciar 1 vez"
+  },
+  "badgePetMaster": {
+    "message": "Experto en caricias"
+  },
+  "badgePetMasterHint": {
+    "message": "Acariciar 100 veces"
+  },
+  "badgeChef": {
+    "message": "Chef de la casa"
+  },
+  "badgeChefHint": {
+    "message": "Dar de comer 50 veces"
+  },
+  "badgePlaymate": {
+    "message": "Compañero de juegos"
+  },
+  "badgePlaymateHint": {
+    "message": "Jugar 30 veces con la pelota o el ratón"
+  },
+  "badgeHighFive": {
+    "message": "Maestro del choca esos cinco"
+  },
+  "badgeHighFiveHint": {
+    "message": "Chocar los cinco 20 veces"
+  },
+  "badgePathPainter": {
+    "message": "Pintor de caminos"
+  },
+  "badgePathPainterHint": {
+    "message": "Pasear 10 veces por un camino dibujado"
+  },
+  "badgeWishWeek": {
+    "message": "Semana de deseos"
+  },
+  "badgeWishWeekHint": {
+    "message": "Cumplir los deseos 7 días seguidos"
+  },
+  "badgeFirstTrip": {
+    "message": "Primera aventura"
+  },
+  "badgeFirstTripHint": {
+    "message": "Traer 1 recuerdo"
+  },
+  "badgeWorldTour": {
+    "message": "Vuelta al mundo"
+  },
+  "badgeWorldTourHint": {
+    "message": "Recuerdos de los ocho lugares"
+  },
+  "badgeFirstHat": {
+    "message": "Primer gorro"
+  },
+  "badgeFirstHatHint": {
+    "message": "Conseguir 1 gorro"
+  },
+  "badgeLegend": {
+    "message": "Encuentro legendario"
+  },
+  "badgeLegendHint": {
+    "message": "Conseguir un gorro legendario"
+  },
+  "badgeHatCollector": {
+    "message": "Coleccionista de gorros"
+  },
+  "badgeHatCollectorHint": {
+    "message": "Los 10 gorros del sorteo"
+  },
+  "badgeGreenThumb": {
+    "message": "Mano verde"
+  },
+  "badgeGreenThumbHint": {
+    "message": "Cosechar la maceta 1 vez"
+  },
+  "badgeFlorist": {
+    "message": "Florista"
+  },
+  "badgeFloristHint": {
+    "message": "Cosechar las cuatro semillas"
+  },
+  "badgeTopLevel": {
+    "message": "Nivel máximo"
+  },
+  "badgeTopLevelHint": {
+    "message": "Subir a un amigo al Nv. 5"
+  },
+  "badgeDiarist": {
+    "message": "Semana de diario"
+  },
+  "badgeDiaristHint": {
+    "message": "7 páginas de diario"
+  },
+  "badgeLuckyYear": {
+    "message": "Año de suerte"
+  },
+  "badgeLuckyYearHint": {
+    "message": "Abrir 7 bolsitas en un Año Nuevo"
+  },
+  "badgeFocusFriend": {
+    "message": "Amigo de enfoque"
+  },
+  "badgeFocusFriendHint": {
+    "message": "Terminar un temporizador de 25+ minutos"
+  },
+  "badgeClose": {
+    "message": "Cerrar aviso de insignia"
   }
 }

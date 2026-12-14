@@ -1,0 +1,39 @@
+/* 앨범 탭의 배지판. 코르크 판에 메달을 세 줄로 꽂아 둔다. */
+.badge-board { margin-top: 12px; padding: 9px 10px 10px; border: 1px solid #e3cfbd; border-radius: 8px; background: #fbf4ea; }
+.badge-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.badge-head h3 { margin: 0; color: #5d4540; font-size: 13px; }
+.badge-head span { color: var(--muted); font-size: 12px; }
+.badge-board ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.badge-board li {
+  position: relative; display: grid; justify-items: center; align-content: start; gap: 1px;
+  padding: 6px 4px 7px; border-radius: 7px; background: #fffaf2; box-shadow: inset 0 0 0 1px #ecdccc;
+  text-align: center;
+}
+.badge-board li[data-earned=false] { background: #f6efe6; }
+.badge-art { width: 40px; height: 40px; }
+.badge-board strong { color: #4d3a34; font-size: 11.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.badge-board li[data-earned=false] strong { color: #7d6a60; }
+.badge-board small { color: var(--muted); font-size: 10.5px; line-height: 1.25; overflow-wrap: anywhere; }
+.badge-board time { margin-top: 2px; color: #79465a; font-size: 10.5px; font-weight: 600; }
+.badge-progress { display: grid; justify-items: center; gap: 2px; margin-top: 2px; color: #8a6a55; font-size: 10.5px; font-variant-numeric: tabular-nums; }
+.badge-progress meter { width: 56px; height: 5px; }
+.badge-new {
+  position: absolute; top: 4px; inset-inline-end: 4px; padding: 1px 5px; border-radius: 999px;
+  background: #c8463e; color: #fff; font-size: 9.5px; font-weight: 700;
+}
+
+/* 팝업을 연 뒤 받은 배지 알림. 탭 위에 리본처럼 붙는다. */
+.badge-news {
+  display: flex; align-items: center; gap: 8px; margin: 8px 0 0; padding: 6px 8px; border: 1px solid #e8c98a;
+  border-radius: 8px; background: #fff4d8; color: #5d4540; font-size: 12px; font-weight: 600;
+}
+.badge-news .badge-art { flex: none; width: 32px; height: 32px; }
+.badge-news p { flex: 1; margin: 0; }
+.badge-news button {
+  flex: none; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: #79465a; font: 700 16px/1 inherit; cursor: pointer;
+}
+.badge-news button:hover { background: #f6e3b8; }
+@media (forced-colors: active) {
+  .badge-new { border: 1px solid CanvasText; }
+}
