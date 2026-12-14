@@ -79,6 +79,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   container.before(mischiefLayer);
   const mischief = createMischief(mischiefLayer);
   let mischiefShown = false;
+  // 모험을 떠날 때와 돌아왔을 때 한 번씩만 말한다.
+  let adventureCue = '';
   const events = new AbortController();
   const { signal } = events;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -366,6 +368,17 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     // 안내는 메뉴, 누르기, 끌기 중에만 잠깐 숨긴다. 포커스만 남은 상태에서는 다음 할 일을 계속 보여 준다.
     const guideQuiet = !!five || pressed || !menu.hidden || !!displayedDrag || !!game;
     const guide = !finished && tour && !guideQuiet ? { key: 'tour-' + tour.step, text: t(tourText[tour.step]), until: tour.until } : undefined;
+    const trip = state.adventure;
+    if (trip && trip.id === state.pet.speciesId) {
+      const going = now < trip.startedAt + 8_000, back = now >= trip.endsAt;
+      const cue = (going ? 'go-' : back ? 'back-' : '') + trip.startedAt;
+      if ((going || back) && adventureCue !== cue && !held && !displayedDrag) {
+        adventureCue = cue;
+        cheer = { key: 'adventure-' + cue, text: t(going ? 'speechAdventureGo' : 'speechAdventureBack'),
+          until: going ? trip.startedAt + 8_000 : now + 6_000 };
+      }
+      if (!back) next = Math.min(next ?? Infinity, going ? trip.startedAt + 8_000 : trip.endsAt);
+    }
     if (cheer && now >= cheer.until) cheer = undefined;
     const thanks = !finished && !guide && cheer && !held && !displayedDrag ? cheer : undefined;
     const completion = finished ?? guide ?? thanks;

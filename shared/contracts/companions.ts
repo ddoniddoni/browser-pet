@@ -4,7 +4,7 @@ import { isWalkPath } from './walk-path';
 import { petDefinitions, isPetSpeciesId, defaultPetName, getPetDefinition, type PetSpeciesId } from '../../features/pet/definitions/species';
 import { patrolElapsed, sampleScenePatrol } from '../../features/pet/core/shared-patrol';
 import { remainingDrawnPath } from '../../features/pet/core/drawn-path';
-import { createCare } from './care';
+import { createCare, type CareState } from './care';
 import { getSharedScene, isRecord, isSettingsPatch, isSharedScene, type PetState, type SharedScene } from './state';
 
 export const movements = ['walk', 'bounce', 'crawl', 'float', 'spin'] as const;
@@ -145,3 +145,15 @@ export function mapCompanions(state: PetState, update: (companion: Companion, id
   return next;
 }
 export const anyCompanionEnabled = (state: PetState) => companionIds(state).some(id => companionFor(state, id).enabled);
+
+// 원본 프로필에서 해당 친구의 돌봄 기록 자리에만 경험치를 더한다. 없어진 사진 친구는 건너뛴다.
+export function addCompanionXp(state: PetState, id: CompanionId, xp: number): PetState {
+  const add = (care: CareState) => ({ ...care, xp: Math.min(Number.MAX_SAFE_INTEGER, care.xp + xp) });
+  if (state.pet.speciesId === id) return { ...state, care: add(state.care) };
+  if (isImagePetId(id)) {
+    const pet = state.imagePets?.[id];
+    return pet ? { ...state, imagePets: { ...state.imagePets, [id]: { ...pet, care: add(pet.care) } } } : state;
+  }
+  const view = projectCompanion(state, id);
+  return { ...state, restingPets: { ...state.restingPets, [id]: { name: view.pet.name, care: add(view.care) } } };
+}

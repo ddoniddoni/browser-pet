@@ -2011,5 +2011,189 @@
   },
   "noteBlink": {
     "message": "화면 너무 오래 봤어. 눈 깜빡!"
+  },
+  "tabAdventure": {
+    "message": "모험"
+  },
+  "adventureTitle": {
+    "message": "$value$의 모험",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureIntro": {
+    "message": "모험을 보내면 정해진 시간 뒤에 돌아와 이야기와 기념품을 가져와요. 모험 중에도 웹페이지 산책은 그대로 해요."
+  },
+  "tripShort": {
+    "message": "30분 산책"
+  },
+  "tripHalf": {
+    "message": "2시간 나들이"
+  },
+  "tripNight": {
+    "message": "8시간 여행"
+  },
+  "tripXp": {
+    "message": "+$value$ XP",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureAway": {
+    "message": "모험 중이에요"
+  },
+  "adventureBackAt": {
+    "message": "$value$쯤 돌아와요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureSecret": {
+    "message": "어디에 갔는지는 돌아와서 알려 줄 거예요."
+  },
+  "adventureOther": {
+    "message": "모험 중인 친구: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureRecall": {
+    "message": "일찍 불러오기"
+  },
+  "adventureRecallNote": {
+    "message": "일찍 불러오면 기념품과 경험치는 받지 못해요."
+  },
+  "adventureBack": {
+    "message": "돌아왔어요!"
+  },
+  "adventureWent": {
+    "message": "$value$에 다녀왔대요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureGift": {
+    "message": "기념품: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureClaim": {
+    "message": "기념품 받기"
+  },
+  "adventureClaimed": {
+    "message": "선반에 올려 두었어요: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureXp": {
+    "message": "경험치 +$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureBusy": {
+    "message": "다른 친구가 이미 모험 중이에요."
+  },
+  "shelfTitle": {
+    "message": "기념품 선반"
+  },
+  "shelfUnknown": {
+    "message": "아직 못 받은 기념품"
+  },
+  "speechAdventureGo": {
+    "message": "모험 다녀올게!"
+  },
+  "speechAdventureBack": {
+    "message": "다녀왔어! 팝업에서 기념품 받아 줘."
+  },
+  "placeForest": {
+    "message": "뒷산 숲"
+  },
+  "storyForest": {
+    "message": "도토리가 굴러가는 길을 따라 한참 걸었대요. 다람쥐랑 눈이 마주쳐서 둘 다 깜짝 놀랐대요."
+  },
+  "souvenirAcorn": {
+    "message": "반짝 도토리"
+  },
+  "placeSeaside": {
+    "message": "바닷가"
+  },
+  "storySeaside": {
+    "message": "파도가 발끝까지 왔다가 도망가는 놀이를 했대요. 모래에 이름도 써 두었대요."
+  },
+  "souvenirShell": {
+    "message": "분홍 조개껍데기"
+  },
+  "placeCloudGarden": {
+    "message": "구름 위 정원"
+  },
+  "storyCloudGarden": {
+    "message": "폭신한 구름 위에서 낮잠을 잤는데, 깨어 보니 털이 조금 더 보송해졌대요."
+  },
+  "souvenirCloud": {
+    "message": "구름 조각"
+  },
+  "placeLibrary": {
+    "message": "오래된 도서관"
+  },
+  "storyLibrary": {
+    "message": "제일 높은 책장 꼭대기에 올라가 그림책을 거꾸로 읽었대요. 사서 선생님이 웃으면서 내려 줬대요."
+  },
+  "souvenirBookmark": {
+    "message": "네잎클로버 책갈피"
+  },
+  "placeStarStation": {
+    "message": "별빛 기차역"
+  },
+  "storyStarStation": {
+    "message": "밤에만 오는 기차를 기다리며 별을 세었대요. 마흔둘까지 세다가 잠들었대요."
+  },
+  "souvenirTicket": {
+    "message": "금빛 기차표"
+  },
+  "placeRainyAlley": {
+    "message": "비 오는 골목"
+  },
+  "storyRainyAlley": {
+    "message": "웅덩이를 하나도 빠짐없이 밟고 다녔대요. 큰 잎사귀를 우산 삼아 비를 피했대요."
+  },
+  "souvenirLeafUmbrella": {
+    "message": "잎사귀 우산"
+  },
+  "placeStrawberryFarm": {
+    "message": "딸기 농장"
+  },
+  "storyStrawberryFarm": {
+    "message": "제일 빨간 딸기를 찾느라 밭을 세 바퀴나 돌았대요. 하나는 몰래 먹었대요."
+  },
+  "souvenirStrawberry": {
+    "message": "제일 빨간 딸기"
+  },
+  "placeSnowHill": {
+    "message": "눈 덮인 언덕"
+  },
+  "storySnowHill": {
+    "message": "언덕을 데굴데굴 굴러 내려오다 눈사람이 될 뻔했대요. 눈사람에게 단추를 하나 빌려 왔대요."
+  },
+  "souvenirSnowButton": {
+    "message": "눈사람 단추"
   }
 }

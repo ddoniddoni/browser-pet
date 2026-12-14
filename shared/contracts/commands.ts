@@ -9,6 +9,7 @@ import { isCushion, isPicture, type RoomChange } from './room';
 import { t } from '../i18n';
 import { isPetSpeciesId, type PetSpeciesId } from '../../features/pet/definitions/species';
 import { isTimerAction, type TimerAction } from './timer';
+import { tripIds, type TripId } from './adventure';
 import type { CareReward } from './care';
 import { normalizeHostname } from './hostname';
 import { isCounter, isId, isRecord, isStoredSpeciesId, isSettingsPatch, isUnitCoordinate, normalizePetName,
@@ -37,6 +38,7 @@ export function isSceneActionType(type: unknown): type is SceneAction['type'] {
 type CareMutation = Target & { type: 'CARE_FEED' | 'CARE_PET'; payload: { speciesId: string }; fromPage?: true };
 
 type AgendaMutation = Target & { type: 'AGENDA_CHANGE'; payload: AgendaChange };
+export type AdventureAction = { action: 'start'; speciesId: CompanionId; trip: TripId } | { action: 'claim' | 'recall' };
 
 export type Mutation =
   | (Target & { type: 'START_DRAWN_WALK'; payload: { speciesId: CompanionId; points: Point[]; together?: true } })
@@ -52,6 +54,7 @@ export type Mutation =
   | AgendaMutation
   | (Target & { type: 'AGENDA_DISMISS'; payload: Occurrence })
   | (Target & { type: 'STUDY_TIMER'; payload: TimerAction })
+  | (Target & { type: 'ADVENTURE'; payload: AdventureAction })
   | (Target & SceneAction)
   | (Target & { type: 'HOST_HIDE_CURRENT'; payload: { hostname: string } })
   | (Target & { type: 'HOST_UNHIDE'; payload: { hostname: string } })
@@ -103,7 +106,7 @@ export function parseCommand(message: Record<string, unknown>, source: ReturnTyp
   }
   const { type } = message;
   const isCare = type === 'CARE_FEED' || type === 'CARE_PET';
-  if (type !== 'IMAGE_PET_LOOK' && type !== 'IMAGE_PET_ADD' && type !== 'IMAGE_PET_RENAME' && type !== 'IMAGE_PET_REMOVE' && type !== 'COMPANION_PATCH' && type !== 'COMPANION_SCENE' && type !== 'AGENDA_DISMISS' && type !== 'AGENDA_CHANGE' && type !== 'ATTIC_FOCUS' && type !== 'ROOM_DECORATE' && type !== 'STUDY_TIMER' && !isCare && !isSceneActionType(type) && type !== 'PET_RENAME' && type !== 'SETTINGS_PATCH' && type !== 'RESET_ALL' && type !== 'RESTORE_BACKUP' &&
+  if (type !== 'IMAGE_PET_LOOK' && type !== 'IMAGE_PET_ADD' && type !== 'IMAGE_PET_RENAME' && type !== 'IMAGE_PET_REMOVE' && type !== 'COMPANION_PATCH' && type !== 'COMPANION_SCENE' && type !== 'AGENDA_DISMISS' && type !== 'AGENDA_CHANGE' && type !== 'ATTIC_FOCUS' && type !== 'ROOM_DECORATE' && type !== 'STUDY_TIMER' && type !== 'ADVENTURE' && !isCare && !isSceneActionType(type) && type !== 'PET_RENAME' && type !== 'SETTINGS_PATCH' && type !== 'RESET_ALL' && type !== 'RESTORE_BACKUP' &&
     type !== 'HOST_HIDE_CURRENT' && type !== 'HOST_UNHIDE' && type !== 'PET_SELECT_SPECIES' && type !== 'START_DRAWN_WALK' && type !== 'START_SAVED_WALKS' && type !== 'SAVE_WALK_PATH')
     return failure('INVALID_MESSAGE', t('badRequest'));
   const contentOnly = type === 'COMPANION_SCENE' || isSceneActionType(type) || type === 'HOST_HIDE_CURRENT';
@@ -212,6 +215,16 @@ export function parseCommand(message: Record<string, unknown>, source: ReturnTyp
     if (isCushion(payload.cushion)) return { type, requestId, expectedPetId, payload: { speciesId, cushion: payload.cushion } };
     if (isPicture(payload.picture)) return { type, requestId, expectedPetId, payload: { speciesId, picture: payload.picture } };
     return invalid();
+  }
+  if (type === 'ADVENTURE') {
+    if (source !== 'popup') return failure('FORBIDDEN', t('wrongScreen'));
+    const { action, speciesId, trip } = payload;
+    if (action === 'start') {
+      if (Object.keys(payload).length !== 3 || !isCompanionId(speciesId) || !tripIds.some(id => id === trip)) return invalid();
+      return { type, expectedPetId, requestId, payload: { action, speciesId, trip: trip as TripId } };
+    }
+    if ((action !== 'claim' && action !== 'recall') || Object.keys(payload).length !== 1) return invalid();
+    return { type, expectedPetId, requestId, payload: { action } };
   }
   if (type === 'STUDY_TIMER') {
     if (source !== 'popup') return failure('FORBIDDEN', t('timerInPopup'));

@@ -981,3 +981,14 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 187개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 25개 모두 통과했다. 새 시나리오는 옵션에서 장난 모드 켜기, 웹페이지의 발자국, 쪽지 차례에 놓인 쪽지와 치우기, 원래 본문에 요소가 더해지지 않는 것, 끄면 발자국이 사라지는 것을 확인한다. 쪽지 차례는 임시 프로필의 생성 시각을 앞당겨 맞췄다.
 - 번들 Chromium 화면 캡처로 발자국, 쪽지, 말풍선의 겹침 순서와 위치를 눈으로 확인하고 쪽지가 펫 옆에 놓이도록 고쳤다. 정식 Chrome에서의 장시간 사용, 어두운 배경이나 복잡한 사이트에서의 발자국 가독성은 확인하지 않았다.
 - 다음 작업: 정식 Chrome에서 여러 사이트를 30분 이상 띄워 두고 쪽지 빈도와 발자국 진하기가 거슬리지 않는지 본다.
+
+## 모험 다녀오기 (2026-12-15, VERIFY_PENDING)
+
+- 배경: 경쟁 제품 조사에서 고른 기능이다. 셀프케어 펫 앱이 펫을 모험에 보내고 하루 끝에 이야기를 들려주는 흐름을 확장 구조에 맞게 옮겼다.
+- 규칙: `shared/contracts/adventure.ts`가 여행 길이 3종(30분 +3 XP, 2시간 +8 XP, 8시간 +15 XP)과 모험지 8곳(장소, 이야기, 기념품)을 정한다. 모험지는 요청 ID로 정해 재시도해도 같고, 아직 못 받은 기념품이 있는 곳을 열에 일곱 번 고른다.
+- 저장: 프로필 선택 필드 `adventure`(친구, 길이, 장소, 출발, 도착)와 `souvenirs`(장소별 개수)를 더하고 `isPetState`에서 검사한다. 팝업 전용 명령 `ADVENTURE`(`start`, `claim`, `recall`)를 Background 단일 쓰기 경로가 처리한다. 한 번에 하나만 떠나고, 도착 전 받기와 모험 없는 불러오기는 거절한다. 받기는 기념품을 하나 더하고 다녀온 친구에게만 경험치를 준다(`addCompanionXp`, 소원 보너스와 공용). 사진 친구를 지우면 그 친구의 모험도 지운다. Background 타이머나 알람은 쓰지 않고, 돌아왔는지는 볼 때 시각으로 계산한다.
+- 화면: 팝업 수첩에 **모험** 탭(`AdventurePanel`)을 돌봄 다음에 두었다. 떠나기 전에는 길이 세 가지, 떠난 뒤에는 돌아올 시각과 발자국 점선 진행, 일찍 불러오기, 돌아온 뒤에는 장소, 이야기, 기념품 그림과 받기 버튼을 보여 준다. 아래 **기념품 선반**은 여덟 칸이며 못 받은 칸은 물음표로 보인다. 기념품 그림 8종은 코드로 그렸다(`SouvenirArt`). 웹페이지에서는 떠날 때 “모험 다녀올게!”, 돌아왔을 때 “다녀왔어! 팝업에서 기념품 받아 줘.” 말풍선을 한 번씩 띄운다.
+- 변경 파일: `shared/contracts/{adventure,state,commands,companions,wishes}.ts`, `shared/storage/writer.ts`, `shared/messaging/state.ts`, `entrypoints/popup/{AdventurePanel,SouvenirArt,App}.tsx`, `entrypoints/popup/adventure.css`, `features/pet/runtime/page-cat.ts`, 네 언어 문구(48개 키 추가), 테스트(`tests/unit/adventure.test.ts`, `tests/e2e/adventure.spec.ts` 신규, `friends-alive`의 탭 순서 반영), README, 사용 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 192개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 26개 모두 통과했다. 첫 전체 실행에서 탭 순서가 바뀐 `friends-alive`와 단독 실행에서는 통과하는 `interaction` 하나가 실패했고, 탭 순서를 반영한 뒤 다시 실행해 모두 통과했다. 새 시나리오는 떠나기와 웹페이지 인사, 일찍 불러오기, 돌아온 모험의 이야기와 웹페이지 인사, 기념품 받기와 선반 반영을 확인한다. 돌아온 모험은 임시 프로필 저장본에 넣어 만들었다.
+- 번들 Chromium 화면 캡처로 떠나기 전, 모험 중, 돌아온 뒤 화면과 다섯 탭의 너비를 확인하고, 받기 버튼 스타일과 빈 선반 칸 표시를 다듬었다. 정식 Chrome에서 실제 30분 이상 기다린 귀환과 Chrome 재시작 뒤 귀환은 확인하지 않았다.
+- 다음 작업: 정식 Chrome에서 30분 산책을 실제로 보내고 Chrome을 닫았다 연 뒤 귀환 말풍선과 받기를 확인한다.

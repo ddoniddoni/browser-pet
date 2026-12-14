@@ -2011,5 +2011,189 @@
   },
   "noteBlink": {
     "message": "Llevas mucho mirando la pantalla. ¡Parpadea!"
+  },
+  "tabAdventure": {
+    "message": "Aventura"
+  },
+  "adventureTitle": {
+    "message": "La aventura de $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureIntro": {
+    "message": "Envíalo de aventura y volverá con una historia y un recuerdo. Mientras tanto sigue paseando por tus páginas."
+  },
+  "tripShort": {
+    "message": "Paseo de 30 minutos"
+  },
+  "tripHalf": {
+    "message": "Salida de 2 horas"
+  },
+  "tripNight": {
+    "message": "Viaje de 8 horas"
+  },
+  "tripXp": {
+    "message": "+$value$ XP",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureAway": {
+    "message": "De aventura"
+  },
+  "adventureBackAt": {
+    "message": "Vuelve hacia las $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureSecret": {
+    "message": "A dónde fue es una sorpresa hasta que vuelva."
+  },
+  "adventureOther": {
+    "message": "De aventura: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureRecall": {
+    "message": "Llamar antes de tiempo"
+  },
+  "adventureRecallNote": {
+    "message": "Si lo llamas antes, no habrá recuerdo ni XP."
+  },
+  "adventureBack": {
+    "message": "¡Ya volvió!"
+  },
+  "adventureWent": {
+    "message": "Fue a $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureGift": {
+    "message": "Recuerdo: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureClaim": {
+    "message": "Recibir el recuerdo"
+  },
+  "adventureClaimed": {
+    "message": "En el estante: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureXp": {
+    "message": "¡+$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureBusy": {
+    "message": "Otro amigo ya está de aventura."
+  },
+  "shelfTitle": {
+    "message": "Estante de recuerdos"
+  },
+  "shelfUnknown": {
+    "message": "Aún sin encontrar"
+  },
+  "speechAdventureGo": {
+    "message": "¡Me voy de aventura!"
+  },
+  "speechAdventureBack": {
+    "message": "¡Volví! Recoge mi recuerdo en la ventana del icono."
+  },
+  "placeForest": {
+    "message": "el bosque de la colina"
+  },
+  "storyForest": {
+    "message": "Siguió una bellota rodando un buen rato y se cruzó la mirada con una ardilla. Los dos se asustaron."
+  },
+  "souvenirAcorn": {
+    "message": "bellota brillante"
+  },
+  "placeSeaside": {
+    "message": "la playa"
+  },
+  "storySeaside": {
+    "message": "Jugó a pillar con las olas y escribió su nombre en la arena."
+  },
+  "souvenirShell": {
+    "message": "concha rosa"
+  },
+  "placeCloudGarden": {
+    "message": "el jardín sobre las nubes"
+  },
+  "storyCloudGarden": {
+    "message": "Durmió la siesta en una nube y despertó un poco más esponjoso."
+  },
+  "souvenirCloud": {
+    "message": "trozo de nube"
+  },
+  "placeLibrary": {
+    "message": "la vieja biblioteca"
+  },
+  "storyLibrary": {
+    "message": "Subió a la estantería más alta y leyó un libro al revés. La bibliotecaria se rio y lo bajó."
+  },
+  "souvenirBookmark": {
+    "message": "marcapáginas de trébol"
+  },
+  "placeStarStation": {
+    "message": "la estación de las estrellas"
+  },
+  "storyStarStation": {
+    "message": "Esperó el tren que solo pasa de noche contando estrellas. Se durmió al llegar a cuarenta y dos."
+  },
+  "souvenirTicket": {
+    "message": "billete de tren dorado"
+  },
+  "placeRainyAlley": {
+    "message": "el callejón lluvioso"
+  },
+  "storyRainyAlley": {
+    "message": "Pisó todos los charcos y se refugió de la lluvia bajo una hoja grande."
+  },
+  "souvenirLeafUmbrella": {
+    "message": "paraguas de hoja"
+  },
+  "placeStrawberryFarm": {
+    "message": "la granja de fresas"
+  },
+  "storyStrawberryFarm": {
+    "message": "Dio tres vueltas al campo buscando la fresa más roja. Se comió una a escondidas."
+  },
+  "souvenirStrawberry": {
+    "message": "la fresa más roja"
+  },
+  "placeSnowHill": {
+    "message": "la colina nevada"
+  },
+  "storySnowHill": {
+    "message": "Rodó colina abajo y casi se convierte en muñeco de nieve. Le pidió prestado un botón a uno."
+  },
+  "souvenirSnowButton": {
+    "message": "botón de muñeco de nieve"
   }
 }
