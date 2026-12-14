@@ -1,0 +1,29 @@
+/* 다락방 창가 화분: 방 그림 위의 화분과 아래로 펼치는 돌보기 칸. */
+.room-pot { position: absolute; left: 24%; bottom: 42.5%; width: 7.5%; pointer-events: none; filter: drop-shadow(0 1px 0 rgb(80 50 30 / 25%)); }
+.room-pot .plant-art { display: block; width: 100%; height: auto; }
+.room-edit[data-attention] { position: relative; }
+.room-edit[data-attention]::after {
+  content: ''; position: absolute; top: -3px; inset-inline-end: -3px; width: 9px; height: 9px; border-radius: 50%;
+  background: #d8574f; box-shadow: 0 0 0 2px #fffaf0;
+}
+.garden-panel { border-top: 1px solid #e0d8c4; padding: 10px 12px 12px; background: #f6f7ea; }
+.garden-panel h3 { margin: 0 0 6px; color: #4d5b3e; font-size: 13px; }
+.garden-note { margin: 4px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.garden-pot { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: center; }
+.garden-art { display: grid; place-items: center; width: 64px; height: 76px; border-radius: 10px; background: #fffdf3; box-shadow: inset 0 0 0 1px #e2e3cc; }
+.garden-art .plant-art { width: 50px; height: 66px; }
+.garden-name { margin: 0 0 5px; font-size: 12.5px; color: var(--ink); }
+.garden-name b { color: #4d5b3e; }
+.garden-growth { height: 8px; margin-bottom: 7px; border-radius: 999px; background: #e5e5d2; overflow: hidden; }
+.garden-growth span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #9cc27a, #5f9a4e); }
+.garden-pot button { min-height: 32px; padding: 4px 14px; }
+.garden-seeds { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.garden-seeds li { display: grid; gap: 2px; }
+.garden-seeds button { display: grid; justify-items: center; gap: 1px; width: 100%; padding: 5px 2px 6px; font-size: 11.5px; line-height: 1.25; }
+.garden-seeds .plant-art { width: 30px; height: 40px; }
+.garden-seeds button small { color: var(--muted); font-size: 10px; font-weight: 500; }
+.garden-seeds button:disabled .plant-art { filter: grayscale(1); opacity: .5; }
+.garden-lock { color: var(--muted); font-size: 10px; line-height: 1.3; text-align: center; }
+.garden-feedback { margin: 6px 0 0; color: #56704a; font-size: 12px; }
+.garden-feedback:empty { display: none; }
+.garden-shelf { margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed #d8d8bd; color: #5d5a45; font-size: 11.5px; }

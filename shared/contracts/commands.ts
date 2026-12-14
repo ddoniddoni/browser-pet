@@ -11,6 +11,7 @@ import { isPetSpeciesId, type PetSpeciesId } from '../../features/pet/definition
 import { isTimerAction, type TimerAction } from './timer';
 import { tripIds, type TripId } from './adventure';
 import { isHatId, type HatId } from './hats';
+import { isPlantKind, type PlantKind } from './garden';
 import type { CareReward } from './care';
 import { normalizeHostname } from './hostname';
 import { isCounter, isId, isRecord, isStoredSpeciesId, isSettingsPatch, isUnitCoordinate, normalizePetName,
@@ -40,6 +41,7 @@ type CareMutation = Target & { type: 'CARE_FEED' | 'CARE_PET'; payload: { specie
 
 type AgendaMutation = Target & { type: 'AGENDA_CHANGE'; payload: AgendaChange };
 export type AdventureAction = { action: 'start'; speciesId: CompanionId; trip: TripId } | { action: 'claim' | 'recall' };
+export type GardenAction = { action: 'plant'; kind: PlantKind } | { action: 'water' | 'harvest' };
 export type HatAction = { action: 'draw' } | { action: 'wear'; speciesId: PetSpeciesId; hat: HatId | null };
 
 export type Mutation =
@@ -59,6 +61,7 @@ export type Mutation =
   | (Target & { type: 'ADVENTURE'; payload: AdventureAction })
   | (Target & { type: 'HAT'; payload: HatAction })
   | (Target & { type: 'NEW_YEAR_POUCH'; payload: Record<string, never> })
+  | (Target & { type: 'GARDEN'; payload: GardenAction })
   | (Target & SceneAction)
   | (Target & { type: 'HOST_HIDE_CURRENT'; payload: { hostname: string } })
   | (Target & { type: 'HOST_UNHIDE'; payload: { hostname: string } })
@@ -110,7 +113,7 @@ export function parseCommand(message: Record<string, unknown>, source: ReturnTyp
   }
   const { type } = message;
   const isCare = type === 'CARE_FEED' || type === 'CARE_PET';
-  if (type !== 'IMAGE_PET_LOOK' && type !== 'IMAGE_PET_ADD' && type !== 'IMAGE_PET_RENAME' && type !== 'IMAGE_PET_REMOVE' && type !== 'COMPANION_PATCH' && type !== 'COMPANION_SCENE' && type !== 'AGENDA_DISMISS' && type !== 'AGENDA_CHANGE' && type !== 'ATTIC_FOCUS' && type !== 'ROOM_DECORATE' && type !== 'STUDY_TIMER' && type !== 'ADVENTURE' && type !== 'HAT' && type !== 'NEW_YEAR_POUCH' && !isCare && !isSceneActionType(type) && type !== 'PET_RENAME' && type !== 'SETTINGS_PATCH' && type !== 'RESET_ALL' && type !== 'RESTORE_BACKUP' &&
+  if (type !== 'IMAGE_PET_LOOK' && type !== 'IMAGE_PET_ADD' && type !== 'IMAGE_PET_RENAME' && type !== 'IMAGE_PET_REMOVE' && type !== 'COMPANION_PATCH' && type !== 'COMPANION_SCENE' && type !== 'AGENDA_DISMISS' && type !== 'AGENDA_CHANGE' && type !== 'ATTIC_FOCUS' && type !== 'ROOM_DECORATE' && type !== 'STUDY_TIMER' && type !== 'ADVENTURE' && type !== 'HAT' && type !== 'NEW_YEAR_POUCH' && type !== 'GARDEN' && !isCare && !isSceneActionType(type) && type !== 'PET_RENAME' && type !== 'SETTINGS_PATCH' && type !== 'RESET_ALL' && type !== 'RESTORE_BACKUP' &&
     type !== 'HOST_HIDE_CURRENT' && type !== 'HOST_UNHIDE' && type !== 'PET_SELECT_SPECIES' && type !== 'START_DRAWN_WALK' && type !== 'START_SAVED_WALKS' && type !== 'SAVE_WALK_PATH')
     return failure('INVALID_MESSAGE', t('badRequest'));
   const contentOnly = type === 'COMPANION_SCENE' || isSceneActionType(type) || type === 'HOST_HIDE_CURRENT';
@@ -228,6 +231,14 @@ export function parseCommand(message: Record<string, unknown>, source: ReturnTyp
       return { type, expectedPetId, requestId, payload: { action, speciesId, trip: trip as TripId } };
     }
     if ((action !== 'claim' && action !== 'recall') || Object.keys(payload).length !== 1) return invalid();
+    return { type, expectedPetId, requestId, payload: { action } };
+  }
+  if (type === 'GARDEN') {
+    if (source !== 'popup') return failure('FORBIDDEN', t('wrongScreen'));
+    const { action, kind } = payload;
+    if (action === 'plant') return Object.keys(payload).length === 2 && isPlantKind(kind)
+      ? { type, expectedPetId, requestId, payload: { action, kind } } : invalid();
+    if ((action !== 'water' && action !== 'harvest') || Object.keys(payload).length !== 1) return invalid();
     return { type, expectedPetId, requestId, payload: { action } };
   }
   if (type === 'NEW_YEAR_POUCH') {

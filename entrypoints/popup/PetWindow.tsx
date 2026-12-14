@@ -1,5 +1,7 @@
 import { photoOutfit } from '../../shared/contracts/photo-accessories';
 import { wornHat } from '../../shared/contracts/hats';
+import type { PlantKind, Stage } from '../../shared/contracts/garden';
+import { PlantArt } from './PlantArt';
 import { useCallback, useSyncExternalStore } from 'react';
 import { type CompanionId, projectCompanion } from '../../shared/contracts/companions';
 import { originalLook, isImagePetId } from '../../shared/contracts/image-pet';
@@ -42,8 +44,9 @@ function Resident({ state, action = 'SIT', yaw, still = true, startedAt }: {
     scarf={state.settings.scarf} outfit={state.settings.outfit} hat={wornHat(state, species)} />;
 }
 
-export function PetWindow({ state, guests, occupied, fabric, card, label, box, moment }: {
-  state: PetState; guests: CompanionId[]; occupied: boolean; box: boolean; fabric: Fabric; card?: MemoryCard; label: string; moment: Moment }) {
+export function PetWindow({ state, guests, occupied, fabric, card, label, box, moment, plant }: {
+  state: PetState; guests: CompanionId[]; occupied: boolean; box: boolean; fabric: Fabric; card?: MemoryCard; label: string; moment: Moment;
+  plant?: { kind: PlantKind; stage: Stage } }) {
   const fedAt = state.care.lastFedAt;
   const sub = useCallback((notify: () => void) => {
     const now = Date.now();
@@ -58,6 +61,7 @@ export function PetWindow({ state, guests, occupied, fabric, card, label, box, m
   return <div className="room-scene" data-still={state.settings.reduceMotion === 'always' || undefined} data-part={moment.part} data-box={box||undefined} data-group={guests.length || undefined} role="img" aria-label={[...residents, label].join(', ')}>
     <img className="room-painting" src={atticPainting} alt="" draggable={false}/>
     <RoomSky moment={moment}/>
+    {plant && <span className="room-pot"><PlantArt kind={plant.kind} stage={plant.stage} /></span>}
     <div className="room-frame"><div className="room-mat">{card ? <MemoryPicture card={card}/> : <FlowerPrint/>}</div></div>
     <div className="room-bed"><Cushion fabric={fabric}/></div>
     {visitors.map((friend, index) => <div key={friend.pet.speciesId} className="room-guest" data-seat={index === 0 ? 'left' : 'right'}>

@@ -2553,5 +2553,116 @@
         "content": "$1"
       }
     }
+  },
+  "gardenButton": {
+    "message": "화분"
+  },
+  "gardenTitle": {
+    "message": "창가 화분"
+  },
+  "gardenThirsty": {
+    "message": "오늘 아직 물을 주지 않았어요"
+  },
+  "gardenBloomed": {
+    "message": "다 자라서 거둘 수 있어요"
+  },
+  "gardenEmpty": {
+    "message": "창가 화분이 비어 있어요. 씨앗을 골라 심으면 날마다 조금씩 자라요."
+  },
+  "gardenDays": {
+    "message": "$value$일쯤",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenUnlock": {
+    "message": "$value$번 거두면 열려요",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenSeed": {
+    "message": "씨앗이 흙 속에서 잠자고 있어요."
+  },
+  "gardenSprout": {
+    "message": "새싹이 고개를 내밀었어요."
+  },
+  "gardenLeaves": {
+    "message": "잎이 무럭무럭 자라요."
+  },
+  "gardenBud": {
+    "message": "꽃봉오리가 맺혔어요."
+  },
+  "gardenBloom": {
+    "message": "활짝 피었어요! 거둘 수 있어요."
+  },
+  "gardenGrowth": {
+    "message": "자란 정도"
+  },
+  "gardenWater": {
+    "message": "물 주기"
+  },
+  "gardenWateredToday": {
+    "message": "오늘은 물을 줬어요"
+  },
+  "gardenWaterHint": {
+    "message": "그냥 둬도 자라지만, 하루 한 번 물을 주면 하루만큼 더 자라요."
+  },
+  "gardenHarvest": {
+    "message": "거두기"
+  },
+  "gardenHarvested": {
+    "message": "$value$ 수확!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenTickets": {
+    "message": "모자 뽑기권 $value$장을 받았어요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenShelf": {
+    "message": "말린 꽃 상자:"
+  },
+  "plantDaisy": {
+    "message": "데이지"
+  },
+  "plantStrawberry": {
+    "message": "딸기"
+  },
+  "plantSunflower": {
+    "message": "해바라기"
+  },
+  "plantMoonflower": {
+    "message": "달맞이꽃"
+  },
+  "diarySowed": {
+    "message": "화분에 새 씨앗을 심었다: $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWatered": {
+    "message": "화분에 물을 줬다."
+  },
+  "diaryBloom": {
+    "message": "화분 수확: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

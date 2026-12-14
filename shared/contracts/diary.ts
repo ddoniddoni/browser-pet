@@ -4,6 +4,7 @@ import { isPlace, type PlaceId } from './adventure';
 import { closetOf, drawnHat, isHatId, type HatId } from './hats';
 import { levelOf, maxLevel } from './levels';
 import { localDay, viewWishes, wishKinds, type WishKind } from './wishes';
+import { harvestCount, isPlantKind, type PlantKind } from './garden';
 
 // 다락방 일기. 하루에 한 장, 그날 친구들과 한 일을 Background가 적어 둔다.
 // 웹페이지 내용은 적지 않고, 이 확장 안에서 일어난 돌봄과 놀이만 센다.
@@ -18,6 +19,10 @@ export interface DiaryDay {
   wishes?: number;
   // 새해 복주머니를 연 날.
   pouch?: true;
+  // 창가 화분: 심은 씨앗, 물 준 날, 거둔 꽃.
+  sowed?: PlantKind;
+  watered?: true;
+  blooms?: PlantKind[];
 }
 
 export const diaryDays = 30;
@@ -42,13 +47,16 @@ const isLevel = (v: unknown): v is { id: CompanionId; level: number } =>
 export function validDiaryDay(value: unknown): value is DiaryDay {
   if (!isRecord(value) || typeof value.day !== 'string' || !dayPattern.test(value.day)) return false;
   const keys = Object.keys(value);
-  if (keys.some(key => !['day', 'acts', 'trips', 'hats', 'levels', 'wishes', 'pouch'].includes(key))) return false;
+  if (keys.some(key => !['day', 'acts', 'trips', 'hats', 'levels', 'wishes', 'pouch', 'sowed', 'watered', 'blooms'].includes(key))) return false;
   if (Object.hasOwn(value, 'acts') && !validActs(value.acts)) return false;
   if (Object.hasOwn(value, 'trips') && !validList(value.trips, isTrip)) return false;
   if (Object.hasOwn(value, 'hats') && !validList(value.hats, isHatId)) return false;
   if (Object.hasOwn(value, 'levels') && !validList(value.levels, isLevel)) return false;
   if (Object.hasOwn(value, 'wishes') && (!isCounter(value.wishes) || value.wishes < 1)) return false;
   if (Object.hasOwn(value, 'pouch') && value.pouch !== true) return false;
+  if (Object.hasOwn(value, 'watered') && value.watered !== true) return false;
+  if (Object.hasOwn(value, 'sowed') && !isPlantKind(value.sowed)) return false;
+  if (Object.hasOwn(value, 'blooms') && !validList(value.blooms, isPlantKind)) return false;
   return keys.length > 1;
 }
 
@@ -97,6 +105,12 @@ export function writeDiary(before: PetState, after: PetState, event: DiaryEvent,
   if ((after.newYear?.days.length ?? 0) > (before.newYear?.season === after.newYear?.season ? before.newYear?.days.length ?? 0 : 0)) {
     page.pouch = true; changed = true;
   }
+  const oldPot = before.garden?.pot, newPot = after.garden?.pot;
+  if (newPot && newPot.plantedAt !== oldPot?.plantedAt) { page.sowed = newPot.kind; changed = true; }
+  if (newPot && oldPot && newPot.plantedAt === oldPot.plantedAt && newPot.watered.length > oldPot.watered.length) {
+    page.watered = true; changed = true;
+  }
+  if (oldPot && harvestCount(after.garden) > harvestCount(before.garden)) page.blooms = push(page.blooms, oldPot.kind);
 
   if (!changed) return after;
   const diary = [...pages.filter(item => item.day !== day), page].sort((a, b) => a.day < b.day ? -1 : 1);
@@ -107,7 +121,7 @@ export type DiaryMood = 'cozy' | 'busy' | 'festive';
 export function diaryMood(page: DiaryDay): DiaryMood {
   const acts = Object.values(page.acts ?? {}).reduce((sum, acts) =>
     sum + Object.values(acts ?? {}).reduce((a, b) => a + (b ?? 0), 0), 0);
-  const big = (page.trips?.length ?? 0) + (page.hats?.length ?? 0) + (page.levels?.length ?? 0) + (page.wishes ? 1 : 0) + (page.pouch ? 1 : 0);
+  const big = (page.trips?.length ?? 0) + (page.hats?.length ?? 0) + (page.levels?.length ?? 0) + (page.wishes ? 1 : 0) + (page.pouch ? 1 : 0) + (page.blooms?.length ?? 0);
   if (acts + 3 * big >= 15) return 'festive';
   if (acts + 3 * big >= 5) return 'busy';
   return 'cozy';
