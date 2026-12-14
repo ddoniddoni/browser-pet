@@ -2011,5 +2011,189 @@
   },
   "noteBlink": {
     "message": "You've stared at the screen too long. Blink!"
+  },
+  "tabAdventure": {
+    "message": "Adventure"
+  },
+  "adventureTitle": {
+    "message": "$value$'s adventure",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureIntro": {
+    "message": "Send your friend off and it comes back later with a story and a souvenir. It keeps walking on your pages meanwhile."
+  },
+  "tripShort": {
+    "message": "30-minute stroll"
+  },
+  "tripHalf": {
+    "message": "2-hour outing"
+  },
+  "tripNight": {
+    "message": "8-hour journey"
+  },
+  "tripXp": {
+    "message": "+$value$ XP",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureAway": {
+    "message": "Out on an adventure"
+  },
+  "adventureBackAt": {
+    "message": "Back around $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureSecret": {
+    "message": "Where it went is a surprise until it returns."
+  },
+  "adventureOther": {
+    "message": "On an adventure: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureRecall": {
+    "message": "Call back early"
+  },
+  "adventureRecallNote": {
+    "message": "Calling back early means no souvenir and no XP."
+  },
+  "adventureBack": {
+    "message": "Back home!"
+  },
+  "adventureWent": {
+    "message": "It went to $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureGift": {
+    "message": "Souvenir: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureClaim": {
+    "message": "Take the souvenir"
+  },
+  "adventureClaimed": {
+    "message": "Put on the shelf: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureXp": {
+    "message": "+$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureBusy": {
+    "message": "Another friend is already on an adventure."
+  },
+  "shelfTitle": {
+    "message": "Souvenir shelf"
+  },
+  "shelfUnknown": {
+    "message": "Not found yet"
+  },
+  "speechAdventureGo": {
+    "message": "Off on an adventure!"
+  },
+  "speechAdventureBack": {
+    "message": "I'm back! Grab my souvenir in the popup."
+  },
+  "placeForest": {
+    "message": "the hill forest"
+  },
+  "storyForest": {
+    "message": "It followed a rolling acorn for ages and locked eyes with a squirrel. Both were startled."
+  },
+  "souvenirAcorn": {
+    "message": "shiny acorn"
+  },
+  "placeSeaside": {
+    "message": "the seaside"
+  },
+  "storySeaside": {
+    "message": "It played tag with the waves and wrote its name in the sand."
+  },
+  "souvenirShell": {
+    "message": "pink seashell"
+  },
+  "placeCloudGarden": {
+    "message": "the garden above the clouds"
+  },
+  "storyCloudGarden": {
+    "message": "It napped on a fluffy cloud and woke up a little fluffier."
+  },
+  "souvenirCloud": {
+    "message": "piece of cloud"
+  },
+  "placeLibrary": {
+    "message": "the old library"
+  },
+  "storyLibrary": {
+    "message": "It climbed the tallest shelf and read a picture book upside down. The librarian laughed and lifted it down."
+  },
+  "souvenirBookmark": {
+    "message": "four-leaf clover bookmark"
+  },
+  "placeStarStation": {
+    "message": "the starlight station"
+  },
+  "storyStarStation": {
+    "message": "It waited for the night-only train and counted stars. It fell asleep at forty-two."
+  },
+  "souvenirTicket": {
+    "message": "golden train ticket"
+  },
+  "placeRainyAlley": {
+    "message": "the rainy alley"
+  },
+  "storyRainyAlley": {
+    "message": "It stepped in every single puddle and hid from the rain under a big leaf."
+  },
+  "souvenirLeafUmbrella": {
+    "message": "leaf umbrella"
+  },
+  "placeStrawberryFarm": {
+    "message": "the strawberry farm"
+  },
+  "storyStrawberryFarm": {
+    "message": "It circled the field three times looking for the reddest strawberry, and secretly ate one."
+  },
+  "souvenirStrawberry": {
+    "message": "reddest strawberry"
+  },
+  "placeSnowHill": {
+    "message": "the snowy hill"
+  },
+  "storySnowHill": {
+    "message": "It rolled down the hill and nearly became a snowman, then borrowed a button from one."
+  },
+  "souvenirSnowButton": {
+    "message": "snowman button"
   }
 }

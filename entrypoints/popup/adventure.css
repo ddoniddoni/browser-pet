@@ -1,0 +1,53 @@
+/* 모험 탭: 떠나기, 가는 길, 돌아온 이야기, 기념품 선반. */
+.adventure-panel {
+  padding: 12px; border: 1px solid #d9c7b2; border-radius: 8px; background: #fffdf5; box-shadow: 0 2px 0 #eadfcd;
+}
+.adventure-panel h2 { margin: 0 0 6px; font-size: 16px; overflow-wrap: anywhere; }
+.adventure-note { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.trip-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.trip-choices button { display: grid; gap: 2px; justify-items: center; min-height: 52px; padding: 6px 4px; font-size: 12px; line-height: 1.3; }
+.trip-choices small { color: #79465a; font-weight: 600; }
+.adventure-journey { margin-top: 4px; }
+.journey-state { margin: 0; font-size: 13px; }
+.journey-state b { color: #5d4540; }
+.journey-trail {
+  position: relative; height: 22px; margin: 10px 9px 2px;
+  background: radial-gradient(circle, #c9ab8f 1.6px, transparent 2px) 0 50% / 10px 22px repeat-x;
+}
+.journey-trail::before, .journey-trail::after {
+  content: ''; position: absolute; top: 4px; width: 14px; height: 14px; border-radius: 50%;
+}
+.journey-trail::before { inset-inline-start: -9px; background: #f4dfc4; box-shadow: inset 0 0 0 1.5px #c79c74; }
+.journey-trail::after { inset-inline-end: -9px; background: #e9eff5; box-shadow: inset 0 0 0 1.5px #8fa9c2; }
+.journey-walker {
+  position: absolute; top: 2px; width: 18px; height: 18px; border-radius: 50% 50% 45% 45%;
+  background: #79465a; box-shadow: 0 0 0 2px #fffdf5;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-walker { animation: journey-hop 1.4s ease-in-out infinite; }
+}
+@keyframes journey-hop { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+.adventure-journey > button { margin-top: 10px; }
+.adventure-return { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; align-items: start; margin-top: 6px; }
+.return-art { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 12px; background: #fbf1df; }
+.return-art .souvenir-art { width: 56px; height: 56px; }
+.adventure-return h3 { margin: 0 0 4px; color: #79465a; font-size: 14px; }
+.adventure-return p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; }
+.return-gift { color: #5d4540; font-weight: 600; }
+.adventure-feedback { min-height: 0; margin: 8px 0 0; color: #56704a; font-size: 12px; }
+.adventure-feedback:empty { display: none; }
+.souvenir-shelf { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2d3c2; }
+.souvenir-shelf h3 { margin: 0 0 8px; font-size: 13px; color: #5d4540; }
+.souvenir-shelf h3 small { color: var(--muted); font-weight: 500; }
+.souvenir-shelf ul {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; margin: 0; padding: 0 0 6px; list-style: none;
+  background: linear-gradient(#0000 calc(50% - 4px), #d8b996 calc(50% - 4px) calc(50% - 1px), #0000 calc(50% - 1px)) ,
+    linear-gradient(#0000 calc(100% - 3px), #d8b996 calc(100% - 3px));
+}
+.souvenir-shelf li { position: relative; display: grid; justify-items: center; gap: 2px; padding-bottom: 4px; text-align: center; font-size: 10.5px; line-height: 1.25; color: var(--ink); }
+.souvenir-shelf li .souvenir-art { width: 34px; height: 34px; }
+.souvenir-shelf li:not([data-found]) { color: var(--muted); }
+.souvenir-shelf li:not([data-found]) .souvenir-art { filter: grayscale(1) brightness(1.65); opacity: .45; }
+.souvenir-shelf li small { position: absolute; top: 0; inset-inline-end: 2px; padding: 0 4px; border-radius: 999px; background: #79465a; color: #fff8ef; font-size: 9.5px; font-weight: 700; }
+.adventure-return .primary { min-height: 34px; padding: 5px 14px; }
+.souvenir-shelf li:not([data-found]) span { font-weight: 700; }

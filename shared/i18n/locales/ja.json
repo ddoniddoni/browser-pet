@@ -2011,5 +2011,189 @@
   },
   "noteBlink": {
     "message": "画面見すぎだよ。まばたき!"
+  },
+  "tabAdventure": {
+    "message": "ぼうけん"
+  },
+  "adventureTitle": {
+    "message": "$value$のぼうけん",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureIntro": {
+    "message": "ぼうけんに送り出すと、時間がたってからお話とおみやげを持って帰ってきます。ぼうけん中もウェブページのおさんぽは続けます。"
+  },
+  "tripShort": {
+    "message": "30分のおさんぽ"
+  },
+  "tripHalf": {
+    "message": "2時間のおでかけ"
+  },
+  "tripNight": {
+    "message": "8時間の旅"
+  },
+  "tripXp": {
+    "message": "+$value$ XP",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureAway": {
+    "message": "ぼうけん中です"
+  },
+  "adventureBackAt": {
+    "message": "$value$ごろ帰ってきます。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureSecret": {
+    "message": "どこへ行ったかは、帰ってきてからのお楽しみです。"
+  },
+  "adventureOther": {
+    "message": "ぼうけん中の友だち: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureRecall": {
+    "message": "早めに呼びもどす"
+  },
+  "adventureRecallNote": {
+    "message": "早めに呼びもどすと、おみやげと経験値はもらえません。"
+  },
+  "adventureBack": {
+    "message": "帰ってきました!"
+  },
+  "adventureWent": {
+    "message": "$value$に行ってきたそうです。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureGift": {
+    "message": "おみやげ: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureClaim": {
+    "message": "おみやげを受けとる"
+  },
+  "adventureClaimed": {
+    "message": "棚にかざりました: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureXp": {
+    "message": "経験値 +$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "adventureBusy": {
+    "message": "ほかの友だちがもうぼうけん中です。"
+  },
+  "shelfTitle": {
+    "message": "おみやげ棚"
+  },
+  "shelfUnknown": {
+    "message": "まだ見つけていない"
+  },
+  "speechAdventureGo": {
+    "message": "ぼうけん行ってくるね!"
+  },
+  "speechAdventureBack": {
+    "message": "ただいま! ポップアップでおみやげ受けとってね。"
+  },
+  "placeForest": {
+    "message": "裏山の森"
+  },
+  "storyForest": {
+    "message": "転がるどんぐりを追いかけて、ずっと歩いたそうです。リスと目が合って、おたがいびっくりしたって。"
+  },
+  "souvenirAcorn": {
+    "message": "ぴかぴかどんぐり"
+  },
+  "placeSeaside": {
+    "message": "海辺"
+  },
+  "storySeaside": {
+    "message": "波と追いかけっこをして、砂に名前も書いてきたそうです。"
+  },
+  "souvenirShell": {
+    "message": "ピンクの貝がら"
+  },
+  "placeCloudGarden": {
+    "message": "雲の上の庭"
+  },
+  "storyCloudGarden": {
+    "message": "ふわふわの雲の上でお昼寝したら、毛がもっとふわふわになったそうです。"
+  },
+  "souvenirCloud": {
+    "message": "雲のかけら"
+  },
+  "placeLibrary": {
+    "message": "古い図書館"
+  },
+  "storyLibrary": {
+    "message": "いちばん高い本棚にのぼって、絵本をさかさまに読んだそうです。司書さんが笑っておろしてくれたって。"
+  },
+  "souvenirBookmark": {
+    "message": "四つ葉のしおり"
+  },
+  "placeStarStation": {
+    "message": "星あかりの駅"
+  },
+  "storyStarStation": {
+    "message": "夜だけ来る汽車を待ちながら星を数えたそうです。四十二まで数えて眠っちゃったって。"
+  },
+  "souvenirTicket": {
+    "message": "金色のきっぷ"
+  },
+  "placeRainyAlley": {
+    "message": "雨の路地"
+  },
+  "storyRainyAlley": {
+    "message": "水たまりをひとつ残らずふんで歩いたそうです。大きな葉っぱを傘にして雨やどりしたって。"
+  },
+  "souvenirLeafUmbrella": {
+    "message": "葉っぱの傘"
+  },
+  "placeStrawberryFarm": {
+    "message": "いちご農園"
+  },
+  "storyStrawberryFarm": {
+    "message": "いちばん赤いいちごをさがして畑を三周したそうです。ひとつはこっそり食べたって。"
+  },
+  "souvenirStrawberry": {
+    "message": "いちばん赤いいちご"
+  },
+  "placeSnowHill": {
+    "message": "雪の丘"
+  },
+  "storySnowHill": {
+    "message": "丘をころころ転がって雪だるまになりかけたそうです。雪だるまからボタンをひとつ借りてきたって。"
+  },
+  "souvenirSnowButton": {
+    "message": "雪だるまのボタン"
   }
 }

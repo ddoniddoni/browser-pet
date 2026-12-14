@@ -2,13 +2,14 @@ import { applyOutfitPatch, photoOutfit } from '../contracts/photo-accessories';
 import { prepareRestoredState } from './restore-backup';
 import { atticFor } from '../contracts/attic';
 import { verifyPetPicture, isImagePetId, maxImagePets } from '../contracts/image-pet';
-import { adoptCompanions, anyCompanionEnabled, hasCompanion, withCompanion, mapCompanions, type CompanionId, companionFor, projectCompanion, syncCompanion, mergeCompanion, rebaseScene } from '../contracts/companions';
+import { addCompanionXp, adoptCompanions, anyCompanionEnabled, hasCompanion, withCompanion, mapCompanions, type CompanionId, companionFor, projectCompanion, syncCompanion, mergeCompanion, rebaseScene } from '../contracts/companions';
 import { adoptSignatureRoster } from './signature-roster';
 import { changeAgenda, dismissOccurrence, emptyAgenda, ringDue } from '../contracts/agenda';
 import { activeFive } from '../contracts/high-five';
 import { defaultRoom } from '../contracts/room';
 import { accessoryLevel, cushionLevel, levelOf } from '../contracts/levels';
 import { countWish, type WishKind } from '../contracts/wishes';
+import { hasReturned, maxSouvenirCount, startAdventure, trips } from '../contracts/adventure';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -322,6 +323,7 @@ export function createStateWriter(storage: LocalState) {
           if (!stored.imagePets?.[id]) return conflict();
           const imagePets = { ...stored.imagePets }; delete imagePets[id];
           base = { ...stored, imagePets };
+          if (base.adventure?.id === id) delete base.adventure;
           if (!anyCompanionEnabled(base)) base.settings = { ...base.settings, enabled: false };
           break;
         }
@@ -389,6 +391,25 @@ export function createStateWriter(storage: LocalState) {
           try { base = { ...stored, agenda:changeAgenda(stored.agenda ?? emptyAgenda,command.payload,Date.now()) }; }
           catch (err) { return failure('VALIDATION_ERROR',err instanceof Error ? err.message : t('badSave')); }
           break;
+        case 'ADVENTURE': {
+          const now = Date.now(), trip = stored.adventure;
+          const request = command.payload;
+          if (request.action === 'start') {
+            if (trip) return failure('CONFLICT', t('adventureBusy'));
+            if (!hasCompanion(stored, request.speciesId)) return conflict();
+            base = { ...stored, adventure: startAdventure(request.speciesId, request.trip, now, command.requestId, stored.souvenirs) };
+          } else if (!trip || (request.action === 'claim' && !hasReturned(trip, now))) return conflict();
+          else {
+            base = { ...stored };
+            delete base.adventure;
+            if (request.action === 'claim') {
+              const count = Math.min(maxSouvenirCount, (stored.souvenirs?.[trip.place] ?? 0) + 1);
+              base.souvenirs = { ...stored.souvenirs, [trip.place]: count };
+              if (hasCompanion(base, trip.id)) base = addCompanionXp(base, trip.id, trips[trip.trip].xp);
+            }
+          }
+          break;
+        }
         case 'STUDY_TIMER': {
           const now = Date.now();
           const timer = changeTimer(stored.timer, command.payload, now, command.requestId);

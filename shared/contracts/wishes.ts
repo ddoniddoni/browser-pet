@@ -1,8 +1,6 @@
 import { t, type PlainMessage } from '../i18n';
 import { isCounter, isRecord, type PetState } from './state';
-import { projectCompanion, type CompanionId } from './companions';
-import { isImagePetId } from './image-pet';
-import type { CareState } from './care';
+import { addCompanionXp, type CompanionId } from './companions';
 
 // 하루에 소원 세 개. 쓰다듬기는 늘 들어 있고 나머지 둘은 날짜와 프로필 생성 시각으로 고른다.
 // 백업을 복원해 프로필 ID가 바뀌어도 같은 날의 소원은 그대로다.
@@ -78,18 +76,6 @@ export function viewWishes(state: PetState, now: number): WishView {
 
 export interface WishOutcome { state: PetState; fulfilled?: WishKind; bonus?: number; streak?: number }
 
-// 원본 프로필에서 해당 친구의 돌봄 기록 자리에만 경험치를 더한다.
-function grantXp(state: PetState, id: CompanionId, xp: number): PetState {
-  const add = (care: CareState) => ({ ...care, xp: Math.min(Number.MAX_SAFE_INTEGER, care.xp + xp) });
-  if (state.pet.speciesId === id) return { ...state, care: add(state.care) };
-  if (isImagePetId(id)) {
-    const pet = state.imagePets?.[id];
-    return pet ? { ...state, imagePets: { ...state.imagePets, [id]: { ...pet, care: add(pet.care) } } } : state;
-  }
-  const view = projectCompanion(state, id);
-  return { ...state, restingPets: { ...state.restingPets, [id]: { name: view.pet.name, care: add(view.care) } } };
-}
-
 // 한 번의 행동을 오늘의 소원에 센다. 세 소원을 모두 채운 순간 행동한 친구에게 보너스 경험치를 준다.
 export function countWish(state: PetState, kind: WishKind, actor: CompanionId, now: number): WishOutcome {
   const view = viewWishes(state, now);
@@ -105,7 +91,7 @@ export function countWish(state: PetState, kind: WishKind, actor: CompanionId, n
   const streak = view.streak + 1;
   wishes = { ...wishes, streak, streakDay: view.day };
   const bonus = streak % 7 === 0 ? weekBonusXp : wishBonusXp;
-  return { state: grantXp({ ...state, wishes }, actor, bonus), fulfilled: kind, bonus, streak };
+  return { state: addCompanionXp({ ...state, wishes }, actor, bonus), fulfilled: kind, bonus, streak };
 }
 
 export interface WishNews { fulfilled: Wish[]; bonus?: number; streak?: number }

@@ -20,6 +20,7 @@ import { AgendaPanel } from './AgendaPanel';
 import { StudyTimerPanel } from './StudyTimer';
 import { MemoryAlbumPage } from './MemoryAlbum';
 import { CarePanel } from './CarePanel';
+import { AdventurePanel } from './AdventurePanel';
 import { CurrentPageStatus } from './CurrentPageStatus';
 import { FirstMeeting } from './FirstMeeting';
 import { PopupHeader } from './PopupHeader';
@@ -93,6 +94,7 @@ export default function App() {
         </div>
         <NotebookTabs key={'notebook:' + base.pet.id} label={t('notebookTabs')} tabs={[
           { id: 'care', label: t('tabCare'), panel: <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} /> },
+          { id: 'adventure', label: t('tabAdventure'), panel: <AdventurePanel key={'adventure:' + base.pet.id} base={base} friend={friend} /> },
           ...(center && pending === null ? [{ id: 'walk', label: t('tabWalk'),
             panel: <WalkPathPage key={'walk:' + base.pet.id} state={friend} friend={center} order={attic.order} /> }] : []),
           ...(isPetSpeciesId(friend.pet.speciesId) ? [{ id: 'album', label: t('tabAlbum'),
