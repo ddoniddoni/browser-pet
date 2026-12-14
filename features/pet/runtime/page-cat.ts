@@ -33,6 +33,7 @@ import { getPetDefinition } from '../definitions/species';
 import { createPageToys } from '../sculpture/page-toys';
 import { createPageFigure } from '../sculpture/page-figure';
 import { wornScarf } from '../../../shared/contracts/character';
+import { wornHat } from '../../../shared/contracts/hats';
 import { PetAvatar } from '../rendering/PetAvatar';
 import { createPetControls } from '../rendering/pet-controls';
 import { createPetTimer } from '../rendering/pet-timer';
@@ -440,7 +441,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
         controls.rotation.hidden = !pet.look?.relief;
       }
     }
-    if(figure)figure.dress(definition.id,wornScarf(definition.id,state.settings.scarf),state.settings.outfit??'none');
+    if(figure)figure.dress(definition.id,wornScarf(definition.id,state.settings.scarf),state.settings.outfit??'none',wornHat(state,state.pet.speciesId));
     root?.render(createElement(PetAvatar, { name, speciesId, scarf: state.settings.scarf, outfit: state.settings.outfit }));
     controls.place();
   }
@@ -457,7 +458,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       !sameOutfit(photoOutfit(currentImage), photoOutfit(nextImage)) ||
       !sameCut(currentImage?.look, nextImage?.look) ||
       next.pet.name !== state.pet.name || next.pet.speciesId !== state.pet.speciesId ||
-      next.settings.scarf !== state.settings.scarf || next.settings.outfit !== state.settings.outfit;
+      next.settings.scarf !== state.settings.scarf || next.settings.outfit !== state.settings.outfit ||
+      wornHat(next, next.pet.speciesId) !== wornHat(state, state.pet.speciesId);
     const resized = next.settings.sizePx !== state.settings.sizePx;
     const newScene = getSharedScene(next);
     const old = scene.anchor, anchor = newScene.anchor;

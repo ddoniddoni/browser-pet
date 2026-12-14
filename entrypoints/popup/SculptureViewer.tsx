@@ -1,23 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { t } from '../../shared/i18n';
 import type { Scarf, Outfit } from '../../shared/contracts/character';
+import type { HatId } from '../../shared/contracts/hats';
 import type { PetSpeciesId } from '../../features/pet/definitions/species';
 import { sculpt } from '../../features/pet/sculpture/model';
 import { createSculptureView } from '../../features/pet/sculpture/render';
 
 const presets = [[0,'sculptFront'],[90,'sculptSide'],[180,'sculptBack']] as const;
-export default function SculptureViewer({id, name, scarf, outfit}: {id: PetSpeciesId; name: string; scarf: Scarf; outfit: Outfit}) {
+export default function SculptureViewer({id, name, scarf, outfit, hat}: {id: PetSpeciesId; name: string; scarf: Scarf; outfit: Outfit; hat?: HatId}) {
   const canvas=useRef<HTMLCanvasElement>(null), range=useRef<HTMLInputElement>(null), fallback=useRef<HTMLParagraphElement>(null);
   const view=useRef<ReturnType<typeof createSculptureView>>(undefined), angle=useRef(20);
   const drag=useRef<{id:number; x:number; angle:number} | null>(null);
   useEffect(()=>{
     if(!canvas.current) return;
-    const current=createSculptureView(canvas.current,sculpt(id,scarf,outfit));
+    const current=createSculptureView(canvas.current,sculpt(id,scarf,outfit,1,hat));
     view.current=current;
     if(fallback.current)fallback.current.hidden=!!current;
     current?.rotate(angle.current);
     return ()=>{ current?.dispose(); view.current=undefined; drag.current=null; };
-  },[id,scarf,outfit]);
+  },[id,scarf,outfit,hat]);
   function rotate(value:number){
     angle.current=value;
     if(range.current)range.current.value=String(Math.round(value));

@@ -104,6 +104,9 @@ test('팝업 수첩 탭은 방향키로 넘기고 크리스마스 밤에는 다�
     await expect(popup.getByRole('tab', { name: '모험', exact: true })).toBeFocused();
     await expect(popup.getByRole('heading', { name: /기념품 선반/ })).toBeVisible();
     await popup.keyboard.press('ArrowRight');
+    await expect(popup.getByRole('tab', { name: '모자', exact: true })).toBeFocused();
+    await expect(popup.getByRole('heading', { name: /모은 모자/ })).toBeVisible();
+    await popup.keyboard.press('ArrowRight');
     await expect(popup.getByRole('tab', { name: '산책길', exact: true })).toBeFocused();
     await expect(popup.getByRole('application', { name: '산책길 도화지' })).toBeVisible();
     await expect(popup.getByRole('button', { name: '먹이 주기', exact: true })).toBeHidden();

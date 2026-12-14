@@ -2201,5 +2201,144 @@
   },
   "aimHint": {
     "message": "ドラッグしてポイ!"
+  },
+  "tabHats": {
+    "message": "ぼうし"
+  },
+  "hatTitle": {
+    "message": "ぼうしガチャ"
+  },
+  "hatTickets": {
+    "message": "ガチャ券 $value$枚",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatDraw": {
+    "message": "1枚使って引く"
+  },
+  "hatDrawing": {
+    "message": "箱を開けています"
+  },
+  "hatHint": {
+    "message": "今日のお願いを全部かなえるか、冒険から帰った友だちを迎えるとガチャ券を1枚もらえます。"
+  },
+  "hatSpares": {
+    "message": "かぶったぼうし $value$個。3個たまるとガチャ券1枚になります。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatNew": {
+    "message": "新しいぼうし! $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatAgain": {
+    "message": "また出ました。$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatRefund": {
+    "message": "かぶったぼうし3個がガチャ券1枚になりました。"
+  },
+  "hatNoTicket": {
+    "message": "ガチャ券がありません。お願いと冒険で集めましょう。"
+  },
+  "hatTicketEarned": {
+    "message": "ぼうしガチャ券も1枚もらいました。"
+  },
+  "hatCollection": {
+    "message": "集めたぼうし $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatUnknown": {
+    "message": "まだ見つけていないぼうし"
+  },
+  "hatWearHint": {
+    "message": "ぼうしを押すと$value$にかぶせます。もう一度押すと脱ぎます。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatWorn": {
+    "message": "$value$をかぶっています",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatBare": {
+    "message": "ぼうしなし"
+  },
+  "hatOnlySignature": {
+    "message": "ぼうしは最初の友だちがかぶります。写真の友だちは友だちタブで頭の飾りを選びます。"
+  },
+  "rarityCommon": {
+    "message": "ふつう"
+  },
+  "rarityUncommon": {
+    "message": "ちょっとレア"
+  },
+  "rarityRare": {
+    "message": "レア"
+  },
+  "rarityLegendary": {
+    "message": "伝説"
+  },
+  "hatAcorn": {
+    "message": "どんぐり帽"
+  },
+  "hatBeanie": {
+    "message": "ニット帽"
+  },
+  "hatStraw": {
+    "message": "麦わら帽子"
+  },
+  "hatBeret": {
+    "message": "ベレー帽"
+  },
+  "hatFrog": {
+    "message": "カエル帽"
+  },
+  "hatMushroom": {
+    "message": "キノコ帽"
+  },
+  "hatWizard": {
+    "message": "魔法使いの帽子"
+  },
+  "hatTopHat": {
+    "message": "シルクハット"
+  },
+  "hatCloud": {
+    "message": "虹の雲"
+  },
+  "hatCrown": {
+    "message": "金の王冠"
+  },
+  "hatPutOn": {
+    "message": "$value$にかぶせる",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1,5 +1,6 @@
 import { getPetDefinition, type PetSpeciesId } from '../definitions/species';
 import type { Scarf, Outfit } from '../../../shared/contracts/character';
+import type { HatId } from '../../../shared/contracts/hats';
 import { coatPaint, headwear } from './wardrobe';
 import { Clay, blend, mark, smooth, type Vec } from './clay';
 
@@ -46,7 +47,7 @@ function bodyPaint(outfit:Outfit,coat:Vec,dog:boolean,bird:boolean){
     return coatPaint(outfit,x,y,z,bird?blend(ground,milk,smooth((z-.25)*3)):ground);
   };
 }
-export function sculpt(stored:PetSpeciesId,scarf:Scarf,outfit:Outfit='none',detail=1) {
+export function sculpt(stored:PetSpeciesId,scarf:Scarf,outfit:Outfit='none',detail=1,hat?:HatId) {
   const id=getPetDefinition(stored).id, dog=id==='nurung', bird=id==='pongdang';
   const m=new Clay(detail),coat=dog?honey:bird?teal:chestnut;
   const hy=dog?.91:1.53,hz=dog?.50:.10;
@@ -131,7 +132,7 @@ export function sculpt(stored:PetSpeciesId,scarf:Scarf,outfit:Outfit='none',deta
     stroke(m,[[0,hy-.12,hz+.581],[0,hy-.17,hz+.586],[.044,hy-.195,hz+.572]],.014,ink);
   }
   const start=m.vertices.length;
-  headwear(m,outfit);
+  headwear(m,outfit,hat);
   if(dog)for(const v of m.vertices.slice(start)){v[1]-=.675;v[2]+=.382;}
   if(scarf!=='none'){
     m.part='body'; const col=fabrics[scarf],cy=dog?.66:1.095,cz=dog?.35:0;

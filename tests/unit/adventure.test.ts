@@ -62,6 +62,8 @@ describe('Background의 모험 처리', () => {
     // 모험을 다녀온 친구만 경험치를 받는다.
     expect(projectCompanion(p.read(), 'kkogit').care.xp).toBe(xp + 3);
     expect(p.read().care.xp).toBe(selected);
+    // 돌아온 친구를 맞이하면 모자 뽑기권을 한 장 받는다.
+    expect(p.read().hats?.tickets).toBe(2);
   });
   it('일찍 불러오면 기념품과 경험치 없이 모험을 끝낸다', async () => {
     const p = profile();
@@ -70,6 +72,7 @@ describe('Background의 모험 처리', () => {
     expect(await p.send({ action: 'recall' })).toMatchObject({ ok: true });
     expect(p.read().adventure).toBeUndefined();
     expect(p.read().souvenirs).toBeUndefined();
+    expect(p.read().hats).toBeUndefined();
     expect(p.read().care.xp).toBe(xp);
     expect(await p.send({ action: 'recall' })).toMatchObject({ ok: false, code: 'CONFLICT' });
   });

@@ -1,5 +1,6 @@
 import { dangleCycle, samplePose } from '../core/action-clock';
 import type { Outfit, Scarf } from '../../../shared/contracts/character';
+import type { HatId } from '../../../shared/contracts/hats';
 import type { PetSpeciesId } from '../definitions/species';
 import { habitMs } from '../core/habit-clock';
 import { cardboardBox } from './cardboard';
@@ -21,7 +22,7 @@ function propFor(action: string): Accessory | undefined {
   if (action.startsWith('MOUSE_')) return 'mouse';
 }
 export interface Miniature {
-  id: PetSpeciesId; scarf: Scarf; outfit: Outfit; action: string; yaw: number;
+  id: PetSpeciesId; scarf: Scarf; outfit: Outfit; hat?: HatId; action: string; yaw: number;
   mode: Mode; still: boolean; startedAt?: number;
 }
 
@@ -68,7 +69,7 @@ function painter(spec: Miniature, prop: Accessory | undefined, key: string) {
   let draw = rasters.get(key);
   if (draw) rasters.delete(key);
   else {
-    const shape = sculpt(spec.id,spec.scarf,spec.outfit,.64);
+    const shape = sculpt(spec.id,spec.scarf,spec.outfit,.64,spec.hat);
     draw = createRaster(prop ? shape.withProp(makers[prop]()) : shape);
     if (rasters.size >= 3) rasters.delete(rasters.keys().next().value!);
   }
@@ -77,7 +78,7 @@ function painter(spec: Miniature, prop: Accessory | undefined, key: string) {
 }
 function paint(ctx: CanvasRenderingContext2D, px: number, spec: Miniature, pose: ReturnType<typeof exposure>) {
   const {action,yaw,index,count,settle} = pose, prop = propFor(spec.action === 'HABIT' ? action : spec.action);
-  const shape = [spec.id,spec.outfit,spec.scarf,prop ?? ''].join('/');
+  const shape = [spec.id,spec.outfit,spec.scarf,spec.hat ?? '',prop ?? ''].join('/');
   const key = [shape,action,yaw,index,count,settle,px].join(':');
   let image = pictures.get(key);
   if (image) pictures.delete(key);

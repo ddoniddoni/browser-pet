@@ -1,6 +1,7 @@
 import { t, type PlainMessage } from '../i18n';
 import { isCounter, isRecord, type PetState } from './state';
 import { addCompanionXp, type CompanionId } from './companions';
+import { grantTicket } from './hats';
 
 // 하루에 소원 세 개. 쓰다듬기는 늘 들어 있고 나머지 둘은 날짜와 프로필 생성 시각으로 고른다.
 // 백업을 복원해 프로필 ID가 바뀌어도 같은 날의 소원은 그대로다.
@@ -76,7 +77,8 @@ export function viewWishes(state: PetState, now: number): WishView {
 
 export interface WishOutcome { state: PetState; fulfilled?: WishKind; bonus?: number; streak?: number }
 
-// 한 번의 행동을 오늘의 소원에 센다. 세 소원을 모두 채운 순간 행동한 친구에게 보너스 경험치를 준다.
+// 한 번의 행동을 오늘의 소원에 센다. 세 소원을 모두 채운 순간 행동한 친구에게 보너스 경험치를 주고,
+// 프로필에 모자 뽑기권 한 장을 준다.
 export function countWish(state: PetState, kind: WishKind, actor: CompanionId, now: number): WishOutcome {
   const view = viewWishes(state, now);
   const entry = view.wishes.find(item => item.wish.kind === kind);
@@ -91,7 +93,7 @@ export function countWish(state: PetState, kind: WishKind, actor: CompanionId, n
   const streak = view.streak + 1;
   wishes = { ...wishes, streak, streakDay: view.day };
   const bonus = streak % 7 === 0 ? weekBonusXp : wishBonusXp;
-  return { state: addCompanionXp({ ...state, wishes }, actor, bonus), fulfilled: kind, bonus, streak };
+  return { state: grantTicket(addCompanionXp({ ...state, wishes }, actor, bonus)), fulfilled: kind, bonus, streak };
 }
 
 export interface WishNews { fulfilled: Wish[]; bonus?: number; streak?: number }
@@ -107,5 +109,5 @@ export function wishNews(before: PetState, after: PetState, now: number): WishNe
 }
 
 export function wishText(news: WishNews) {
-  return [...news.fulfilled.map(wish => t('wishFulfilled', t(wish.label))), ...(news.bonus ? [t('wishBonus', news.bonus)] : [])].join(' ');
+  return [...news.fulfilled.map(wish => t('wishFulfilled', t(wish.label))), ...(news.bonus ? [t('wishBonus', news.bonus), t('hatTicketEarned')] : [])].join(' ');
 }

@@ -1003,3 +1003,15 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 196개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 27개 모두 통과했다. 새 시나리오는 마우스로 공 꺼내기와 Esc로 거두기, 왼쪽 위로 끌어 던질 때 저장된 떨어질 자리와 펫의 추격, 키보드로 바로 던지기를 확인한다.
 - 번들 Chromium 화면 캡처로 공을 내려놓은 모습, 끄는 중의 떨어질 자리 고리, 날아가는 공과 대각선으로 쫓는 펫을 눈으로 확인했다. 정식 Chrome에서 실제 마우스와 트랙패드로 던지는 손맛, 터치 화면은 확인하지 않았다.
 - 다음 작업: 정식 Chrome에서 마우스와 트랙패드로 여러 번 던져 보고 날아가는 거리(현재 0.35초 연장)가 알맞은지 조정한다.
+
+## 랜덤 모자 뽑기 (2026-12-15, VERIFY_PENDING)
+
+- 배경: 경쟁 제품 조사에서 고른 기능이다. 타자 펫 앱의 무작위 모자 상자와 희귀도를 돌봄 흐름에 맞게 옮겼다. 뽑기권은 결제가 아니라 소원과 모험으로만 얻는다.
+- 규칙: `shared/contracts/hats.ts`가 모자 10종과 희귀도 4단계(흔함 60%, 조금 귀함 28%, 귀함 10%, 전설 2%)를 정한다. 뽑는 결과는 요청 ID의 해시로 정해 재시도해도 같다(`rollHat`). 겹친 모자는 여분으로 쌓고 세 개마다 뽑기권 한 장을 돌려준다. 처음 프로필은 뽑기권 한 장으로 시작한다(`closetOf`). 오늘의 소원을 모두 이룬 순간(`countWish`)과 모험 기념품을 받을 때 한 장씩 준다(최대 99장).
+- 저장: 프로필 선택 필드 `hats`(`tickets`, `spares`, `owned`, 친구별 `worn`)를 더하고 `isPetState`에서 검사한다. 가지지 않은 모자를 쓴 기록은 거절한다. 팝업 전용 명령 `HAT`(`draw`, `wear`)를 Background 단일 쓰기 경로가 처리하고, 뽑기권이 없으면 CONFLICT로 거절한다. 모자장은 최상위 필드라 친구 투영에도 그대로 보인다.
+- 모습: `features/pet/sculpture/wardrobe.ts`의 머리 장식 자리에 모자 10종을 점토 모형으로 만들었다. 모자를 쓰면 옷에 딸린 머리 장식 대신 모자를 얹는다. `sculpt`, 작은 견본(`PetMiniature`), 웹페이지 모형(`page-figure`), 팝업 방과 입체 모형 보기에 모자를 전달한다. 모형을 쓸 수 없을 때의 벡터 대체 그림과 또또네컷 사진에는 모자를 그리지 않는다.
+- 화면: 팝업 수첩에 **모자** 탭(`HatPanel`)을 모험 다음에 두었다. 지금 친구의 모형, 뽑기권 수, 뽑기 버튼, 뽑은 모자 카드(희귀도 색, 바로 씌우기), 여분 안내, 10칸 모자장을 보여 준다. 못 찾은 칸은 희귀도 색의 점선 물음표로 보인다. 모자장 그림은 코드로 그렸다(`HatArt`). 모험 받기 문구와 소원 보너스 문구에 뽑기권을 받았다고 덧붙인다.
+- 변경 파일: `shared/contracts/{hats,state,commands,wishes}.ts`, `shared/storage/writer.ts`, `shared/messaging/state.ts`, `features/pet/sculpture/{wardrobe,model,miniature,page-figure}.ts`, `features/pet/runtime/page-cat.ts`, `components/PetMiniature.tsx`, `entrypoints/popup/{HatPanel,HatArt,App,AdventurePanel,PetRoom,PetWindow,SculptureViewer}.tsx`, `entrypoints/popup/hats.css`, 네 언어 문구(33개 키 추가), 테스트(`tests/unit/hats.test.ts`, `tests/e2e/hats.spec.ts` 신규, `wishes`와 `adventure` 단위 테스트에 뽑기권 확인, `friends-alive`의 탭 순서 반영), README, 사용 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 202개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 28개 모두 통과했다. 새 시나리오는 처음 뽑기권으로 뽑기, 뽑기권이 없을 때의 버튼 비활성, 바로 씌우기와 저장, 모자장에서 벗기기, 겹친 모자 세 개의 뽑기권 반환을 확인한다. 겹침은 임시 프로필 저장본에 모자장을 넣어 만들었다.
+- 세 친구에게 모자 10종을 씌운 앞뒤 모형을 렌더링해 눈으로 확인하고 버섯 모자의 점무늬를 고쳤다. 번들 Chromium 화면 캡처로 모자 탭과 마법사 모자를 쓴 웹페이지 친구를 확인하고, 모자장 칸의 희귀도 색이 덮이던 문제를 고쳤다. 정식 Chrome에서의 수동 확인과 64px보다 작은 크기에서의 모자 가독성은 확인하지 않았다.
+- 다음 작업: 정식 Chrome에서 소원과 모험으로 뽑기권을 받아 뽑아 보고, 32px 크기에서도 모자가 알아볼 만한지 본다.

@@ -10,6 +10,7 @@ import { defaultRoom } from '../contracts/room';
 import { accessoryLevel, cushionLevel, levelOf } from '../contracts/levels';
 import { countWish, type WishKind } from '../contracts/wishes';
 import { hasReturned, maxSouvenirCount, startAdventure, trips } from '../contracts/adventure';
+import { closetOf, drawHat, grantTicket, wearHat } from '../contracts/hats';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -408,7 +409,21 @@ export function createStateWriter(storage: LocalState) {
               const count = Math.min(maxSouvenirCount, (stored.souvenirs?.[trip.place] ?? 0) + 1);
               base.souvenirs = { ...stored.souvenirs, [trip.place]: count };
               if (hasCompanion(base, trip.id)) base = addCompanionXp(base, trip.id, trips[trip.trip].xp);
+              base = grantTicket(base);
             }
+          }
+          break;
+        }
+        case 'HAT': {
+          const request = command.payload, closet = closetOf(stored);
+          if (request.action === 'draw') {
+            const draw = drawHat(closet, command.requestId);
+            if (!draw) return failure('CONFLICT', t('hatNoTicket'));
+            base = { ...stored, hats: draw.closet };
+          } else {
+            const hats = wearHat(closet, request.speciesId, request.hat);
+            if (!hats) return conflict();
+            base = { ...stored, hats };
           }
           break;
         }
