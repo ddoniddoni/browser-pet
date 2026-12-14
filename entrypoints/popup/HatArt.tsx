@@ -68,4 +68,18 @@ const art: Record<HatId, React.ReactNode> = {
     <circle cx="8" cy="15" r="2" fill="#eeba55" /><circle cx="24" cy="11" r="2" fill="#eeba55" /><circle cx="40" cy="15" r="2" fill="#eeba55" />
     <circle cx="24" cy="27" r="2.5" fill="#c83446" /><circle cx="16" cy="28" r="1.8" fill="#4678c8" /><circle cx="32" cy="28" r="1.8" fill="#4678c8" />
   </>,
+  sunrise: <>
+    <path d="M24 9v-3M15 12l-2-2M33 12l2-2M11 19H8M37 19h3" stroke="#f4be52" strokeWidth={1.8} strokeLinecap="round" />
+    <circle cx="24" cy="20" r="9" fill="#e84834" stroke="#f4be52" strokeWidth={2} />
+    <path d="M14 30c0-3 2-5 5-5 1-2 3-3 5-3s4 1 5 3c3 0 5 2 5 5z" fill="#fcfaf6" {...line} />
+    <path d="M7 40c4-7 10-10 17-10s13 3 17 10" stroke="#d6403a" strokeWidth={3} fill="none" strokeLinecap="round" />
+  </>,
+  jobawi: <>
+    <path d="M8 36c0-12 7-20 16-20s16 8 16 20l-4 1c0-9-5-15-12-15s-12 6-12 15z" fill="#383052" {...line} />
+    <path d="M9 33c1-7 4-11 8-13M39 33c-1-7-4-11-8-13" stroke="#c63e46" strokeWidth={2} fill="none" />
+    <path d="M24 16c-2 3-2 6 0 9" stroke="#c63e46" strokeWidth={1.6} fill="none" />
+    <circle cx="24" cy="27" r="3" fill="#e87060" {...line} />
+    <circle cx="18" cy="26" r="1.8" fill="#60aa8c" /><circle cx="30" cy="26" r="1.8" fill="#60aa8c" />
+    <path d="M24 30v8M22 38h4" stroke="#c63e46" strokeWidth={1.6} strokeLinecap="round" />
+  </>,
 };

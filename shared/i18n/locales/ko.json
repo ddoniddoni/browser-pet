@@ -2445,5 +2445,113 @@
   },
   "diaryEndFestive": {
     "message": "정말 신나는 하루였다!"
+  },
+  "raritySeasonal": {
+    "message": "새해 한정"
+  },
+  "hatSunrise": {
+    "message": "해돋이 머리띠"
+  },
+  "hatJobawi": {
+    "message": "조바위"
+  },
+  "hatSeasonalUnknown": {
+    "message": "새해 복주머니에서만 나오는 모자"
+  },
+  "diaryPouch": {
+    "message": "새해 복주머니를 열었다."
+  },
+  "pouchTitle": {
+    "message": "새해 복주머니"
+  },
+  "pouchCount": {
+    "message": "올해 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchIntro": {
+    "message": "12월 29일부터 1월 4일까지 하루에 한 번 열 수 있어요. 모자 뽑기권 한 장과 덕담이 들어 있어요."
+  },
+  "pouchOpen": {
+    "message": "복주머니 열기"
+  },
+  "pouchFortuneLabel": {
+    "message": "덕담"
+  },
+  "pouchTicket": {
+    "message": "모자 뽑기권 한 장을 받았어요."
+  },
+  "pouchHat": {
+    "message": "새해 한정 모자도 들어 있었어요: $value$. 모자 탭에서 씌워 보세요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchTomorrow": {
+    "message": "내일 또 열 수 있어요."
+  },
+  "pouchLast": {
+    "message": "올해 복주머니를 모두 열었어요. 새해 복 많이 받아요!"
+  },
+  "pouchHatHint": {
+    "message": "첫째와 셋째 복주머니에는 새해 한정 모자가 들어 있어요."
+  },
+  "pouchClosed": {
+    "message": "복주머니는 새해 주간에 하루 한 번만 열 수 있어요."
+  },
+  "speechNewYearEve": {
+    "message": "복주머니 열어 봤어? 곧 새해야!"
+  },
+  "speechNewYearAfter": {
+    "message": "떡국 먹고 한 살 더 먹었어!"
+  },
+  "fortuneNap": {
+    "message": "올해는 낮잠이 아주 달콤할 거래요."
+  },
+  "fortuneSnack": {
+    "message": "맛있는 간식이 자주 찾아올 거예요."
+  },
+  "fortuneSunny": {
+    "message": "창가에 햇볕이 오래 머무는 한 해가 될 거예요."
+  },
+  "fortuneFriend": {
+    "message": "반가운 얼굴을 자주 만나게 될 거예요."
+  },
+  "fortuneWalk": {
+    "message": "산책길마다 좋은 일이 하나씩 숨어 있대요."
+  },
+  "fortuneHat": {
+    "message": "머리 위에 행운이 살포시 앉을 거예요."
+  },
+  "fortunePaws": {
+    "message": "발걸음이 가볍고 폭신한 한 해래요."
+  },
+  "fortuneStar": {
+    "message": "밤하늘의 별이 소원을 하나 들어줄 거예요."
+  },
+  "fortuneCozy": {
+    "message": "따뜻한 담요 같은 날이 많을 거예요."
+  },
+  "fortuneBrave": {
+    "message": "새로운 일에 용기 낼 일이 생길 거예요. 잘할 거예요!"
+  },
+  "fortuneSong": {
+    "message": "콧노래가 절로 나는 날이 많을 거예요."
+  },
+  "fortuneWish": {
+    "message": "마음속 작은 소원이 꼭 이루어질 거예요."
+  },
+  "diaryPouchHat": {
+    "message": "복주머니 안에는 $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

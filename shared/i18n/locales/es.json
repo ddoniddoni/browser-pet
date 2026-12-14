@@ -2445,5 +2445,113 @@
   },
   "diaryEndFestive": {
     "message": "¡Qué día tan alegre!"
+  },
+  "raritySeasonal": {
+    "message": "Solo Año Nuevo"
+  },
+  "hatSunrise": {
+    "message": "Diadema de amanecer"
+  },
+  "hatJobawi": {
+    "message": "Gorro jobawi"
+  },
+  "hatSeasonalUnknown": {
+    "message": "Gorro que solo sale de las bolsitas de Año Nuevo"
+  },
+  "diaryPouch": {
+    "message": "Abrimos una bolsita de la suerte de Año Nuevo."
+  },
+  "pouchTitle": {
+    "message": "Bolsita de la suerte"
+  },
+  "pouchCount": {
+    "message": "Este año $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchIntro": {
+    "message": "Abre una al día del 29 de diciembre al 4 de enero. Cada una trae un boleto de gorro y un buen deseo."
+  },
+  "pouchOpen": {
+    "message": "Abrir la bolsita"
+  },
+  "pouchFortuneLabel": {
+    "message": "Buen deseo"
+  },
+  "pouchTicket": {
+    "message": "Recibiste un boleto de gorro."
+  },
+  "pouchHat": {
+    "message": "También había un gorro de Año Nuevo: $value$. Pruébalo en la pestaña Gorros.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchTomorrow": {
+    "message": "Mañana puedes abrir otra."
+  },
+  "pouchLast": {
+    "message": "Abriste todas las bolsitas de este año. ¡Feliz Año Nuevo!"
+  },
+  "pouchHatHint": {
+    "message": "La primera y la tercera bolsita traen gorros de Año Nuevo."
+  },
+  "pouchClosed": {
+    "message": "Las bolsitas solo se abren una vez al día en la semana de Año Nuevo."
+  },
+  "speechNewYearEve": {
+    "message": "¿Abriste una bolsita? ¡Ya casi es Año Nuevo!"
+  },
+  "speechNewYearAfter": {
+    "message": "¡Comí sopa de pastel de arroz y ya soy un año mayor!"
+  },
+  "fortuneNap": {
+    "message": "Este año tus siestas serán muy dulces."
+  },
+  "fortuneSnack": {
+    "message": "Te llegarán ricos bocadillos a menudo."
+  },
+  "fortuneSunny": {
+    "message": "El sol se quedará largo rato en tu ventana."
+  },
+  "fortuneFriend": {
+    "message": "Verás a menudo caras que te alegran."
+  },
+  "fortuneWalk": {
+    "message": "Cada paseo esconde un poquito de suerte."
+  },
+  "fortuneHat": {
+    "message": "La suerte se posará suavemente en tu cabeza."
+  },
+  "fortunePaws": {
+    "message": "Un año de pasos ligeros y suaves."
+  },
+  "fortuneStar": {
+    "message": "Una estrella cumplirá uno de tus deseos."
+  },
+  "fortuneCozy": {
+    "message": "Muchos días se sentirán como una manta tibia."
+  },
+  "fortuneBrave": {
+    "message": "Encontrarás valor para algo nuevo. ¡Lo harás bien!"
+  },
+  "fortuneSong": {
+    "message": "A menudo te sorprenderás tarareando."
+  },
+  "fortuneWish": {
+    "message": "Un pequeño deseo de tu corazón se cumplirá."
+  },
+  "diaryPouchHat": {
+    "message": "Dentro de la bolsita: ¡$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

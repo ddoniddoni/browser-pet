@@ -30,6 +30,7 @@
 [data-rarity='uncommon'] { --tier: #6c9a58; }
 [data-rarity='rare'] { --tier: #5a82bd; }
 [data-rarity='legendary'] { --tier: #d39a2c; }
+[data-rarity='seasonal'] { --tier: #c8463e; }
 @media (prefers-reduced-motion: no-preference) {
   .hat-panel:not([data-still]) .hat-reveal { animation: hat-pop .42s cubic-bezier(.3, 1.5, .5, 1); }
   .hat-panel:not([data-still]) .hat-reveal[data-rarity='legendary'] .hat-reveal-art { animation: hat-shine 1.6s ease-in-out 2; }
@@ -38,7 +39,7 @@
 @keyframes hat-shine { 50% { box-shadow: 0 0 0 4px #f6d68d; } }
 .hat-closet { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #e2d3c2; }
 .hat-closet h3 { margin: 0; font-size: 13px; color: #5d4540; }
-.hat-closet ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.hat-closet ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 .hat-closet li { min-width: 0; }
 .hat-slot {
   position: relative; display: grid; justify-items: center; align-content: start; gap: 2px; width: 100%; min-height: 64px;

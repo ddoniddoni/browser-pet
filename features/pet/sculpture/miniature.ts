@@ -6,17 +6,18 @@ import { habitMs } from '../core/habit-clock';
 import { cardboardBox } from './cardboard';
 import { mealMs } from '../core/meal';
 import { sculpt } from './model';
-import { openBook, playBall, supperDish, windupMouse } from './props';
+import { openBook, playBall, riceCakeSoup, supperDish, windupMouse } from './props';
+import { newYearSeason } from '../core/season';
 import { rigFor } from './pose';
 import { smooth } from './clay';
 import { createRaster } from './raster';
 
 export type Mode = 'still' | 'pose' | 'bedtime' | 'meal';
-type Accessory = 'dish' | 'book' | 'ball' | 'mouse' | 'box';
-const makers = {dish: supperDish, book: openBook, ball: playBall, mouse: windupMouse, box:cardboardBox};
+type Accessory = 'dish' | 'soup' | 'book' | 'ball' | 'mouse' | 'box';
+const makers = {dish: supperDish, soup: riceCakeSoup, book: openBook, ball: playBall, mouse: windupMouse, box:cardboardBox};
 function propFor(action: string): Accessory | undefined {
   if (action === 'BOX') return 'box';
-  if (action === 'EAT') return 'dish';
+  if (action === 'EAT') return newYearSeason(new Date()) ? 'soup' : 'dish';
   if (action === 'READ') return 'book';
   if (action === 'FETCH' || action === 'BAT' || action === 'PLAY_LOOK') return 'ball';
   if (action.startsWith('MOUSE_')) return 'mouse';

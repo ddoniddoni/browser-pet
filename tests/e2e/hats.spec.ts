@@ -16,13 +16,14 @@ test('처음 받은 뽑기권으로 모자를 뽑고, 모은 모자를 친구에
     await popup.goto(popupUrl);
     await popup.getByRole('tab', { name: '모자', exact: true }).click();
     const panel = popup.getByRole('tabpanel', { name: '모자' });
-    await expect(panel.getByRole('heading', { name: '모은 모자 0/10' })).toBeVisible();
+    await expect(panel.getByRole('heading', { name: '모은 모자 0/12' })).toBeVisible();
     await expect(panel).toContainText('뽑기권 1장');
     await expect(panel.getByRole('listitem', { name: '아직 못 찾은 모자' })).toHaveCount(10);
+    await expect(panel.getByRole('listitem', { name: '새해 복주머니에서만 나오는 모자' })).toHaveCount(2);
 
     await panel.getByRole('button', { name: '한 장 써서 뽑기' }).click();
     await expect(panel.locator('.hat-reveal')).toContainText('새 모자예요!');
-    await expect(panel.getByRole('heading', { name: '모은 모자 1/10' })).toBeVisible();
+    await expect(panel.getByRole('heading', { name: '모은 모자 1/12' })).toBeVisible();
     await expect(panel).toContainText('뽑기권 0장');
     await expect(panel.getByRole('button', { name: '한 장 써서 뽑기' })).toBeDisabled();
 
@@ -49,7 +50,7 @@ test('처음 받은 뽑기권으로 모자를 뽑고, 모은 모자를 친구에
       value.revision += 1;
       await chrome.storage.local.set({ [key]: value });
     });
-    await expect(panel.getByRole('heading', { name: '모은 모자 10/10' })).toBeVisible();
+    await expect(panel.getByRole('heading', { name: '모은 모자 10/12' })).toBeVisible();
     await panel.getByRole('button', { name: '한 장 써서 뽑기' }).click();
     await expect(panel.locator('.hat-reveal')).toContainText('또 나왔어요.');
     await expect(panel.locator('.hat-reveal')).toContainText('겹친 모자 세 개가 뽑기권 한 장이 됐어요.');

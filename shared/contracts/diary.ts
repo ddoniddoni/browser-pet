@@ -16,6 +16,8 @@ export interface DiaryDay {
   levels?: { id: CompanionId; level: number }[];
   // 그날 소원을 모두 들어줬다면 그때의 연속 일수.
   wishes?: number;
+  // 새해 복주머니를 연 날.
+  pouch?: true;
 }
 
 export const diaryDays = 30;
@@ -40,12 +42,13 @@ const isLevel = (v: unknown): v is { id: CompanionId; level: number } =>
 export function validDiaryDay(value: unknown): value is DiaryDay {
   if (!isRecord(value) || typeof value.day !== 'string' || !dayPattern.test(value.day)) return false;
   const keys = Object.keys(value);
-  if (keys.some(key => !['day', 'acts', 'trips', 'hats', 'levels', 'wishes'].includes(key))) return false;
+  if (keys.some(key => !['day', 'acts', 'trips', 'hats', 'levels', 'wishes', 'pouch'].includes(key))) return false;
   if (Object.hasOwn(value, 'acts') && !validActs(value.acts)) return false;
   if (Object.hasOwn(value, 'trips') && !validList(value.trips, isTrip)) return false;
   if (Object.hasOwn(value, 'hats') && !validList(value.hats, isHatId)) return false;
   if (Object.hasOwn(value, 'levels') && !validList(value.levels, isLevel)) return false;
   if (Object.hasOwn(value, 'wishes') && (!isCounter(value.wishes) || value.wishes < 1)) return false;
+  if (Object.hasOwn(value, 'pouch') && value.pouch !== true) return false;
   return keys.length > 1;
 }
 
@@ -65,8 +68,9 @@ function xpOf(state: PetState, id: CompanionId) {
 export function writeDiary(before: PetState, after: PetState, event: DiaryEvent, now: number): PetState {
   const day = localDay(now);
   const pages = after.diary ?? [];
-  const last = pages.at(-1);
-  const page: DiaryDay = last?.day === day ? structuredClone(last) : { day };
+  // 기기 시계가 거꾸로 가도 날짜 순서를 지킨다. 같은 날의 장이 있으면 그 장에 이어 쓴다.
+  const found = pages.find(item => item.day === day);
+  const page: DiaryDay = found ? structuredClone(found) : { day };
   let changed = false;
   const push = <T>(list: T[] | undefined, item: T) => {
     changed = true;
@@ -90,17 +94,20 @@ export function writeDiary(before: PetState, after: PetState, event: DiaryEvent,
   }
   const wishBefore = viewWishes(before, now), wishAfter = viewWishes(after, now);
   if (wishAfter.allDone && !wishBefore.allDone) { page.wishes = wishAfter.streak; changed = true; }
+  if ((after.newYear?.days.length ?? 0) > (before.newYear?.season === after.newYear?.season ? before.newYear?.days.length ?? 0 : 0)) {
+    page.pouch = true; changed = true;
+  }
 
   if (!changed) return after;
-  const rest = last?.day === day ? pages.slice(0, -1) : pages;
-  return { ...after, diary: [...rest, page].slice(-diaryDays) };
+  const diary = [...pages.filter(item => item.day !== day), page].sort((a, b) => a.day < b.day ? -1 : 1);
+  return { ...after, diary: diary.slice(-diaryDays) };
 }
 
 export type DiaryMood = 'cozy' | 'busy' | 'festive';
 export function diaryMood(page: DiaryDay): DiaryMood {
   const acts = Object.values(page.acts ?? {}).reduce((sum, acts) =>
     sum + Object.values(acts ?? {}).reduce((a, b) => a + (b ?? 0), 0), 0);
-  const big = (page.trips?.length ?? 0) + (page.hats?.length ?? 0) + (page.levels?.length ?? 0) + (page.wishes ? 1 : 0);
+  const big = (page.trips?.length ?? 0) + (page.hats?.length ?? 0) + (page.levels?.length ?? 0) + (page.wishes ? 1 : 0) + (page.pouch ? 1 : 0);
   if (acts + 3 * big >= 15) return 'festive';
   if (acts + 3 * big >= 5) return 'busy';
   return 'cozy';

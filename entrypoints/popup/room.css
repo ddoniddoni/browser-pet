@@ -161,6 +161,13 @@
 .room-sky[data-drift=glint] .room-drift { top: var(--y); width: 3px; height: 3px; background: #fffbe8; box-shadow: 0 0 4px 1px #fff7cf; animation-name: sky-twinkle; }
 .room-sky[data-drift=firefly] .room-drift { top: var(--y); width: 3px; height: 3px; background: #f3f7a6; box-shadow: 0 0 5px 2px rgb(226 240 120 / 70%); animation-name: sky-firefly; }
 .room-sky[data-drift=glint] .room-drift:nth-child(2n), .room-sky[data-drift=firefly] .room-drift:nth-child(2n) { display: none; }
+.room-sky[data-drift=firework] .room-drift {
+  top: calc(var(--y) * .6); width: 3px; height: 3px; background: #fff3c4;
+  box-shadow: 0 -7px #f6c75a, 5px -5px #ef6f6c, 7px 0 #f6c75a, 5px 5px #8fd0f0, 0 7px #ef6f6c, -5px 5px #f6c75a, -7px 0 #8fd0f0, -5px -5px #ef6f6c;
+  animation-name: sky-burst;
+}
+.room-sky[data-drift=firework] .room-drift:not(:nth-child(3n)) { display: none; }
+@keyframes sky-burst { 0% { scale: .2; opacity: 0; } 12% { opacity: 1; } 55% { scale: 1.15; opacity: .95; } 75%, 100% { scale: 1.35; opacity: 0; } }
 @keyframes sky-fall { to { translate: 6cqw 120cqh; } }
 @keyframes sky-flutter { 0% { translate: 0 0; rotate: 0deg; } 50% { translate: 12cqw 60cqh; rotate: 160deg; } 100% { translate: 4cqw 120cqh; rotate: 320deg; } }
 @keyframes sky-twinkle { 0%,100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.2; } }

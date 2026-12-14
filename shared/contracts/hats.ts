@@ -4,14 +4,16 @@ import { isPetSpeciesId, type PetSpeciesId } from '../../features/pet/definition
 
 // 모자 뽑기. 뽑기권으로 무작위 모자를 하나 받고, 모은 모자는 기본 친구 셋이 각자 골라 쓴다.
 export const rarities = ['common', 'uncommon', 'rare', 'legendary'] as const;
-export type Rarity = typeof rarities[number];
+type DrawRarity = typeof rarities[number];
+// 한정 모자는 뽑기에서 나오지 않고 새해 복주머니에서만 받는다.
+export type Rarity = DrawRarity | 'seasonal';
 // 백분율. 합은 100이다.
-export const rarityOdds: Record<Rarity, number> = { common: 60, uncommon: 28, rare: 10, legendary: 2 };
+export const rarityOdds: Record<DrawRarity, number> = { common: 60, uncommon: 28, rare: 10, legendary: 2 };
 export const rarityLabels: Record<Rarity, PlainMessage> = {
-  common: 'rarityCommon', uncommon: 'rarityUncommon', rare: 'rarityRare', legendary: 'rarityLegendary',
+  common: 'rarityCommon', uncommon: 'rarityUncommon', rare: 'rarityRare', legendary: 'rarityLegendary', seasonal: 'raritySeasonal',
 };
 
-export const hatIds = ['acorn', 'beanie', 'straw', 'beret', 'frog', 'mushroom', 'wizard', 'tophat', 'cloud', 'crown'] as const;
+export const hatIds = ['acorn', 'beanie', 'straw', 'beret', 'frog', 'mushroom', 'wizard', 'tophat', 'cloud', 'crown', 'sunrise', 'jobawi'] as const;
 export type HatId = typeof hatIds[number];
 export const hats: Record<HatId, { rarity: Rarity; label: PlainMessage }> = {
   acorn: { rarity: 'common', label: 'hatAcorn' },
@@ -24,6 +26,8 @@ export const hats: Record<HatId, { rarity: Rarity; label: PlainMessage }> = {
   tophat: { rarity: 'rare', label: 'hatTopHat' },
   cloud: { rarity: 'legendary', label: 'hatCloud' },
   crown: { rarity: 'legendary', label: 'hatCrown' },
+  sunrise: { rarity: 'seasonal', label: 'hatSunrise' },
+  jobawi: { rarity: 'seasonal', label: 'hatJobawi' },
 };
 export const isHatId = (value: unknown): value is HatId => hatIds.some(id => id === value);
 
@@ -70,7 +74,7 @@ function hash(text: string) {
 // 요청 ID로 결과를 정한다. 같은 요청을 다시 보내도 같은 모자가 나온다.
 export function rollHat(seed: string): HatId {
   const h = hash(seed + ':hat');
-  let roll = h % 100, rarity: Rarity = 'common';
+  let roll = h % 100, rarity: DrawRarity = 'common';
   for (const tier of rarities) {
     if (roll < rarityOdds[tier]) { rarity = tier; break; }
     roll -= rarityOdds[tier];
@@ -112,4 +116,9 @@ export function wearHat(closet: HatCloset, id: PetSpeciesId, hat: HatId | null):
 // 저장 전후를 비교해 방금 나온 모자를 찾는다.
 export function drawnHat(before: HatCloset, after: HatCloset): HatId | undefined {
   return hatIds.find(id => (after.owned[id] ?? 0) > (before.owned[id] ?? 0));
+}
+
+// 모자 하나를 모자장에 더한다. 복주머니 선물처럼 뽑기권을 쓰지 않을 때 쓴다.
+export function giveHat(closet: HatCloset, hat: HatId): HatCloset {
+  return { ...closet, owned: { ...closet.owned, [hat]: Math.min(maxHatCount, (closet.owned[hat] ?? 0) + 1) } };
 }

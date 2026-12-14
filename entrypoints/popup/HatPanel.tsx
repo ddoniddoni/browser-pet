@@ -74,7 +74,7 @@ export function HatPanel({ base, friend }: { base: PetState; friend: PetState })
       <p className="hat-note">{signature ? t('hatWearHint', friend.pet.name) : t('hatOnlySignature')}</p>
       <ul>{hatIds.map(id => {
         const count = closet.owned[id] ?? 0, label = t(hats[id].label), rarity = hats[id].rarity;
-        if (!count) return <li key={id} data-rarity={rarity} aria-label={t('hatUnknown')}>
+        if (!count) return <li key={id} data-rarity={rarity} aria-label={t(rarity === 'seasonal' ? 'hatSeasonalUnknown' : 'hatUnknown')}>
           <span className="hat-slot" aria-hidden="true">?</span>
         </li>;
         const content = <><HatArt hat={id} /><span>{label}</span>{count > 1 && <small>×{count}</small>}</>;

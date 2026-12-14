@@ -3,7 +3,7 @@ import { formatLocale, t, uiLanguage } from '../../shared/i18n';
 import type { PetState } from '../../shared/contracts/state';
 import { projectCompanion, type CompanionId } from '../../shared/contracts/companions';
 import { places } from '../../shared/contracts/adventure';
-import { hats } from '../../shared/contracts/hats';
+import { hats, type HatId } from '../../shared/contracts/hats';
 import { localDay, wishKinds, type WishKind } from '../../shared/contracts/wishes';
 import { diaryFriends, diaryMood, type DiaryDay } from '../../shared/contracts/diary';
 import './diary.css';
@@ -14,6 +14,7 @@ const actLines = {
 const moodStamps = { cozy: 'diaryCozy', busy: 'diaryBusy', festive: 'diaryFestive' } as const;
 const moodEnds = { cozy: 'diaryEndCozy', busy: 'diaryEndBusy', festive: 'diaryEndFestive' } as const;
 const gap = uiLanguage === 'ja' ? '' : ' ';
+const names = (list: HatId[]) => list.map(hat => t(hats[hat].label)).join(', ');
 
 function dateOf(day: string) {
   const [y, m, d] = day.split('-').map(Number);
@@ -41,8 +42,11 @@ export function DiaryPanel({ state }: { state: PetState }) {
   const index = Math.max(0, chosen ? pages.findIndex(page => page.day === chosen) : pages.length - 1);
   const page = pages[index] ?? pages.at(-1)!;
   const friends = diaryFriends(state, page);
-  const empty = !friends.length && !page.hats && !page.wishes;
+  const empty = !friends.length && !page.hats && !page.wishes && !page.pouch;
   const mood = diaryMood(page);
+  // 복주머니에서 받은 한정 모자와 뽑기로 나온 모자를 나눠 적는다.
+  const gifts = (page.hats ?? []).filter(hat => hats[hat].rarity === 'seasonal');
+  const drawn = (page.hats ?? []).filter(hat => hats[hat].rarity !== 'seasonal');
   const go = (step: number) => setChosen(pages[index + step]?.day ?? null);
 
   return <section className="diary-card" aria-labelledby={title}>
@@ -59,7 +63,8 @@ export function DiaryPanel({ state }: { state: PetState }) {
         <span className="diary-stamp" data-mood={mood} role="img" aria-label={t('diaryMood', t(moodStamps[mood]))}>{t(moodStamps[mood])}</span>
         <ul>
           {friends.map(id => <li key={id}><b className="diary-name">{projectCompanion(state, id).pet.name}</b>{' '}{friendLines(page, id)}</li>)}
-          {page.hats && <li>{t('diaryHat', page.hats.map(hat => t(hats[hat].label)).join(', '))}</li>}
+          {page.pouch && <li>{t('diaryPouch')}{gifts.length > 0 && gap + t('diaryPouchHat', names(gifts))}</li>}
+          {drawn.length > 0 && <li>{t('diaryHat', names(drawn))}</li>}
           {page.wishes && <li>{t('diaryWishes', page.wishes)}</li>}
         </ul>
         <p className="diary-end">{t(moodEnds[mood])}</p>

@@ -9,7 +9,9 @@ const flakes = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 export function RoomSky({ moment }: { moment: Moment }) {
-  const kind = moment.part === 'night' && moment.season === 'summer' ? 'firefly' : drifts[moment.season];
+  // 새해 주간의 밤에는 창밖에 불꽃이 터진다.
+  const kind = moment.part === 'night' && moment.newYearWeek ? 'firework'
+    : moment.part === 'night' && moment.season === 'summer' ? 'firefly' : drifts[moment.season];
   return <div className="room-sky" data-part={moment.part} data-drift={kind} aria-hidden="true">
     {moment.part === 'night' && <span className="room-moon" />}
     {flakes.map((f, i) => <span key={i} className="room-drift" style={{

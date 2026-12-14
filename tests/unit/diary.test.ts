@@ -42,6 +42,15 @@ describe('일기 규칙', () => {
     expect(next.diary!.at(-1)).toEqual({ day: localDay(noon), acts: { nurung: { play: 1 } } });
     expect(next.diary![0]!.day).toBe(old[1]!.day);
   });
+  it('기기 시계가 거꾸로 가도 날짜 순서를 지키고 같은 날 장에 이어 쓴다', () => {
+    const state = createPetState();
+    const later = writeDiary(state, state, { wish: 'pet', actor: 'nurung' }, noon + 2 * dayMs);
+    const back = writeDiary(later, later, { wish: 'feed', actor: 'nurung' }, noon);
+    expect(back.diary!.map(page => page.day)).toEqual([localDay(noon), localDay(noon + 2 * dayMs)]);
+    expect(validDiary(back.diary)).toBe(true);
+    const again = writeDiary(back, back, { wish: 'feed', actor: 'nurung' }, noon);
+    expect(again.diary![0]!.acts).toEqual({ nurung: { feed: 2 } });
+  });
   it('일기 형식을 검사한다', () => {
     const day = localDay(noon);
     expect(validDiary([{ day }])).toBe(false);
