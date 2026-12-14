@@ -1975,5 +1975,41 @@
   },
   "wishHintWalk": {
     "message": "おさんぽは散歩道タブから始めます。"
+  },
+  "mischiefMode": {
+    "message": "いたずらモード"
+  },
+  "mischiefHint": {
+    "message": "歩いたところに足あとが少し残り、10分ほどごとにメモを置いていきます。ページの内容は変わりません。"
+  },
+  "noteClose": {
+    "message": "メモを片づける"
+  },
+  "speechNote": {
+    "message": "メモ置いとくね!"
+  },
+  "noteSnack": {
+    "message": "おやつくれたらどいてあげる。"
+  },
+  "noteWater": {
+    "message": "お水を一杯飲んできて。"
+  },
+  "noteMySeat": {
+    "message": "ここはぼくの場所。足あとが証拠だよ。"
+  },
+  "noteOneTask": {
+    "message": "今日はやること一つだけ終わらせよう。"
+  },
+  "noteStretch": {
+    "message": "肩をぐーっと伸ばしてみて。"
+  },
+  "noteCallMe": {
+    "message": "ひまならぼくを呼んで。"
+  },
+  "noteNap": {
+    "message": "こっそりお昼寝するよ。ないしょね。"
+  },
+  "noteBlink": {
+    "message": "画面見すぎだよ。まばたき!"
   }
 }

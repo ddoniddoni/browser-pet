@@ -1975,5 +1975,41 @@
   },
   "wishHintWalk": {
     "message": "산책은 산책길 탭에서 시작해요."
+  },
+  "mischiefMode": {
+    "message": "장난 모드"
+  },
+  "mischiefHint": {
+    "message": "켜면 걸어간 자리에 발자국이 잠깐 남고, 10분쯤마다 쪽지를 두고 가요. 웹페이지 내용은 바꾸지 않아요."
+  },
+  "noteClose": {
+    "message": "쪽지 치우기"
+  },
+  "speechNote": {
+    "message": "쪽지 두고 갈게!"
+  },
+  "noteSnack": {
+    "message": "간식 주면 비켜 줄게."
+  },
+  "noteWater": {
+    "message": "물 한 잔 마시고 와."
+  },
+  "noteMySeat": {
+    "message": "여기 내 자리야. 발자국이 증거야."
+  },
+  "noteOneTask": {
+    "message": "오늘 할 일 하나만 끝내자."
+  },
+  "noteStretch": {
+    "message": "어깨 쭉 펴 봐."
+  },
+  "noteCallMe": {
+    "message": "심심하면 나 불러."
+  },
+  "noteNap": {
+    "message": "몰래 낮잠 잘 거야. 비밀이야."
+  },
+  "noteBlink": {
+    "message": "화면 너무 오래 봤어. 눈 깜빡!"
   }
 }

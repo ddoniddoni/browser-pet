@@ -20,6 +20,8 @@ import { isMealTime, mealMs } from '../core/meal';
 import { mouseUnlockXp } from '../../../shared/contracts/keepsakes';
 import { levelUp } from '../../../shared/contracts/levels';
 import { wishNews, wishText } from '../../../shared/contracts/wishes';
+import { noteBeat } from '../core/mischief';
+import { createMischief } from '../rendering/mischief';
 import { mouseFrame, mouseDuration } from '../core/mouse-game';
 import { ballFrame, playDuration } from '../core/ball-game';
 import type { Facing } from '../core/patrol';
@@ -72,6 +74,11 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   }
   let inspectYaw:number|undefined;
   const speech = createPetSpeech(container, button, initial.pet.createdAt, speciesId ? '-' + speciesId : '');
+  // 장난 모드의 발자국과 쪽지는 펫 상자 밖의 층에 그려야 펫을 따라 움직이지 않는다.
+  const mischiefLayer = document.createElement('div');
+  container.before(mischiefLayer);
+  const mischief = createMischief(mischiefLayer);
+  let mischiefShown = false;
   const events = new AbortController();
   const { signal } = events;
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -321,6 +328,28 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       imageFigure.paint(viewport.size, inspectYaw ?? (direction === 1 ? 18 : -18), reduced, action === 'PETTED' || action === 'WAVE' || action === 'EAT');
     }
     painted = true;
+    if (state.settings.mischief !== true) {
+      if (mischiefShown) { mischief.clear(); mischiefShown = false; }
+    } else {
+      mischiefShown = true;
+      const feet = { x: point.x + viewport.size / 2, y: point.y + viewport.size * 0.94 };
+      // 둥실 떠다니는 걸음새는 바닥에 발자국을 남기지 않는다.
+      const floating = !!speciesId && companionFor(state, speciesId).movement === 'float';
+      if (!reduced && !floating && action === 'WALK' && !game && !displayedDrag) mischief.walk(feet, viewport.size);
+      else mischief.rest();
+      // 쪽지는 알림을 맡은 친구 한 마리만, 사용자가 다른 일에 집중하지 않을 때 놓는다.
+      if (announcer) {
+        const beat = noteBeat(state.pet.createdAt, now);
+        if (beat.active && !studying && !alarm && !quietPage && menu.hidden && !game && !five && !displayedDrag && !held) {
+          const text = mischief.drop(beat.index, feet, viewport.size, viewport, reduced, button);
+          if (text) {
+            cheer = { key: 'note-' + beat.index, text: t('speechNote'), until: now + 4_000 };
+            controls.announcement.textContent = text;
+          }
+        }
+        next = Math.min(next ?? Infinity, beat.nextAt);
+      }
+    }
     if (container.hasAttribute('data-drawn-walk') !== walkingDrawnPath) container.toggleAttribute('data-drawn-walk', walkingDrawnPath);
     if (container.dataset.action !== action) {
       if (action === 'WALK') container.style.setProperty('--pet-step-offset', -(now % 720) + 'ms');
@@ -752,6 +781,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       preview.dispose();
       unschedule();
       speech.hide();
+      mischiefLayer.remove();
       figure?.dispose();
       imageFigure?.dispose();
       root?.unmount();
