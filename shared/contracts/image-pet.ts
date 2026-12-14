@@ -7,7 +7,22 @@ import { validLegacyHat, validPhotoOutfit, type OutfitPatch, type PhotoOutfit, t
 export const maxImagePets = 5;
 export const maxPetImageLength = 400_000;
 export type ImagePetId = `image-${string}`;
-export interface ImageLook { cutout: boolean; relief: boolean; faces?: 'left' | 'right' }
+// 지울 자리는 저장한 그림 안의 0~1 비율 좌표다.
+export type ErasePoint = [number, number];
+export const maxErasePoints = 8;
+export const defaultTolerance = 34, minTolerance = 8, maxTolerance = 96;
+export interface ImageLook {
+  cutout: boolean; relief: boolean; faces?: 'left' | 'right';
+  tolerance?: number; erase?: ErasePoint[]; trim?: true;
+}
+// 픽셀 결과를 바꾸는 값만 비교한다. 보는 방향은 CSS가 처리한다.
+export function sameCut(a?: ImageLook, b?: ImageLook) {
+  return a === b || (!!a && !!b && a.cutout === b.cutout && a.relief === b.relief && a.trim === b.trim &&
+    (a.tolerance ?? defaultTolerance) === (b.tolerance ?? defaultTolerance) &&
+    (a.erase?.length ?? 0) === (b.erase?.length ?? 0) &&
+    (a.erase ?? []).every(([x, y], i) => x === b.erase![i]![0] && y === b.erase![i]![1]));
+}
+export const sameLook = (a: ImageLook, b: ImageLook) => sameCut(a, b) && a.faces === b.faces;
 export interface PetAnimation { firstMs: number; frames: { image: string; ms: number }[] }
 export function sameAnimation(a?: PetAnimation, b?: PetAnimation) {
   return a === b || (!!a && !!b && a.firstMs === b.firstMs && a.frames.length === b.frames.length &&
@@ -20,10 +35,16 @@ export const maxGifFrames = 120;
 export const maxAnimationLength = 1_000_000;
 export const maxAnimationPixels = 512 * 512;
 export const originalLook: ImageLook = { cutout: false, relief: false };
-export const newImagePetLook: ImageLook = { cutout: true, relief: false };
+export const newImagePetLook: ImageLook = { cutout: true, relief: false, trim: true };
+const unit = (n: unknown) => typeof n === 'number' && n >= 0 && n <= 1;
 export function validImageLook(value: unknown): value is ImageLook {
-  return isRecord(value) && Object.keys(value).length === 2 + Number(Object.hasOwn(value, 'faces')) &&
-    (!Object.hasOwn(value, 'faces') || value.faces === 'left' || value.faces === 'right') && typeof value.cutout === 'boolean' && typeof value.relief === 'boolean';
+  return isRecord(value) && typeof value.cutout === 'boolean' && typeof value.relief === 'boolean' &&
+    Object.keys(value).every(key => ['cutout', 'relief', 'faces', 'tolerance', 'erase', 'trim'].includes(key)) &&
+    (!Object.hasOwn(value, 'faces') || value.faces === 'left' || value.faces === 'right') &&
+    (!Object.hasOwn(value, 'tolerance') || (Number.isInteger(value.tolerance) && (value.tolerance as number) >= minTolerance && (value.tolerance as number) <= maxTolerance)) &&
+    (!Object.hasOwn(value, 'erase') || (Array.isArray(value.erase) && value.erase.length > 0 && value.erase.length <= maxErasePoints &&
+      value.erase.every(point => Array.isArray(point) && point.length === 2 && unit(point[0]) && unit(point[1])))) &&
+    (!Object.hasOwn(value, 'trim') || value.trim === true);
 }
 export interface ImagePet extends PetPicture { look?: ImageLook; hat?: Placement; accessories?: PhotoOutfit; name: string; care: CareState; createdAt: number; companion: Companion }
 export type ImagePets = Partial<Record<ImagePetId, ImagePet>>;

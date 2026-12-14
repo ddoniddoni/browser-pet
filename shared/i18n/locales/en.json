@@ -1419,7 +1419,28 @@
     "message": "Face forward"
   },
   "imageBackgroundUncertain": {
-    "message": "The background color was unclear, so we kept it. Try a transparent PNG or a picture with a solid background."
+    "message": "The background color was hard to tell apart, so the original background was kept. Click the spots to erase under “Erase leftover background” below."
+  },
+  "imageTolerance": {
+    "message": "Background removal strength"
+  },
+  "imageTrim": {
+    "message": "Trim empty margins"
+  },
+  "imageTouchUp": {
+    "message": "Erase leftover background"
+  },
+  "imageTouchUpHint": {
+    "message": "Click a spot to erase the connected area of that color. Try it between the legs or on a second background color."
+  },
+  "imageTouchUpCanvas": {
+    "message": "Cutout preview. Move the crosshair with the arrow keys and press Enter to erase that spot."
+  },
+  "imageTouchUpUndo": {
+    "message": "Undo last spot"
+  },
+  "imageTouchUpReset": {
+    "message": "Restore all"
   },
   "imagePreviewError": {
     "message": "The effect preview is unavailable. Showing the original picture."
@@ -1641,6 +1662,15 @@
   },
   "walkPathTogetherStarted": {
     "message": "Your friends have started walking together."
+  },
+  "walkPathSavedStart": {
+    "message": "Walk separate paths"
+  },
+  "walkPathSavedMinimum": {
+    "message": "To walk separate paths, save a path for at least two friends who are out."
+  },
+  "walkPathSavedStarted": {
+    "message": "Your friends have started walking their own saved paths."
   },
   "walkPathStart": {
     "message": "Start walk"

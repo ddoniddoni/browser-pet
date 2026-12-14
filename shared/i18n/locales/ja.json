@@ -1419,7 +1419,28 @@
     "message": "正面に戻す"
   },
   "imageBackgroundUncertain": {
-    "message": "背景色を判別できなかったため、そのまま表示しています。透過PNGか単色背景の画像を使ってみてください。"
+    "message": "背景色を見分けにくいため、元の背景を残しました。下の「残った背景を自分で消す」で消したい場所を押してみてください。"
+  },
+  "imageTolerance": {
+    "message": "背景を消す強さ"
+  },
+  "imageTrim": {
+    "message": "余白を切って大きく表示"
+  },
+  "imageTouchUp": {
+    "message": "残った背景を自分で消す"
+  },
+  "imageTouchUpHint": {
+    "message": "消したい場所を押すと、その色とつながった部分が消えます。足の間や色の違う背景に使ってみてください。"
+  },
+  "imageTouchUpCanvas": {
+    "message": "背景を消した絵。矢印キーで十字を動かし、Enterでその場所を消します。"
+  },
+  "imageTouchUpUndo": {
+    "message": "最後の場所を取り消す"
+  },
+  "imageTouchUpReset": {
+    "message": "すべて元に戻す"
   },
   "imagePreviewError": {
     "message": "効果をプレビューできないため、元の画像を表示しています。"
@@ -1641,6 +1662,15 @@
   },
   "walkPathTogetherStarted": {
     "message": "友だちが一列に並んでおさんぽを始めました。"
+  },
+  "walkPathSavedStart": {
+    "message": "それぞれの道を歩く"
+  },
+  "walkPathSavedMinimum": {
+    "message": "それぞれの道を歩くには、外にいる友だちのうち2匹以上に道を保存してください。"
+  },
+  "walkPathSavedStarted": {
+    "message": "友だちがそれぞれの道を歩き始めました。"
   },
   "walkPathStart": {
     "message": "おさんぽ開始"

@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { browser } from 'wxt/browser';
 import { t } from '../shared/i18n';
 import { normalizePetName, type PetState } from '../shared/contracts/state';
-import { maxImagePets, newImagePetLook, originalLook, type ImagePet, type ImagePetEdit, type ImagePetId, type PetPicture } from '../shared/contracts/image-pet';
+import { maxImagePets, newImagePetLook, originalLook, sameLook, type ImagePet, type ImagePetEdit, type ImagePetId, type PetPicture } from '../shared/contracts/image-pet';
 import type { Movement } from '../shared/contracts/companions';
 import { addImagePet, editImagePet, patchCompanion, removeImagePet } from '../shared/messaging/state';
 import { preparePetImage } from '../shared/images/prepare-pet-image';
@@ -55,7 +55,7 @@ function PetEditor({ editor, state, close }: { editor: Editor; state: PetState; 
           if (size !== old.companion.settings.sizePx) patch.sizePx = size;
           if (movement !== old.companion.movement) patch.movement = movement;
           const was = old.look ?? originalLook;
-          if (look.cutout !== was.cutout || look.relief !== was.relief || look.faces !== was.faces) patch.look = look;
+          if (!sameLook(look, was)) patch.look = look;
           if (Object.keys(patch).length) await editImagePet(state, editor.id, patch);
         }
       } else {

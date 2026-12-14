@@ -1,5 +1,5 @@
 import { photoOutfit, sameOutfit } from '../../../shared/contracts/photo-accessories';
-import { isImagePetId, originalLook } from '../../../shared/contracts/image-pet';
+import { isImagePetId, originalLook, sameCut } from '../../../shared/contracts/image-pet';
 import { createPageImage } from '../rendering/page-image';
 import { type CompanionId, movementLabel, companionFor, companionRoute, projectCompanion, announcementCompanion } from '../../../shared/contracts/companions';
 import { agendaWindowRequest } from '../../../shared/contracts/agenda-window';
@@ -385,7 +385,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     const nextImage = uploaded ? next.imagePets?.[speciesId] : undefined;
     const appearanceChanged = currentImage?.image !== nextImage?.image ||
       !sameOutfit(photoOutfit(currentImage), photoOutfit(nextImage)) ||
-      currentImage?.look?.cutout !== nextImage?.look?.cutout || currentImage?.look?.relief !== nextImage?.look?.relief ||
+      !sameCut(currentImage?.look, nextImage?.look) ||
       next.pet.name !== state.pet.name || next.pet.speciesId !== state.pet.speciesId ||
       next.settings.scarf !== state.settings.scarf || next.settings.outfit !== state.settings.outfit;
     const resized = next.settings.sizePx !== state.settings.sizePx;

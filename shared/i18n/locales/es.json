@@ -1419,7 +1419,28 @@
     "message": "Volver al frente"
   },
   "imageBackgroundUncertain": {
-    "message": "El fondo se ha conservado porque no se distingue bien. Prueba con un PNG transparente o una imagen con fondo liso."
+    "message": "No se pudo distinguir el color del fondo y se conservó el original. Pulsa los puntos que quieras borrar en «Borrar el fondo restante», abajo."
+  },
+  "imageTolerance": {
+    "message": "Intensidad al borrar el fondo"
+  },
+  "imageTrim": {
+    "message": "Recortar los márgenes vacíos"
+  },
+  "imageTouchUp": {
+    "message": "Borrar el fondo restante"
+  },
+  "imageTouchUpHint": {
+    "message": "Pulsa un punto para borrar la zona conectada de ese color. Pruébalo entre las patas o en un fondo de otro color."
+  },
+  "imageTouchUpCanvas": {
+    "message": "Vista del recorte. Mueve la cruz con las flechas y pulsa Intro para borrar ese punto."
+  },
+  "imageTouchUpUndo": {
+    "message": "Deshacer el último punto"
+  },
+  "imageTouchUpReset": {
+    "message": "Restaurar todo"
   },
   "imagePreviewError": {
     "message": "No se pudo mostrar el efecto. Se muestra la imagen original."
@@ -1641,6 +1662,15 @@
   },
   "walkPathTogetherStarted": {
     "message": "Tus mascotas han empezado a pasear en fila."
+  },
+  "walkPathSavedStart": {
+    "message": "Pasear por separado"
+  },
+  "walkPathSavedMinimum": {
+    "message": "Para pasear por separado, guarda un camino para al menos dos mascotas que estén fuera."
+  },
+  "walkPathSavedStarted": {
+    "message": "Tus mascotas han empezado a recorrer sus propios caminos guardados."
   },
   "walkPathStart": {
     "message": "Iniciar paseo"

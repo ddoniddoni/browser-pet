@@ -83,9 +83,9 @@ export default function App() {
             {!enabled && <p className="profile-status">{t('hiddenOnPages')}</p>}
             {enabled && pending === null && <CurrentPageStatus settings={base.settings} name={friend.pet.name} />}
           </PetRoom>
-          <AtticRoster key={base.pet.id} state={base} attic={attic} enabled={enabled} />
+          <AtticRoster key={'roster:' + base.pet.id} state={base} attic={attic} enabled={enabled} />
           {center && pending === null &&
-            <WalkPathPanel key={base.pet.id} state={friend} friend={center} order={attic.order} />}
+            <WalkPathPanel key={'walk:' + base.pet.id} state={friend} friend={center} order={attic.order} />}
         </div>
         <div className="tool-shelf">
           <AgendaPanel key={'agenda:' + state.pet.id} state={state}/>
