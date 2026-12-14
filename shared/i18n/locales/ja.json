@@ -1689,5 +1689,123 @@
   },
   "accessorySize": {
     "message": "飾りの大きさ"
+  },
+  "imageEyes": {
+    "message": "まばたき"
+  },
+  "imageEyesOn": {
+    "message": "オン"
+  },
+  "imageEyesHint": {
+    "message": "両目の真ん中を順番に押してください。プレビューの友だちがまばたきし、なでると目を細めて笑います。"
+  },
+  "imageEyesCanvas": {
+    "message": "目の位置を選ぶ。矢印キーで十字を動かし、Enterで目を置きます。"
+  },
+  "imageEyeSize": {
+    "message": "目の大きさ"
+  },
+  "imageEyesUndo": {
+    "message": "最後の目を取り消す"
+  },
+  "imageEyesReset": {
+    "message": "目をすべて消す"
+  },
+  "friendCardSave": {
+    "message": "友だちカードを保存"
+  },
+  "friendCardSaved": {
+    "message": "友だちカードを保存しました。この絵をキャラクター追加に入れると、同じ友だちに会えます。"
+  },
+  "friendCardFailed": {
+    "message": "友だちカードを作れませんでした。もう一度お試しください。"
+  },
+  "friendCardLoaded": {
+    "message": "友だちカードから名前、見た目、歩き方を読み込みました。大きさと飾りは登録時に反映されます。"
+  },
+  "friendCardCaption": {
+    "message": "$value$ に作った友だちカード",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "friendCardHow": {
+    "message": "Browser Petのキャラクター追加にこの絵を入れてください"
+  },
+  "tabCare": {
+    "message": "お世話"
+  },
+  "tabWalk": {
+    "message": "散歩道"
+  },
+  "tabAlbum": {
+    "message": "アルバム"
+  },
+  "tabFriends": {
+    "message": "友だち"
+  },
+  "notebookTabs": {
+    "message": "観察ノート"
+  },
+  "albumProgress": {
+    "message": "集めた思い出 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourTap": {
+    "message": "はじめまして！わたしを押してみて？"
+  },
+  "tourDrag": {
+    "message": "今度はわたしをつかんで動かしてみて。"
+  },
+  "tourDone": {
+    "message": "ここで待ってるね。メニューの「お散歩を再開」を押すと、また歩くよ。"
+  },
+  "speechLunch": {
+    "message": "お昼ごはん、おいしかった？"
+  },
+  "speechWinter": {
+    "message": "外は雪みたい。あったかくしてね。"
+  },
+  "speechSpring": {
+    "message": "窓の外に花びらが舞ってるよ。"
+  },
+  "speechSummer": {
+    "message": "暑い日はお水をたくさん飲んでね。"
+  },
+  "speechAutumn": {
+    "message": "風が涼しくなったね。落ち葉の音がいいな。"
+  },
+  "speechChristmas": {
+    "message": "メリークリスマス！今日は特別な日だね。"
+  },
+  "speechNewYear": {
+    "message": "あけましておめでとう！今年も一緒に歩こうね。"
+  },
+  "roomAtticWinter": {
+    "message": "雪の降る屋根裏部屋"
+  },
+  "roomAtticSpring": {
+    "message": "花びらの屋根裏部屋"
+  },
+  "roomAtticAutumn": {
+    "message": "落ち葉の屋根裏部屋"
+  },
+  "roomAtticEvening": {
+    "message": "夕焼けの屋根裏部屋"
+  },
+  "roomAtticNight": {
+    "message": "星明かりの屋根裏部屋"
+  },
+  "roomAtticChristmas": {
+    "message": "クリスマスの屋根裏部屋"
+  },
+  "roomAtticNewYear": {
+    "message": "お正月の屋根裏部屋"
   }
 }

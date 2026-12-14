@@ -1689,5 +1689,123 @@
   },
   "accessorySize": {
     "message": "Accessory size"
+  },
+  "imageEyes": {
+    "message": "Blinking eyes"
+  },
+  "imageEyesOn": {
+    "message": "On"
+  },
+  "imageEyesHint": {
+    "message": "Click the center of each eye in turn. The preview friend will blink, and smile with its eyes when petted."
+  },
+  "imageEyesCanvas": {
+    "message": "Choose eye positions. Move the crosshair with the arrow keys and press Enter to mark an eye."
+  },
+  "imageEyeSize": {
+    "message": "Eye size"
+  },
+  "imageEyesUndo": {
+    "message": "Undo last eye"
+  },
+  "imageEyesReset": {
+    "message": "Remove both eyes"
+  },
+  "friendCardSave": {
+    "message": "Save friend card"
+  },
+  "friendCardSaved": {
+    "message": "Friend card saved. Whoever adds this picture as a character will meet the same friend."
+  },
+  "friendCardFailed": {
+    "message": "Couldn't create the friend card. Please try again."
+  },
+  "friendCardLoaded": {
+    "message": "Name, look and movement were loaded from the friend card. Size and accessories are applied when you register."
+  },
+  "friendCardCaption": {
+    "message": "Friend card, $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "friendCardHow": {
+    "message": "Add this picture as a character in Browser Pet"
+  },
+  "tabCare": {
+    "message": "Care"
+  },
+  "tabWalk": {
+    "message": "Walks"
+  },
+  "tabAlbum": {
+    "message": "Album"
+  },
+  "tabFriends": {
+    "message": "Friends"
+  },
+  "notebookTabs": {
+    "message": "Pet notebook"
+  },
+  "albumProgress": {
+    "message": "Memories collected: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourTap": {
+    "message": "Nice to meet you! Want to click me?"
+  },
+  "tourDrag": {
+    "message": "Now hold me down and drag me somewhere."
+  },
+  "tourDone": {
+    "message": "I’ll wait here. Choose Resume walk in my menu and I’ll walk again."
+  },
+  "speechLunch": {
+    "message": "Did you have a nice lunch?"
+  },
+  "speechWinter": {
+    "message": "Looks like snow outside. Stay warm!"
+  },
+  "speechSpring": {
+    "message": "Petals are drifting past the window."
+  },
+  "speechSummer": {
+    "message": "Drink plenty of water on hot days."
+  },
+  "speechAutumn": {
+    "message": "The breeze is cooler now. I love the sound of leaves."
+  },
+  "speechChristmas": {
+    "message": "Merry Christmas! Today is a special day."
+  },
+  "speechNewYear": {
+    "message": "Happy New Year! Let’s keep walking together."
+  },
+  "roomAtticWinter": {
+    "message": "The snowy attic"
+  },
+  "roomAtticSpring": {
+    "message": "The blossom attic"
+  },
+  "roomAtticAutumn": {
+    "message": "The autumn-leaf attic"
+  },
+  "roomAtticEvening": {
+    "message": "The sunset attic"
+  },
+  "roomAtticNight": {
+    "message": "The starlit attic"
+  },
+  "roomAtticChristmas": {
+    "message": "The Christmas attic"
+  },
+  "roomAtticNewYear": {
+    "message": "The New Year attic"
   }
 }

@@ -1,38 +1,7 @@
-.walk-path-panel {
-  border-top: 1px dashed #d4bda9;
-}
-.walk-path-panel > summary {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  list-style: none;
-  color: #684c45;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.walk-path-panel > summary::-webkit-details-marker { display: none; }
-.walk-path-panel > summary:hover { background: var(--wash); }
-.walk-path-panel > summary:focus-visible { outline-offset: -2px; }
-.walk-path-panel > summary > svg:first-child { color: var(--leaf); }
-.walk-path-panel > summary > svg { flex-shrink: 0; }
-.walk-path-owner {
-  min-width: 0;
-  overflow: hidden;
-  color: var(--muted);
-  font-weight: 400;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.walk-path-panel > summary .chevron { margin-inline-start: auto; }
-.walk-path-panel[open] > summary .chevron { transform: rotate(180deg); }
 .walk-path-editor {
   display: grid;
   gap: 8px;
-  padding: 0 10px 12px;
+  padding: 2px 2px 4px;
   font-size: 13px;
   line-height: 1.45;
 }

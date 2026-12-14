@@ -10,6 +10,7 @@ import { CardboardMark } from './CardboardMark';
 import { Cushion } from './Cushion';
 import { MemoryPicture, memoryTitles } from './MemoryPicture';
 import { PetWindow, FlowerPrint } from './PetWindow';
+import { atticName, useMoment } from './RoomSky';
 import { wornScarf } from '../../shared/contracts/character';
 import './room.css';
 
@@ -35,11 +36,12 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
   const room = (isPetSpeciesId(speciesId) && state.rooms?.[speciesId]) || defaultRoom;
   const boxNote = t(boxScenes[getPetDefinition(speciesId).id]);
   const framed = cards.find(c => c.kind === room.picture);
+  const moment = useMoment();
   return <section className="pet-room" aria-label={occupied ? t('roomOf', name) : t('roomAttic')}>
     <div className="room-turntable" onKeyDown={e=>{
       if(viewing && e.key==='Escape'){e.stopPropagation(); e.preventDefault(); setViewing(false); viewToggle.current?.focus();}
     }}>
-      {occupied && !viewing && <span className="room-location">{t('roomAttic')}</span>}
+      {occupied && !viewing && <span className="room-location">{t(atticName(moment))}</span>}
       {occupied && isPetSpeciesId(speciesId) && <button ref={viewToggle} type="button" className="clay-toggle" aria-expanded={viewing}
         aria-controls={id+'-display'} onClick={()=>setViewing(!viewing)}>
         <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.55"
@@ -51,7 +53,7 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
         ? <Suspense fallback={<p className="clay-loading" role="status">{t('sculptLoading')}</p>}>
             <SculptureViewer key={speciesId} id={speciesId} name={name} outfit={state.settings.outfit??'none'} scarf={wornScarf(speciesId,state.settings.scarf)}/>
           </Suspense>
-        : <PetWindow key={boxTurn} state={state} guests={guests} occupied={occupied} box={occupied && room.box === true} fabric={room.cushion} card={framed}
+        : <PetWindow key={boxTurn} moment={moment} state={state} guests={guests} occupied={occupied} box={occupied && room.box === true} fabric={room.cushion} card={framed}
       label={t('roomCushion') + ': ' + t(swatches[room.cushion]) + '. ' + t('roomWall') + ': ' +
         (framed ? t(memoryTitles[framed.kind]) : t('roomFlowers')) + (room.box ? '. ' + t('roomBox') : '')}/>}</div>
     </div>

@@ -11,6 +11,8 @@ import type { Cushion as Fabric } from '../../shared/contracts/room';
 import { CardboardMark } from './CardboardMark';
 import { Cushion } from './Cushion';
 import { MemoryPicture } from './MemoryPicture';
+import { RoomSky } from './RoomSky';
+import type { Moment } from '../../features/pet/core/season';
 import atticPainting from '../../assets/room/stationery-attic.webp';
 import '../../features/pet/rendering/character.css';
 
@@ -39,8 +41,8 @@ function Resident({ state, action = 'SIT', yaw, still = true, startedAt }: {
     scarf={state.settings.scarf} outfit={state.settings.outfit} />;
 }
 
-export function PetWindow({ state, guests, occupied, fabric, card, label, box }: {
-  state: PetState; guests: CompanionId[]; occupied: boolean; box: boolean; fabric: Fabric; card?: MemoryCard; label: string }) {
+export function PetWindow({ state, guests, occupied, fabric, card, label, box, moment }: {
+  state: PetState; guests: CompanionId[]; occupied: boolean; box: boolean; fabric: Fabric; card?: MemoryCard; label: string; moment: Moment }) {
   const fedAt = state.care.lastFedAt;
   const sub = useCallback((notify: () => void) => {
     const now = Date.now();
@@ -52,8 +54,9 @@ export function PetWindow({ state, guests, occupied, fabric, card, label, box }:
   const action=eating?'EAT':box?'BOX':'SLEEP';
   const visitors = guests.map(id => projectCompanion(state, id));
   const residents = occupied ? [state.pet.name, ...visitors.map(friend => friend.pet.name)] : [];
-  return <div className="room-scene" data-box={box||undefined} data-group={guests.length || undefined} role="img" aria-label={[...residents, label].join(', ')}>
+  return <div className="room-scene" data-still={state.settings.reduceMotion === 'always' || undefined} data-part={moment.part} data-box={box||undefined} data-group={guests.length || undefined} role="img" aria-label={[...residents, label].join(', ')}>
     <img className="room-painting" src={atticPainting} alt="" draggable={false}/>
+    <RoomSky moment={moment}/>
     <div className="room-frame"><div className="room-mat">{card ? <MemoryPicture card={card}/> : <FlowerPrint/>}</div></div>
     <div className="room-bed"><Cushion fabric={fabric}/></div>
     {visitors.map((friend, index) => <div key={friend.pet.speciesId} className="room-guest" data-seat={index === 0 ? 'left' : 'right'}>

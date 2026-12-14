@@ -27,7 +27,7 @@ test('다락방에서 그린 길을 다른 크기의 탭에서도 이어 걷고 
     const popup = await context.newPage();
     await popup.goto(await enableCat(context, page));
     await popup.bringToFront();
-    await popup.getByText('산책길 긋기', { exact: true }).click();
+    await popup.getByRole('tab', { name: '산책길', exact: true }).click();
     const start = popup.getByRole('button', { name: '산책 시작', exact: true });
     await expect(start).toBeDisabled();
     await popup.getByRole('button', { name: '하트 길', exact: true }).press('Enter');

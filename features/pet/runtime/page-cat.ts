@@ -37,6 +37,10 @@ import { createGripSway } from './grip-sway';
 import { bindPetPointer } from './pointer';
 
 const pettingMs = 800;
+// 첫 만남 안내는 누르기, 잡아서 옮기기, 마무리 순서다. 인사한 탭에서만 진행하고 저장하지 않는다.
+const tourStepMs = 60_000, tourDoneMs = 7_000;
+const tourText = { tap: 'tourTap', drag: 'tourDrag', done: 'tourDone' } as const;
+type Tour = { step: keyof typeof tourText; until: number; opened?: true };
 const pickupDelayMs = 180;
 function fraction(value: number, range: number, fallback: number) {
   return range > 0 ? Math.max(0, Math.min(1, value / range)) : fallback;
@@ -92,6 +96,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   let remoteDrag: Point | null = null;
   let frame: number | undefined;
   let timer: number | undefined;
+  let tour: Tour | undefined;
 
   function wantsQuiet() {
     let active = document.activeElement;
@@ -309,7 +314,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       const flip = faces && (direction === 1) !== (faces === 'right');
       const transform = flip ? 'scaleX(-1)' : '';
       if (facing.style.transform !== transform) facing.style.transform = transform;
-      imageFigure.paint(viewport.size, inspectYaw ?? (direction === 1 ? 18 : -18), reduced);
+      imageFigure.paint(viewport.size, inspectYaw ?? (direction === 1 ? 18 : -18), reduced, action === 'PETTED' || action === 'WAVE' || action === 'EAT');
     }
     painted = true;
     if (container.hasAttribute('data-drawn-walk') !== walkingDrawnPath) container.toggleAttribute('data-drawn-walk', walkingDrawnPath);
@@ -320,10 +325,17 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     const quiet = !!five || held || !!displayedDrag || !!game || eating || action === 'SLEEP' || action === 'HABIT' ||
       (now >= scene.pettedAt && now < reactionEnds) || quietPage;
     const justEnded = session?.phase === 'running' && now >= session.endsAt && now < session.endsAt + finishBubbleMs;
-    const completion = justEnded ? { key: session.token, text: session.mode === 'exam' ? t('speechExamOver') : t('speechFocusOver'),
+    // 메뉴를 한 번 열었다 닫으면 다음 안내로 넘어간다. 메뉴가 열린 동안 바꾸면 말풍선이 건너뛴 것으로 처리된다.
+    if (tour?.step === 'tap' && tour.opened && menu.hidden) tour = { step: 'drag', until: now + tourStepMs };
+    if (tour && now >= tour.until) tour = undefined;
+    const finished = justEnded ? { key: session.token, text: session.mode === 'exam' ? t('speechExamOver') : t('speechFocusOver'),
       until: session.endsAt + finishBubbleMs } : undefined;
+    // 안내는 메뉴, 누르기, 끌기 중에만 잠깐 숨긴다. 포커스만 남은 상태에서는 다음 할 일을 계속 보여 준다.
+    const guideQuiet = !!five || pressed || !menu.hidden || !!displayedDrag || !!game;
+    const guide = !finished && tour && !guideQuiet ? { key: 'tour-' + tour.step, text: t(tourText[tour.step]), until: tour.until } : undefined;
+    const completion = finished ?? guide;
     const speechAt = speech.sync(now, announcer && !alarm && !studying && (state.settings.ambientSpeech !== false || !!completion),
-      completion ? !!five || held || !!displayedDrag : quiet, point, viewport, completion, fiveSpace);
+      finished ? !!five || held || !!displayedDrag : guide ? false : quiet, point, viewport, completion, fiveSpace);
     if (speechAt !== undefined) next = Math.min(next ?? Infinity, speechAt);
     if (!menu.hidden && (moved || badgeWasHidden !== timerLabel.badge.hidden)) controls.place();
     if (retryAt!==undefined) next=Math.min(retryAt,next ?? Infinity);
@@ -441,6 +453,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     inspectYaw=Number(controls.yaw.value);
     controls.show(true);
     controls.pet.focus({ preventScroll: true });
+    if (tour?.step === 'tap') tour.opened = true;
     render();
     controls.stampPortrait();
     void command({ type: 'SCENE_PET', payload: {} });
@@ -481,7 +494,9 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       localDrag = null;
       if (result === 'drop' && drop) {
         pendingPin = drop;
-        void command({ type: 'SCENE_PIN', payload: drop }).finally(() => {
+        void command({ type: 'SCENE_PIN', payload: drop }).then(ok => {
+          if (ok && tour?.step === 'drag') tour = { step: 'done', until: Date.now() + tourDoneMs };
+        }).finally(() => {
           if (pendingPin !== drop || signal.aborted) return;
           pendingPin = null;
           if (!localDrag) preview.end();
@@ -705,7 +720,11 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   resize();
   return {
     update,
-    greet() { waveAt = Date.now(); render(); },
+    greet() {
+      waveAt = Date.now();
+      tour = { step: 'tap', until: waveAt + tourStepMs };
+      render();
+    },
     remove() {
       if (signal.aborted) return;
       events.abort();

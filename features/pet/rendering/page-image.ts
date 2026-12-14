@@ -17,9 +17,10 @@ export function createPageImage(parent: HTMLElement) {
       source = image; look = nextLook; sequence = animation;
       player.load(image, nextLook, animation);
     },
-    paint(size: number, tilt: number, reduced: boolean) {
+    paint(size: number, tilt: number, reduced: boolean, happy = false) {
       const pixels = Math.max(1, Math.min(192, Math.round(size * Math.min(2, devicePixelRatio || 1))));
       player.configure(pixels, look?.relief ? tilt : 0, reduced);
+      player.setHappy(happy);
     },
     dispose() { player.dispose(); canvas.remove(); },
   };
