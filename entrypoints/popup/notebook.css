@@ -186,6 +186,31 @@ details[open] > .tool-row > .chevron { transform: rotate(180deg); }
 .pet-notebook .care-actions button:nth-child(2) { background: #fbedeb; border-color: #d9b8ba; }
 .pet-notebook .care-actions button:hover:enabled { border-color: #986d66; }
 .pet-notebook .care-actions svg { color: #855052; }
+/* 아래 기록은 수첩의 색인 탭으로 넘겨 본다. 선택한 탭은 종이와 이어져 보이게 아래 테두리를 지운다. */
+.notebook-tabs { margin: 0 0 10px; }
+.notebook-index { display: flex; gap: 3px; padding: 0 8px; }
+.notebook-index [role=tab] {
+  flex: 1 1 0; min-width: 0; min-height: 38px; margin-bottom: -1px; padding: 6px 4px 5px;
+  border: 1px solid #dccbbb; border-bottom-color: #d5bdae; border-radius: 10px 10px 0 0;
+  background: #f4e9da; color: #7c625a; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.notebook-index [role=tab]:hover { background: #f8eee2; color: #5d4540; }
+.notebook-index [role=tab][aria-selected=true] { position: relative; border-color: #d5bdae; border-bottom-color: #fffdf5; background: #fffdf5; color: #79465a; }
+.notebook-index [role=tab][aria-selected=true]::before {
+  content: ''; position: absolute; top: -1px; left: 16%; right: 16%; height: 3px; border-radius: 0 0 3px 3px; background: #c47a8a;
+}
+.notebook-index [role=tab]:focus-visible { outline: 2px solid var(--leaf); outline-offset: -3px; }
+.notebook-page { padding: 12px; border: 1px solid #d5bdae; border-radius: 12px; background: #fffdf5; box-shadow: 0 2px 0 #eadfcd; }
+.notebook-page[hidden] { display: none; }
+.notebook-page .care-panel, .pet-notebook .notebook-page .care-panel { margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent; }
+.notebook-page .souvenirs { margin-bottom: 0; }
+.notebook-page .pet-edit { border-top: 0; }
+.notebook-page .pet-edit .friend-roster { margin-top: 14px; }
+.notebook-page .image-pets { margin-bottom: 0; }
+@media (forced-colors: active) {
+  .notebook-index [role=tab][aria-selected=true] { border-bottom-color: Canvas; outline: 2px solid Highlight; outline-offset: -4px; }
+}
 .pet-notebook :is(.pet-edit,.connection-check) > summary { min-height: 44px; padding-inline: 6px; font-size: 14px; }
 .pet-notebook .pet-edit .friend-roster { margin-top: 12px; }
 @media (forced-colors: active) {

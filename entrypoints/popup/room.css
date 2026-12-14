@@ -137,3 +137,34 @@
 .attic-pick bdi { overflow-wrap: anywhere; }
 .attic-check { position: absolute; top: 9px; right: 7px; width: 10px; height: 6px; transform: rotate(-45deg); border: solid currentColor; border-width: 0 0 2px 2px; }
 .attic-empty { margin: 0; padding: 12px 16px; color: var(--muted); }
+
+/* 창밖 풍경: 창유리 안에서만 계절의 것이 내리고, 저녁과 밤에는 하늘빛이 바뀐다. */
+.room-sky { position: absolute; left: 8.4%; top: 11%; width: 23.2%; height: 41.4%; overflow: hidden; pointer-events: none; container-type: size; }
+.room-sky::before { content: ''; position: absolute; inset: 0; mix-blend-mode: multiply; }
+.room-sky[data-part=evening]::before { background: linear-gradient(#f2b38f, #eaa3ad 65%, #f3d2b3); opacity: .62; }
+.room-sky[data-part=night]::before { background: linear-gradient(#1e2747, #353b66 62%, #574b6c); opacity: .92; }
+.room-sky[data-part=night]::after {
+  content: ''; position: absolute; inset: 0; opacity: .85;
+  background: radial-gradient(circle at 18% 14%, #fff 0 1px, transparent 1.5px), radial-gradient(circle at 46% 30%, #fff 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 34% 8%, #fff 0 .7px, transparent 1.2px), radial-gradient(circle at 12% 42%, #fff 0 .8px, transparent 1.3px),
+    radial-gradient(circle at 58% 12%, #fff 0 .9px, transparent 1.4px);
+}
+.room-moon { position: absolute; top: 9%; right: 14%; width: 15cqw; aspect-ratio: 1; border-radius: 50%; background: #fbf1cf; box-shadow: 0 0 10px 3px rgb(251 241 207 / 45%), inset -3px -2px 0 #e8d9ad; }
+.room-scene[data-part=night] .room-painting { filter: brightness(.74) saturate(.88); }
+.room-scene[data-part=evening] .room-painting { filter: sepia(.12) saturate(1.05); }
+.room-drift { position: absolute; top: -8%; width: 4px; height: 4px; border-radius: 50%; animation: sky-fall 8s linear infinite; }
+.room-sky[data-drift=snow] .room-drift { background: #fff; box-shadow: 0 0 2px #fff; opacity: .92; }
+.room-sky[data-drift=petal] .room-drift { width: 5px; height: 3.5px; border-radius: 70% 0; background: #f4b3c4; opacity: .9; animation-name: sky-flutter; }
+.room-sky[data-drift=leaf] .room-drift { width: 5.5px; height: 4.5px; border-radius: 0 75%; background: #d4763c; animation-name: sky-flutter; }
+.room-sky[data-drift=leaf] .room-drift:nth-child(3n) { background: #b9533a; }
+.room-sky[data-drift=leaf] .room-drift:nth-child(3n+1) { background: #d9a441; }
+.room-sky[data-drift=glint] .room-drift { top: var(--y); width: 3px; height: 3px; background: #fffbe8; box-shadow: 0 0 4px 1px #fff7cf; animation-name: sky-twinkle; }
+.room-sky[data-drift=firefly] .room-drift { top: var(--y); width: 3px; height: 3px; background: #f3f7a6; box-shadow: 0 0 5px 2px rgb(226 240 120 / 70%); animation-name: sky-firefly; }
+.room-sky[data-drift=glint] .room-drift:nth-child(2n), .room-sky[data-drift=firefly] .room-drift:nth-child(2n) { display: none; }
+@keyframes sky-fall { to { translate: 6cqw 120cqh; } }
+@keyframes sky-flutter { 0% { translate: 0 0; rotate: 0deg; } 50% { translate: 12cqw 60cqh; rotate: 160deg; } 100% { translate: 4cqw 120cqh; rotate: 320deg; } }
+@keyframes sky-twinkle { 0%,100% { opacity: 0; scale: .4; } 50% { opacity: 1; scale: 1.2; } }
+@keyframes sky-firefly { 0%,100% { opacity: .15; translate: 0 0; } 50% { opacity: 1; translate: 5cqw -6cqh; } }
+.room-scene[data-still] .room-drift { animation: none; top: var(--y); }
+@media (prefers-reduced-motion: reduce) { .room-drift { animation: none; top: var(--y); } }
+@media (forced-colors: active) { .room-sky { display: none; } }

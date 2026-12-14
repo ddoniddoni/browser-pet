@@ -937,3 +937,15 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 162개, 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 19개 모두 통과했고, 실패하던 `shared-state.spec.ts`의 "누룽 또또와 꼬깃 보리" 시나리오가 포함된다.
 - 정식 Chrome 툴바 팝업에서의 수동 확인은 하지 않았다.
 
+
+## 살아 있는 사진 친구, 친구 카드, 첫 만남 안내, 계절 (2026-12-15, VERIFY_PENDING)
+
+- 사진 친구: 등록 창의 **눈 깜빡이기**에서 두 눈의 가운데와 크기를 정한다. 공용 재생기가 정지 그림에 한해 4.3초마다 130ms 동안 눈꺼풀을 그리고, 세 번에 한 번은 두 번 깜빡인다. 눈꺼풀 색은 눈 바로 위 피부색에서 고른다. 웹페이지에서 쓰다듬기, 인사, 식사 중에는 눈웃음을 그린다. 멈춤, 고정, 앉기에는 숨쉬기, 끌기에는 늘어나기, 쓰다듬기에는 눌림, 인사에는 두 번 뛰기를 CSS로 더했다. 동작 줄이기와 숨겨진 문서에서는 멈춘다. `ImageLook`에 선택 필드 `eyes`, `eyeSize`만 추가했다.
+- 친구 카드: 이미지 펫 편집 창의 **친구 카드 저장**이 분홍 체크 카드 PNG를 만든다. 이름, 그림, GIF 프레임, 모습, 걸음새, 크기와 장식을 base64 JSON으로 PNG `tEXt` 조각에 넣는다. **캐릭터 추가**에 넣으면 조각을 검증해 등록 창을 채우고, 크기와 장식은 등록 직후 한 번 더 저장한다. 조각이 없거나 CRC가 맞지 않으면 일반 그림으로 등록한다. 서버나 권한 변경은 없다.
+- 첫 만남 안내: 팝업의 첫 만남 버튼으로 인사한 탭에서만 “눌러 보기”, “잡아서 옮기기”, “기다릴게” 말풍선을 차례로 보여 준다. 저장하지 않는다. 포커스만 남은 상태에서 안내가 영구히 건너뛰어지던 문제를 브라우저 테스트로 찾아 고쳤다.
+- 팝업 정리: 아래쪽을 **돌봄**, **산책길**, **앨범**, **친구** 수첩 탭으로 묶었다(`NotebookTabs`). 방향키, Home, End를 지원하고 숨긴 탭도 그대로 두어 그리던 길이 사라지지 않는다. 쓰지 않게 된 접는 산책길과 앨범 컴포넌트 및 스타일을 지웠다.
+- 시간과 계절: `features/pet/core/season.ts`가 현지 시각으로 계절, 하루의 때, 크리스마스와 새해를 정한다. 다락방 창유리 안에만 눈, 꽃잎, 햇빛, 낙엽, 반딧불이와 노을, 달과 별을 그리고 방 이름표를 바꾼다. 웹페이지 한마디에 계절과 특별한 날 문장, 12~13시 점심 인사를 더했다. 계절은 북반구 기준이다.
+- 변경 파일: `shared/contracts/image-pet.ts`, `shared/images/{sticker,sticker-player,friend-card,friend-card-art}.ts`, `components/{PointPad,EyePicker,CutoutTouchUp,ImageLookEditor,ImagePets}.tsx`, `components/{image-pets,pet-motion}.css`, `features/pet/rendering/page-image.ts`, `features/pet/runtime/page-cat.ts`, `features/pet/core/{season,speech}.ts`, `entrypoints/popup/{App,NotebookTabs,RoomSky,PetRoom,PetWindow,WalkPathPanel,MemoryAlbum}.tsx`, `entrypoints/popup/{notebook,room,style,walk-path}.css`, `shared/i18n/index.ts`, 네 언어 문구(키 528개로 일치), 테스트(`tests/unit/friends-alive.test.ts`, `tests/e2e/friends-alive.spec.ts` 신규, `drawn-walk`, `shared-state` 탭 이동 반영), README, 사용 안내, 개인정보 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 170개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 22개 모두 통과했다. 새 시나리오는 첫 만남 안내 세 단계, 눈 찍기와 친구 카드 내보내기 및 다시 가져오기(크기와 모습 유지), 수첩 탭 키보드 이동과 크리스마스 밤 다락방을 확인한다.
+- 번들 Chromium 화면 캡처로 크리스마스 밤과 봄 낮의 다락방, 첫 만남 말풍선, 눈 찍기 화면, 실제 친구 카드 PNG를 눈으로 확인했다. 정식 Chrome에 설치한 확장에서의 수동 확인, 실제 사진에서 눈꺼풀 색의 자연스러움, 메신저로 주고받은 카드는 확인하지 않았다.
+- 다음 작업: 정식 Chrome에서 실제 사진 두세 장으로 눈 깜빡임과 숨쉬기를 확인하고, 카드를 메신저 파일 전송과 사진 전송으로 각각 주고받아 본다.

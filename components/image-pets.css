@@ -40,15 +40,20 @@
 .pet-editor-form .editor-submit:hover { background: #783449; }
 .pet-editor-form .editor-delete, .pet-delete-check button:first-of-type { min-height: 44px; margin: 0; padding: 4px 8px; border: 0; background: transparent; color: var(--error); }
 .pet-editor-form :disabled { opacity: .6; cursor: default; }
+.pet-editor-form .editor-share { min-height: 44px; margin: 0; padding: 4px 10px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--surface); color: var(--ink); }
+.pet-editor-form .editor-share:hover { background: #f3e8e1; }
+.friend-card-note { margin: 0; padding: 8px 12px; border-radius: 10px; background: #fbeee6; color: #6d4a4f; font-size: 14px; line-height: 1.5; }
 .pet-delete-check { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .pet-delete-check p { margin: 0; flex-basis: 100%; }
 .image-touch-up { margin: 2px 0 4px; border: 1px solid #dbcac3; border-radius: 11px; background: #fffdf9; }
 .image-touch-up summary { min-height: 40px; display: flex; align-items: center; padding: 4px 12px; font-size: 15px; cursor: pointer; }
-.image-touch-up summary:focus-visible, .touch-up canvas:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+.image-touch-up summary:focus-visible, .point-pad:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
 .touch-up { display: grid; gap: 8px; justify-items: center; padding: 0 12px 12px; }
 .touch-up-hint { justify-self: stretch; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.touch-up canvas { display: block; height: auto; border: 1px solid #dbcac3; border-radius: 9px; cursor: crosshair; touch-action: none; background-color: #fcf7ed; background-image: repeating-conic-gradient(#eadccf 0 25%,transparent 0 50%); background-size: 16px 16px; }
-.touch-up canvas[hidden] { display: none; }
+.point-pad { display: block; height: auto; border: 1px solid #dbcac3; border-radius: 9px; cursor: crosshair; touch-action: none; background-color: #fcf7ed; background-image: repeating-conic-gradient(#eadccf 0 25%,transparent 0 50%); background-size: 16px 16px; }
+.point-pad[hidden] { display: none; }
+.touch-up-badge { margin-inline-start: auto; padding: 1px 8px; border-radius: 999px; background: #eef1e6; color: #4c5b3a; font-size: 13px; }
+.touch-up .image-look-angle { justify-self: stretch; }
 .touch-up-actions { justify-self: stretch; display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; color: var(--muted); font-size: 14px; }
 .touch-up-actions span { margin-inline-end: auto; font-variant-numeric: tabular-nums; }
 .pet-editor-form .touch-up-actions button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--pencil); border-radius: 9px; background: var(--surface); color: var(--ink); font-size: 14px; }

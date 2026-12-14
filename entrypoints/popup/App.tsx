@@ -1,11 +1,11 @@
 import { AtticRoster } from './AtticRoster';
-import { WalkPathPanel } from './WalkPathPanel';
+import { WalkPathPage } from './WalkPathPanel';
+import { NotebookTabs, type NotebookTab } from './NotebookTabs';
 import { atticFor } from '../../shared/contracts/attic';
 import { announcementCompanion, projectCompanion } from '../../shared/contracts/companions';
 import { t } from '../../shared/i18n';
 import { useRef, useState } from 'react';
 import { browser } from 'wxt/browser';
-import { Chevron } from '../../components/Chevron';
 import { PhotoBooth } from './PhotoBooth';
 import { portraitOf } from '../../shared/contracts/keepsakes';
 import { PetRoom } from './PetRoom';
@@ -18,7 +18,7 @@ import { usePetProfile } from '../../components/usePetProfile';
 import { toggleFromPopup } from '../../shared/messaging/display-click';
 import { AgendaPanel } from './AgendaPanel';
 import { StudyTimerPanel } from './StudyTimer';
-import { MemoryAlbum } from './MemoryAlbum';
+import { MemoryAlbumPage } from './MemoryAlbum';
 import { CarePanel } from './CarePanel';
 import { CurrentPageStatus } from './CurrentPageStatus';
 import { FirstMeeting } from './FirstMeeting';
@@ -84,8 +84,6 @@ export default function App() {
             {enabled && pending === null && <CurrentPageStatus settings={base.settings} name={friend.pet.name} />}
           </PetRoom>
           <AtticRoster key={'roster:' + base.pet.id} state={base} attic={attic} enabled={enabled} />
-          {center && pending === null &&
-            <WalkPathPanel key={'walk:' + base.pet.id} state={friend} friend={center} order={attic.order} />}
         </div>
         <div className="tool-shelf">
           <AgendaPanel key={'agenda:' + state.pet.id} state={state}/>
@@ -93,14 +91,18 @@ export default function App() {
           {portrait && <PhotoBooth key={JSON.stringify([state.pet.id,portrait.speciesId,portrait.name,portrait.scarf,portrait.outfit])}
             pet={portrait} still={state.settings.reduceMotion === 'always'}/>}
         </div>
-        <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} />
-        {isPetSpeciesId(friend.pet.speciesId) && <MemoryAlbum cards={cards} decor={decor} picture={isPetSpeciesId(friend.pet.speciesId) ? friend.rooms?.[friend.pet.speciesId]?.picture ?? null : null} />}
+        <NotebookTabs key={'notebook:' + base.pet.id} label={t('notebookTabs')} tabs={[
+          { id: 'care', label: t('tabCare'), panel: <CarePanel key={'care:' + friend.pet.id + ':' + friend.pet.speciesId} state={friend} /> },
+          ...(center && pending === null ? [{ id: 'walk', label: t('tabWalk'),
+            panel: <WalkPathPage key={'walk:' + base.pet.id} state={friend} friend={center} order={attic.order} /> }] : []),
+          ...(isPetSpeciesId(friend.pet.speciesId) ? [{ id: 'album', label: t('tabAlbum'),
+            panel: <MemoryAlbumPage cards={cards} decor={decor} picture={friend.rooms?.[friend.pet.speciesId]?.picture ?? null} /> }] : []),
+          { id: 'friends', label: t('tabFriends'), panel: <div className="pet-edit" data-page>
+            <ImagePets key={'images-' + state.pet.id} state={state} compact />
+            <FriendRoster key={'species-' + state.pet.id} state={state} compact />
+          </div> },
+        ] satisfies NotebookTab[]} />
         {decor.error && <p role="alert">{decor.error}</p>}
-        <details className="pet-edit">
-          <summary>{t('changePet')}<Chevron /></summary>
-          <ImagePets key={'images-' + state.pet.id} state={state} compact />
-          <FriendRoster key={'species-' + state.pet.id} state={state} compact />
-        </details>
       </>}
       {!state && !issue && <p role="status">{t('loadingPet')}</p>}
       {(issue || error) && <p role="alert">{error || issue?.message}</p>}

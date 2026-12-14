@@ -1689,5 +1689,123 @@
   },
   "accessorySize": {
     "message": "장식 크기"
+  },
+  "imageEyes": {
+    "message": "눈 깜빡이기"
+  },
+  "imageEyesOn": {
+    "message": "켜짐"
+  },
+  "imageEyesHint": {
+    "message": "두 눈의 가운데를 차례로 눌러 주세요. 미리보기의 친구가 눈을 깜빡이고, 쓰다듬으면 눈웃음을 지어요."
+  },
+  "imageEyesCanvas": {
+    "message": "눈 위치 고르기. 방향키로 십자 표시를 옮기고 Enter로 눈을 찍어요."
+  },
+  "imageEyeSize": {
+    "message": "눈 크기"
+  },
+  "imageEyesUndo": {
+    "message": "마지막 눈 취소"
+  },
+  "imageEyesReset": {
+    "message": "눈 모두 지우기"
+  },
+  "friendCardSave": {
+    "message": "친구 카드 저장"
+  },
+  "friendCardSaved": {
+    "message": "친구 카드를 저장했어요. 이 그림을 받은 사람이 캐릭터 추가에 넣으면 같은 친구가 찾아가요."
+  },
+  "friendCardFailed": {
+    "message": "친구 카드를 만들지 못했어요. 다시 시도해 주세요."
+  },
+  "friendCardLoaded": {
+    "message": "친구 카드에서 이름, 모습과 걸음새를 불러왔어요. 크기와 장식은 등록할 때 함께 적용돼요."
+  },
+  "friendCardCaption": {
+    "message": "$value$에 만든 친구 카드",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "friendCardHow": {
+    "message": "Browser Pet의 캐릭터 추가에 이 그림을 넣어 주세요"
+  },
+  "tabCare": {
+    "message": "돌봄"
+  },
+  "tabWalk": {
+    "message": "산책길"
+  },
+  "tabAlbum": {
+    "message": "앨범"
+  },
+  "tabFriends": {
+    "message": "친구"
+  },
+  "notebookTabs": {
+    "message": "관찰 수첩"
+  },
+  "albumProgress": {
+    "message": "모은 추억 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourTap": {
+    "message": "반가워! 나를 한 번 눌러 볼래?"
+  },
+  "tourDrag": {
+    "message": "이번엔 나를 꾹 잡아서 옮겨 봐."
+  },
+  "tourDone": {
+    "message": "여기서 기다릴게. 메뉴에서 산책 다시 시작을 누르면 또 걸을게."
+  },
+  "speechLunch": {
+    "message": "점심은 맛있게 먹었어?"
+  },
+  "speechWinter": {
+    "message": "바깥에 눈이 오나 봐. 따뜻하게 입어."
+  },
+  "speechSpring": {
+    "message": "창밖에 꽃잎이 날려."
+  },
+  "speechSummer": {
+    "message": "더운 날엔 물 자주 마셔."
+  },
+  "speechAutumn": {
+    "message": "바람이 선선해졌어. 낙엽 소리가 좋다."
+  },
+  "speechChristmas": {
+    "message": "메리 크리스마스! 오늘은 특별한 날이야."
+  },
+  "speechNewYear": {
+    "message": "새해 복 많이 받아! 올해도 같이 걷자."
+  },
+  "roomAtticWinter": {
+    "message": "눈 내리는 다락방"
+  },
+  "roomAtticSpring": {
+    "message": "꽃잎 다락방"
+  },
+  "roomAtticAutumn": {
+    "message": "낙엽 다락방"
+  },
+  "roomAtticEvening": {
+    "message": "노을 다락방"
+  },
+  "roomAtticNight": {
+    "message": "별빛 다락방"
+  },
+  "roomAtticChristmas": {
+    "message": "크리스마스 다락방"
+  },
+  "roomAtticNewYear": {
+    "message": "새해 다락방"
   }
 }

@@ -3,10 +3,12 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { browser } from 'wxt/browser';
 import { t } from '../shared/i18n';
 import { normalizePetName, type PetState } from '../shared/contracts/state';
-import { maxImagePets, newImagePetLook, originalLook, sameLook, type ImagePet, type ImagePetEdit, type ImagePetId, type PetPicture } from '../shared/contracts/image-pet';
+import { maxImagePets, newImagePetLook, originalLook, sameLook, verifyPetPicture, type ImagePet, type ImagePetEdit, type ImagePetId, type PetPicture } from '../shared/contracts/image-pet';
 import type { Movement } from '../shared/contracts/companions';
 import { addImagePet, editImagePet, patchCompanion, removeImagePet } from '../shared/messaging/state';
 import { preparePetImage } from '../shared/images/prepare-pet-image';
+import { maxFriendCardBytes, readFriendCard, type FriendCard } from '../shared/images/friend-card';
+import { friendCardFile } from '../shared/images/friend-card-art';
 import { ImageLookEditor, ImagePetPreview } from './ImageLookEditor';
 import { PetTile } from './PetTile';
 import { Chevron } from './Chevron';
@@ -14,14 +16,16 @@ import './image-pets.css';
 
 const formats = 'image/png,image/jpeg,image/webp,image/gif';
 const errorText = (e: unknown) => e instanceof Error ? e.message : t('saveError');
-type Editor = { id: ImagePetId; pet: ImagePet } | { picture: PetPicture; name: string };
+type Editor = { id: ImagePetId; pet: ImagePet } | { picture: PetPicture; name: string; card?: FriendCard };
 
 function PetEditor({ editor, state, close }: { editor: Editor; state: PetState; close: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null), title = useId();
   const pet = 'pet' in editor ? editor.pet : undefined;
   const [name, setName] = useState('pet' in editor ? editor.pet.name : editor.name);
-  const [look, setLook] = useState(pet ? pet.look ?? originalLook : newImagePetLook);
-  const [movement, setMovement] = useState<Movement>(pet?.companion.movement ?? 'walk');
+  const card = 'card' in editor ? editor.card : undefined;
+  const [look, setLook] = useState(pet ? pet.look ?? originalLook : card?.look ?? newImagePetLook);
+  const [movement, setMovement] = useState<Movement>(pet?.companion.movement ?? card?.movement ?? 'walk');
+  const [notice, setNotice] = useState('');
   const [size, setSize] = useState(pet?.companion.settings.sizePx ?? 96);
   const [picture, setPicture] = useState<PetPicture>('picture' in editor ? editor.picture : editor.pet);
   const [pending, setPending] = useState(false), [reading, setReading] = useState(false);
@@ -59,13 +63,33 @@ function PetEditor({ editor, state, close }: { editor: Editor; state: PetState; 
           if (Object.keys(patch).length) await editImagePet(state, editor.id, patch);
         }
       } else {
-        await addImagePet(state, { id: `image-${crypto.randomUUID()}`, name: valid!, ...picture, look, movement });
+        const id: ImagePetId = `image-${crypto.randomUUID()}`;
+        const saved = await addImagePet(state, { id, name: valid!, ...picture, look, movement });
+        // 카드에 담긴 크기와 장식은 등록 뒤 한 번 더 저장한다. 그림을 바꿨으면 장식 위치가 맞지 않으므로 뺀다.
+        const extra: ImagePetEdit = {};
+        if (card && card.sizePx !== 96) extra.sizePx = card.sizePx;
+        if (card?.accessories && picture.image === card.image && !picture.animation) extra.accessories = card.accessories;
+        if (Object.keys(extra).length) await editImagePet(saved, id, extra);
       }
       close();
     } catch (e) { setError(errorText(e)); }
     finally { locked.current = false; setPending(false); }
   }
   function submit(e: FormEvent) { e.preventDefault(); if (!confirm) void commit(); }
+  async function shareCard() {
+    const saved = 'id' in editor ? state.imagePets?.[editor.id] : undefined;
+    if (!saved) return;
+    setError(''); setNotice('');
+    try {
+      const url = URL.createObjectURL(await friendCardFile(saved));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = (saved.name.replace(/[\\/:*?"<>|.]/g, '').trim() || 'browser-pet-friend') + '.png';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice(t('friendCardSaved'));
+    } catch { setError(t('friendCardFailed')); }
+  }
   return <dialog ref={dialog} className="pet-editor-dialog" aria-labelledby={title}
     onCancel={e => { e.preventDefault(); if (!locked.current) close(); }}>
     <form className="pet-editor-form" onSubmit={submit}>
@@ -82,11 +106,14 @@ function PetEditor({ editor, state, close }: { editor: Editor; state: PetState; 
           <label className="editor-replace">{t(reading ? 'imagePetReading' : 'imagePetChangeFile')}
             <input type="file" accept={formats} onChange={e => { void replace(e.target.files?.[0]); e.target.value = ''; }} /></label>}
       </fieldset>
+      {card && <p className="friend-card-note">{t('friendCardLoaded')}</p>}
+      {notice && <p role="status">{notice}</p>}
       {error && <p role="alert">{error}</p>}
       {confirm ? <div className="pet-delete-check"><p>{t('imageRemovePrompt', name)}</p>
         <button type="button" disabled={pending} onClick={() => setConfirm(false)}>{t('cancel')}</button>
         <button type="button" disabled={pending} onClick={() => void commit(true)}>{t('imageRemoveConfirm')}</button></div> :
         <footer>{pet && <button type="button" className="editor-delete" disabled={pending} onClick={() => setConfirm(true)}>{t('imageRemove')}</button>}
+          {pet && <button type="button" className="editor-share" disabled={pending} onClick={() => void shareCard()}>{t('friendCardSave')}</button>}
           <button type="submit" className="editor-submit" disabled={pending || reading}>{t(pending ? 'saving' : pet ? 'imageLookSave' : 'imagePetRegister')}</button></footer>}
     </form>
   </dialog>;
@@ -105,6 +132,13 @@ export function ImagePets({ state, compact = false }: { state: PetState; compact
     const ticket = ++generation.current;
     setReading(true); setError('');
     try {
+      const card = file.type === 'image/png' && file.size <= maxFriendCardBytes ? readFriendCard(new Uint8Array(await file.arrayBuffer())) : undefined;
+      if (card) {
+        try { await verifyPetPicture(card); } catch { throw new Error(t('imagePetUnreadable')); }
+        if (ticket !== generation.current) return;
+        const { image, animation } = card;
+        return setEditor({ picture: { image, ...(animation && { animation }) }, name: card.name, card });
+      }
       const picture = await preparePetImage(file);
       if (ticket !== generation.current) return;
       const name = normalizePetName(Array.from(file.name.replace(/\.[^.]+$/, '')).slice(0,20).join('')) ?? t('imagePetDefault');

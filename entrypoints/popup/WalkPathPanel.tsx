@@ -1,6 +1,5 @@
 import { useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { browser } from 'wxt/browser';
-import { Chevron } from '../../components/Chevron';
 import type { Point } from '../../features/pet/core/interaction';
 import { companionFor, projectCompanion, type CompanionId } from '../../shared/contracts/companions';
 import type { PetState } from '../../shared/contracts/state';
@@ -50,17 +49,9 @@ interface WalkPathProps {
   order: CompanionId[];
 }
 
-export function WalkPathPanel(props: WalkPathProps) {
-  return <details className="walk-path-panel">
-    <summary>
-      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
-        <circle cx="4" cy="18" r="1.8" /><path d="M7 18c5 0 7-5 3-7s-5-6-1-7c5-2 6 7 11 5" strokeDasharray="2 3" />
-        <circle cx="20" cy="9" r="1.9" fill="currentColor" />
-      </svg>
-      <span>{t('walkPathTitle')}</span><bdi className="walk-path-owner">{props.state.pet.name}</bdi><Chevron />
-    </summary>
-    <WalkPathEditor key={props.friend} {...props} />
-  </details>;
+// 수첩 탭 안에서는 접는 제목 없이 바로 도화지를 보여 준다.
+export function WalkPathPage(props: WalkPathProps) {
+  return <div className="walk-path-panel" data-page><WalkPathEditor key={props.friend} {...props} /></div>;
 }
 
 function WalkPathEditor({ state, friend, order }: WalkPathProps) {

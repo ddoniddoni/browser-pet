@@ -2,6 +2,7 @@ import korean from './locales/ko.json';
 
 type Message = keyof typeof korean;
 type WithValue = { [K in Message]: typeof korean[K] extends { placeholders: unknown } ? K : never }[Message];
+export type PlainMessage = Exclude<Message, WithValue>;
 
 interface ExtensionI18n {
   getMessage(key: string, value?: string): string;

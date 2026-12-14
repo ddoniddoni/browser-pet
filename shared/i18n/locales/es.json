@@ -1689,5 +1689,123 @@
   },
   "accessorySize": {
     "message": "Tamaño del accesorio"
+  },
+  "imageEyes": {
+    "message": "Parpadeo"
+  },
+  "imageEyesOn": {
+    "message": "Activado"
+  },
+  "imageEyesHint": {
+    "message": "Pulsa el centro de cada ojo, uno tras otro. Tu amigo parpadeará en la vista previa y sonreirá con los ojos cuando lo acaricies."
+  },
+  "imageEyesCanvas": {
+    "message": "Elegir la posición de los ojos. Mueve la cruz con las flechas y pulsa Intro para marcar un ojo."
+  },
+  "imageEyeSize": {
+    "message": "Tamaño de los ojos"
+  },
+  "imageEyesUndo": {
+    "message": "Deshacer el último ojo"
+  },
+  "imageEyesReset": {
+    "message": "Quitar los ojos"
+  },
+  "friendCardSave": {
+    "message": "Guardar tarjeta"
+  },
+  "friendCardSaved": {
+    "message": "Tarjeta guardada. Quien añada esta imagen como personaje conocerá al mismo amigo."
+  },
+  "friendCardFailed": {
+    "message": "No se pudo crear la tarjeta. Inténtalo de nuevo."
+  },
+  "friendCardLoaded": {
+    "message": "Se cargaron el nombre, el aspecto y el movimiento de la tarjeta. El tamaño y los accesorios se aplican al registrar."
+  },
+  "friendCardCaption": {
+    "message": "Tarjeta de amigo del $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "friendCardHow": {
+    "message": "Añade esta imagen como personaje en Browser Pet"
+  },
+  "tabCare": {
+    "message": "Cuidados"
+  },
+  "tabWalk": {
+    "message": "Paseos"
+  },
+  "tabAlbum": {
+    "message": "Álbum"
+  },
+  "tabFriends": {
+    "message": "Amigos"
+  },
+  "notebookTabs": {
+    "message": "Cuaderno de la mascota"
+  },
+  "albumProgress": {
+    "message": "Recuerdos reunidos: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "tourTap": {
+    "message": "¡Encantado! ¿Me das un clic?"
+  },
+  "tourDrag": {
+    "message": "Ahora mantenme pulsado y llévame a otro sitio."
+  },
+  "tourDone": {
+    "message": "Te espero aquí. Elige Reanudar paseo en mi menú y volveré a caminar."
+  },
+  "speechLunch": {
+    "message": "¿Qué tal la comida?"
+  },
+  "speechWinter": {
+    "message": "Parece que nieva. ¡Abrígate!"
+  },
+  "speechSpring": {
+    "message": "Hay pétalos volando junto a la ventana."
+  },
+  "speechSummer": {
+    "message": "Bebe mucha agua cuando hace calor."
+  },
+  "speechAutumn": {
+    "message": "Ya refresca. Me encanta el sonido de las hojas."
+  },
+  "speechChristmas": {
+    "message": "¡Feliz Navidad! Hoy es un día especial."
+  },
+  "speechNewYear": {
+    "message": "¡Feliz Año Nuevo! Sigamos paseando juntos."
+  },
+  "roomAtticWinter": {
+    "message": "El ático nevado"
+  },
+  "roomAtticSpring": {
+    "message": "El ático en flor"
+  },
+  "roomAtticAutumn": {
+    "message": "El ático otoñal"
+  },
+  "roomAtticEvening": {
+    "message": "El ático al atardecer"
+  },
+  "roomAtticNight": {
+    "message": "El ático estrellado"
+  },
+  "roomAtticChristmas": {
+    "message": "El ático navideño"
+  },
+  "roomAtticNewYear": {
+    "message": "El ático de Año Nuevo"
   }
 }

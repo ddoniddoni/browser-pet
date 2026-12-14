@@ -35,7 +35,7 @@ test('두 웹페이지 이름과 위치 동기화, 워커 재시작, 확장 새�
     const second = await open(context, fixtureUrl);
     popupUrl = await enableCat(context, first);
     const popup = await open(context, popupUrl);
-    await popup.getByText('친구 선택과 이름', { exact: true }).click();
+    await popup.getByRole('tab', { name: '친구', exact: true }).click();
     await popup.getByRole('button', { name: '누룽 설정', exact: true }).click();
     await popup.getByRole('textbox', { name: '누룽 이름' }).fill('  보리  ');
     await popup.getByRole('button', { name: '이름 저장' }).click();
@@ -211,7 +211,7 @@ test('누룽 또또와 꼬깃 보리의 이름을 구분하며 두 탭에서 고
     const popup = await open(context, popupUrl);
     const options = await open(context, new URL('/options.html', popupUrl).href);
     await popup.bringToFront();
-    await popup.getByText('친구 선택과 이름', { exact: true }).click();
+    await popup.getByRole('tab', { name: '친구', exact: true }).click();
     await popup.getByRole('button', { name: '누룽 설정', exact: true }).click();
     await popup.getByRole('textbox', { name: '누룽 이름' }).fill('또또');
     await popup.getByRole('button', { name: '이름 저장' }).click();
@@ -235,7 +235,8 @@ test('누룽 또또와 꼬깃 보리의 이름을 구분하며 두 탭에서 고
       await show.click();
       await expect(show).toBeChecked();
     }
-    // 방석 선택은 돌볼 친구를 바꾸고, 연필은 이름을 편집한다.
+    // 방석 선택은 돌볼 친구를 바꾸고, 연필은 이름을 편집한다. 돌봄 기록과 이름 편집은 서로 다른 수첩 탭에 있다.
+    await popup.getByRole('tab', { name: '돌봄', exact: true }).click();
     for (const species of ['꼬깃', '퐁당', '꼬깃', '퐁당', '꼬깃']) {
       await popup.locator('.attic-summary').click();
       await popup.locator('.attic-pick').filter({ hasText: species }).click();
@@ -243,6 +244,7 @@ test('누룽 또또와 꼬깃 보리의 이름을 구분하며 두 탭에서 고
       await expect(popup.getByRole('button', { name: '먹이 주기', exact: true })).toHaveCount(1);
       await expect(popup.getByRole('button', { name: '쓰다듬기', exact: true })).toHaveCount(1);
     }
+    await popup.getByRole('tab', { name: '친구', exact: true }).click();
     await popup.getByRole('button', { name: '꼬깃 설정' }).click();
     await expect(popup.getByLabel('꼬깃 이름')).toHaveValue('꼬깃');
     await options.bringToFront();

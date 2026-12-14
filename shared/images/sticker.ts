@@ -1,8 +1,10 @@
-import { decodePetImage, defaultTolerance, type ErasePoint, type ImageLook } from '../contracts/image-pet';
+import { decodePetImage, defaultEyeSize, defaultTolerance, type ErasePoint, type ImageLook } from '../contracts/image-pet';
 import { drawAccessory } from './photo-accessory-art';
 import type { PhotoOutfit } from '../contracts/photo-accessories';
 
 type Background = 'original' | 'transparent' | 'removed' | 'uncertain';
+export interface Eye { x: number; y: number; r: number; lid: string; ink: string }
+export type Expression = 'open' | 'blink' | 'happy';
 export interface Box { x: number; y: number; width: number; height: number }
 export interface Sticker {
   face: HTMLCanvasElement;
@@ -10,6 +12,8 @@ export interface Sticker {
   background: Background;
   // 보이는 픽셀을 감싼 영역. 여백 자르기를 켰을 때만 있다.
   box?: Box;
+  // 그림 좌표의 눈 위치와 눈꺼풀 색. 사용자가 눈을 찍었을 때만 있다.
+  eyes?: Eye[];
 }
 
 function makeCanvas(width: number, height: number) {
@@ -193,6 +197,31 @@ export function joinBoxes(boxes: (Box | undefined)[]): Box | undefined {
   return { x, y, width: Math.max(...found.map(b => b.x + b.width)) - x, height: Math.max(...found.map(b => b.y + b.height)) - y };
 }
 
+// 눈꺼풀은 눈 바로 위 피부색으로 칠한다. 위가 비었으면 눈 둘레의 색을 쓴다.
+export function findEyes({ width, height, data }: Pick<ImageData, 'width' | 'height' | 'data'>, points: readonly ErasePoint[], size = defaultEyeSize): Eye[] {
+  const r = Math.max(1.5, size * Math.max(width, height));
+  return points.map(([u, v]) => {
+    const x = u * width, y = v * height;
+    function average(inside: (dx: number, dy: number) => boolean) {
+      const sum = [0, 0, 0];
+      let samples = 0;
+      for (let py = Math.floor(y - 2.4 * r); py <= y + 2.4 * r; py++) for (let px = Math.floor(x - 2.4 * r); px <= x + 2.4 * r; px++) {
+        if (px < 0 || py < 0 || px >= width || py >= height || !inside(px - x, py - y)) continue;
+        const i = (py * width + px) * 4;
+        if (data[i + 3]! < 200) continue;
+        for (let c = 0; c < 3; c++) sum[c]! += data[i + c]!;
+        samples++;
+      }
+      return samples ? sum.map(total => Math.round(total / samples)) : undefined;
+    }
+    const lid = average((dx, dy) => Math.abs(dx) <= r && dy <= -1.35 * r && dy >= -2.2 * r) ??
+      average((dx, dy) => { const d = Math.hypot(dx, dy); return d >= 1.4 * r && d <= 2.3 * r; }) ?? [233, 213, 192];
+    // 선은 눈꺼풀보다 훨씬 어둡게 해 작은 크기에서도 보이게 한다.
+    const ink = lid.map(c => Math.round(c * 0.28));
+    return { x, y, r, lid: `rgb(${lid.join(' ')})`, ink: `rgb(${ink.join(' ')})` };
+  });
+}
+
 export async function makeSticker(image: string, look: ImageLook): Promise<Sticker> {
   const bitmap = await decodePetImage(image);
   const face = makeCanvas(bitmap.width, bitmap.height);
@@ -201,16 +230,17 @@ export async function makeSticker(image: string, look: ImageLook): Promise<Stick
     if (!ctx) throw new Error('Canvas unavailable');
     ctx.drawImage(bitmap, 0, 0);
   } finally { bitmap.close(); }
-  if (!look.cutout && !look.relief && !look.trim) return { face, background: 'original' };
+  if (!look.cutout && !look.relief && !look.trim && !look.eyes) return { face, background: 'original' };
   const pixels = ctx.getImageData(0, 0, face.width, face.height);
   const background = look.cutout ? removeBackdrop(pixels, look.tolerance, look.erase) : 'original';
   const box = look.trim ? visibleBox(pixels) : undefined;
   if (look.relief) lightRelief(pixels);
+  const eyes = look.eyes && findEyes(pixels, look.eyes, look.eyeSize);
   if (look.cutout || look.relief) ctx.putImageData(pixels, 0, 0);
-  if (!look.relief) return { face, background, box };
+  if (!look.relief) return { face, background, box, eyes };
   const rim = makeCanvas(face.width, face.height);
   const side = rim.getContext('2d');
-  if (!side) return { face, background, box };
+  if (!side) return { face, background, box, eyes };
   side.drawImage(face, 0, 0);
   // 단면은 그림의 평균색을 섞은 한 가지 재질로 만들어 얇은 윤곽이 반복되어 보이지 않게 한다.
   let red = 0, green = 0, blue = 0, samples = 0;
@@ -222,10 +252,29 @@ export async function makeSticker(image: string, look: ImageLook): Promise<Stick
   side.globalCompositeOperation = 'source-in';
   side.fillStyle = `rgb(${tone(red)} ${tone(green)} ${tone(blue)})`;
   side.fillRect(0, 0, rim.width, rim.height);
-  return { face, rim, background, box };
+  return { face, rim, background, box, eyes };
 }
 
-export function drawSticker(ctx: CanvasRenderingContext2D, {face, rim, box}: Sticker, size: number, angle: number, outfit?: PhotoOutfit) {
+// 감은 눈은 눈꺼풀 색으로 덮고 한 줄로 그린다. 기쁠 때는 위로 둥근 눈웃음이 된다.
+function drawEyes(ctx: CanvasRenderingContext2D, eyes: Eye[], expression: Expression, place: (x: number, y: number) => [number, number], scale: number) {
+  for (const eye of eyes) {
+    const [x, y] = place(eye.x, eye.y), r = eye.r * scale;
+    ctx.fillStyle = eye.lid;
+    ctx.beginPath();
+    ctx.ellipse(x, y, r * 1.2, r * 1.2, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = eye.ink;
+    ctx.lineWidth = Math.max(1.2, r * 0.32);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(x - r, y);
+    ctx.quadraticCurveTo(x, y + (expression === 'happy' ? -1.1 : 0.7) * r, x + r, y);
+    ctx.stroke();
+  }
+}
+
+export function drawSticker(ctx: CanvasRenderingContext2D, {face, rim, box, eyes}: Sticker, size: number, angle: number,
+  outfit?: PhotoOutfit, expression: Expression = 'open') {
   ctx.clearRect(0, 0, size, size);
   const part = box ?? { x: 0, y: 0, width: face.width, height: face.height };
   // 세로로 꽉 찬 사진에도 모자를 씌울 여백을 남긴다.
@@ -241,6 +290,10 @@ export function drawSticker(ctx: CanvasRenderingContext2D, {face, rim, box}: Sti
     for (let i = layers; i >= 1; i--) ctx.drawImage(rim, part.x, part.y, part.width, part.height, x + dx * i / layers, y + dy * i / layers, width, height);
   }
   ctx.drawImage(face, part.x, part.y, part.width, part.height, x, y, width, height);
+  if (eyes?.length && expression !== 'open') {
+    const across = width / part.width, down = height / part.height;
+    drawEyes(ctx, eyes, expression, (ex, ey) => [x + (ex - part.x) * across, y + (ey - part.y) * down], down);
+  }
   if (outfit?.neck) drawAccessory(ctx, outfit.neck, size, Math.cos(radians), -dx / 2);
   if (outfit?.head) drawAccessory(ctx, outfit.head, size, Math.cos(radians), -dx / 2);
 }

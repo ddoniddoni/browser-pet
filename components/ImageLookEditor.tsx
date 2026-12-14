@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { movements, movementLabel, type Movement } from '../shared/contracts/companions';
 import { defaultTolerance, maxTolerance, minTolerance, sameAnimation, sameCut, type ImageLook, type PetPicture } from '../shared/contracts/image-pet';
 import { CutoutTouchUp } from './CutoutTouchUp';
+import { EyePicker } from './EyePicker';
 import { createStickerPlayer, type PreviewStatus } from '../shared/images/sticker-player';
 import { t } from '../shared/i18n';
 import { Chevron } from './Chevron';
@@ -54,6 +55,7 @@ export function ImageLookEditor({image, animation, accessories, look, movement, 
   const group = useId();
   const [angle, setAngle] = useState(18);
   const [status, setStatus] = useState<PreviewStatus>('original');
+  const [touching, setTouching] = useState(false), [placingEyes, setPlacingEyes] = useState(false);
   return <fieldset className="image-look-editor" disabled={disabled}>
     <legend>{t('imageAppearance')}</legend>
     <div className="motion-layout">
@@ -77,9 +79,12 @@ export function ImageLookEditor({image, animation, accessories, look, movement, 
           if (value === defaultTolerance) delete next.tolerance; else next.tolerance = value;
           onChange(next);
         }} /></label>
-      <details className="image-touch-up"><summary>{t('imageTouchUp')}</summary>
-        <CutoutTouchUp image={image} look={look} onChange={onChange} disabled={disabled} /></details>
+      <details className="image-touch-up" onToggle={e => setTouching(e.currentTarget.open)}><summary>{t('imageTouchUp')}</summary>
+        {touching && <CutoutTouchUp image={image} look={look} onChange={onChange} disabled={disabled} />}</details>
     </>}
+    {!animation && <details className="image-touch-up" onToggle={e => setPlacingEyes(e.currentTarget.open)}>
+      <summary>{t('imageEyes')}{look.eyes && <span className="touch-up-badge">{t('imageEyesOn')}</span>}</summary>
+      {placingEyes && <EyePicker image={image} look={look} onChange={onChange} disabled={disabled} />}</details>}
     <label className="image-look-check"><input type="checkbox" checked={!!look.trim} onChange={e => {
       const next = { ...look };
       if (e.target.checked) next.trim = true; else delete next.trim;

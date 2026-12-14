@@ -11,16 +11,21 @@ export type ImagePetId = `image-${string}`;
 export type ErasePoint = [number, number];
 export const maxErasePoints = 8;
 export const defaultTolerance = 34, minTolerance = 8, maxTolerance = 96;
+export const maxEyes = 2;
+// 눈 반지름은 그림의 긴 변에 대한 비율이다.
+export const defaultEyeSize = 0.05, minEyeSize = 0.02, maxEyeSize = 0.12;
 export interface ImageLook {
   cutout: boolean; relief: boolean; faces?: 'left' | 'right';
   tolerance?: number; erase?: ErasePoint[]; trim?: true;
+  eyes?: ErasePoint[]; eyeSize?: number;
 }
+const samePoints = (a?: ErasePoint[], b?: ErasePoint[]) => (a?.length ?? 0) === (b?.length ?? 0) &&
+  (a ?? []).every(([x, y], i) => x === b![i]![0] && y === b![i]![1]);
 // 픽셀 결과를 바꾸는 값만 비교한다. 보는 방향은 CSS가 처리한다.
 export function sameCut(a?: ImageLook, b?: ImageLook) {
   return a === b || (!!a && !!b && a.cutout === b.cutout && a.relief === b.relief && a.trim === b.trim &&
     (a.tolerance ?? defaultTolerance) === (b.tolerance ?? defaultTolerance) &&
-    (a.erase?.length ?? 0) === (b.erase?.length ?? 0) &&
-    (a.erase ?? []).every(([x, y], i) => x === b.erase![i]![0] && y === b.erase![i]![1]));
+    samePoints(a.erase, b.erase) && samePoints(a.eyes, b.eyes) && (a.eyeSize ?? defaultEyeSize) === (b.eyeSize ?? defaultEyeSize));
 }
 export const sameLook = (a: ImageLook, b: ImageLook) => sameCut(a, b) && a.faces === b.faces;
 export interface PetAnimation { firstMs: number; frames: { image: string; ms: number }[] }
@@ -37,13 +42,19 @@ export const maxAnimationPixels = 512 * 512;
 export const originalLook: ImageLook = { cutout: false, relief: false };
 export const newImagePetLook: ImageLook = { cutout: true, relief: false, trim: true };
 const unit = (n: unknown) => typeof n === 'number' && n >= 0 && n <= 1;
+function validPoints(look: Record<string, unknown>, key: 'erase' | 'eyes', max: number) {
+  if (!Object.hasOwn(look, key)) return true;
+  const points = look[key];
+  return Array.isArray(points) && points.length > 0 && points.length <= max &&
+    points.every(point => Array.isArray(point) && point.length === 2 && unit(point[0]) && unit(point[1]));
+}
 export function validImageLook(value: unknown): value is ImageLook {
   return isRecord(value) && typeof value.cutout === 'boolean' && typeof value.relief === 'boolean' &&
-    Object.keys(value).every(key => ['cutout', 'relief', 'faces', 'tolerance', 'erase', 'trim'].includes(key)) &&
+    Object.keys(value).every(key => ['cutout', 'relief', 'faces', 'tolerance', 'erase', 'trim', 'eyes', 'eyeSize'].includes(key)) &&
     (!Object.hasOwn(value, 'faces') || value.faces === 'left' || value.faces === 'right') &&
     (!Object.hasOwn(value, 'tolerance') || (Number.isInteger(value.tolerance) && (value.tolerance as number) >= minTolerance && (value.tolerance as number) <= maxTolerance)) &&
-    (!Object.hasOwn(value, 'erase') || (Array.isArray(value.erase) && value.erase.length > 0 && value.erase.length <= maxErasePoints &&
-      value.erase.every(point => Array.isArray(point) && point.length === 2 && unit(point[0]) && unit(point[1])))) &&
+    validPoints(value, 'erase', maxErasePoints) && validPoints(value, 'eyes', maxEyes) &&
+    (!Object.hasOwn(value, 'eyeSize') || (typeof value.eyeSize === 'number' && value.eyeSize >= minEyeSize && value.eyeSize <= maxEyeSize)) &&
     (!Object.hasOwn(value, 'trim') || value.trim === true);
 }
 export interface ImagePet extends PetPicture { look?: ImageLook; hat?: Placement; accessories?: PhotoOutfit; name: string; care: CareState; createdAt: number; companion: Companion }
