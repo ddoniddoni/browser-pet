@@ -14,6 +14,8 @@ import { atticName, useMoment } from './RoomSky';
 import { wornScarf } from '../../shared/contracts/character';
 import { wornHat } from '../../shared/contracts/hats';
 import { cushionLevel, levelOf } from '../../shared/contracts/levels';
+import { GardenPanel, useMinuteClock } from './GardenPanel';
+import { viewPot } from '../../shared/contracts/garden';
 import './room.css';
 
 const SculptureViewer = lazy(() => import('./SculptureViewer'));
@@ -25,6 +27,12 @@ function StudioIcon() {
   return <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.45"
     strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="m5.6 11 7.2-8a1.35 1.35 0 0 1 2 1.8l-7.5 7.7M5.6 10.9l2 1.7M6.2 11.4c-1.9-.5-2.7.6-2.7 2.1 0 1-.6 1.7-1.3 2 2.3.5 5 .2 5.3-2.9"/></svg>;
+}
+
+function SproutIcon() {
+  return <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.45"
+    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 12h10l-1.2 4.5H5.2Z M9 12V7.5 M9 8.5C9 5.8 7 4.3 4.3 4.5 4.3 7 6.3 8.5 9 8.5Z M9 7.5c0-2.6 1.9-4.1 4.6-4 0 2.5-2 4-4.6 4Z"/></svg>;
 }
 
 export function PetRoom({ state, guests, occupied, cards, decor, children }: { state: PetState; guests: CompanionId[]; occupied: boolean; cards: MemoryCard[]; decor: RoomDecorator; children: ReactNode }) {
@@ -40,6 +48,11 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
   const framed = cards.find(c => c.kind === room.picture);
   const moment = useMoment();
   const level = levelOf(state.care.xp);
+  const [gardening, setGardening] = useState(false);
+  const now = useMinuteClock();
+  const pot = state.garden?.pot && viewPot(state.garden.pot, now);
+  // 꽃이 피었거나 오늘 물을 주지 않았으면 화분 버튼에 작은 점을 찍는다.
+  const needsCare = !!pot && (pot.bloomed || !pot.wateredToday);
   return <section className="pet-room" aria-label={occupied ? t('roomOf', name) : t('roomAttic')}>
     <div className="room-turntable" onKeyDown={e=>{
       if(viewing && e.key==='Escape'){e.stopPropagation(); e.preventDefault(); setViewing(false); viewToggle.current?.focus();}
@@ -56,16 +69,23 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
         ? <Suspense fallback={<p className="clay-loading" role="status">{t('sculptLoading')}</p>}>
             <SculptureViewer key={speciesId} id={speciesId} name={name} outfit={state.settings.outfit??'none'} hat={wornHat(state,speciesId)} scarf={wornScarf(speciesId,state.settings.scarf)}/>
           </Suspense>
-        : <PetWindow key={boxTurn} moment={moment} state={state} guests={guests} occupied={occupied} box={occupied && room.box === true} fabric={room.cushion} card={framed}
+        : <PetWindow key={boxTurn} moment={moment} plant={pot ? { kind: pot.pot.kind, stage: pot.stage } : undefined} state={state} guests={guests} occupied={occupied} box={occupied && room.box === true} fabric={room.cushion} card={framed}
       label={t('roomCushion') + ': ' + t(swatches[room.cushion]) + '. ' + t('roomWall') + ': ' +
         (framed ? t(memoryTitles[framed.kind]) : t('roomFlowers')) + (room.box ? '. ' + t('roomBox') : '')}/>}</div>
     </div>
     <div className="room-label">
       <h2 dir="auto">{occupied ? name : t('roomAttic')}</h2>
-      {isPetSpeciesId(speciesId) && <button className="room-edit" type="button" aria-expanded={editing} aria-controls={id}
-        onClick={() => setEditing(!editing)}><StudioIcon/>{t(editing ? 'roomClose' : 'roomEdit')}</button>}
+      <div className="room-actions">
+        <button className="room-edit" type="button" aria-expanded={gardening} aria-controls={id + '-garden'}
+          data-attention={needsCare || undefined} onClick={() => setGardening(!gardening)}
+          aria-label={needsCare ? t('gardenButton') + ', ' + t(pot!.bloomed ? 'gardenBloomed' : 'gardenThirsty') : undefined}>
+          <SproutIcon/>{t('gardenButton')}</button>
+        {isPetSpeciesId(speciesId) && <button className="room-edit" type="button" aria-expanded={editing} aria-controls={id}
+          onClick={() => setEditing(!editing)}><StudioIcon/>{t(editing ? 'roomClose' : 'roomEdit')}</button>}
+      </div>
       <div className="room-status">{children}</div>
     </div>
+    {gardening && <GardenPanel state={state} id={id + '-garden'} />}
     <div id={id} className="room-studio" hidden={!editing} aria-busy={busy}>
       <fieldset disabled={busy}><legend>{t('roomCushion')}</legend>
         <div className="room-fabrics">{cushions.map(c => {

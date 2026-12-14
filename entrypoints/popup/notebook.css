@@ -66,14 +66,15 @@ body:not(.quick-agenda) {
   font-size: 12px; line-height: 1.45; transform: rotate(2deg); pointer-events: none;
 }
 .attic-postcard .room-label h2 { margin: 1px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.035em; }
+.attic-postcard .room-actions { grid-column: 2; grid-row: 1 / span 2; display: flex; gap: 5px; }
 .attic-postcard .room-edit {
-  grid-column: 2; grid-row: 1 / span 2; min-height: 38px; padding-inline: 10px; border-radius: 14px; border-color: #c7a89a;
+  min-height: 38px; padding-inline: 10px; border-radius: 14px; border-color: #c7a89a;
   color: #704957; background: #fff8ed; font-size: 13px;
 }
 .attic-postcard .room-edit:is(:hover,[aria-expanded=true]) { border-color: #a47c7d; background: #f8e8e1; }
 .attic-postcard .room-status { grid-column: 1; padding: 0; }
 .attic-postcard .room-status .page-status { margin: 0; }
-.attic-postcard .room-label:has(.page-status:not([data-visible])) .room-edit { grid-row: 1; }
+.attic-postcard .room-label:has(.page-status:not([data-visible])) .room-actions { grid-row: 1; }
 .attic-postcard .room-label:has(.page-status:not([data-visible])) .room-status { grid-column: 1 / -1; }
 .attic-postcard .room-status :is(.profile-status,.page-status) { font-size: 13px; line-height: 1.45; }
 .attic-postcard .room-status .link { width: 30px; min-height: 27px; }

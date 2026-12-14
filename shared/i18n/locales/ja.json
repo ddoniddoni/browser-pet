@@ -2553,5 +2553,116 @@
         "content": "$1"
       }
     }
+  },
+  "gardenButton": {
+    "message": "鉢植え"
+  },
+  "gardenTitle": {
+    "message": "窓辺の鉢植え"
+  },
+  "gardenThirsty": {
+    "message": "今日はまだ水をあげていません"
+  },
+  "gardenBloomed": {
+    "message": "育ちきって収穫できます"
+  },
+  "gardenEmpty": {
+    "message": "窓辺の鉢は空っぽです。種をまくと毎日少しずつ育ちます。"
+  },
+  "gardenDays": {
+    "message": "約$value$日",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenUnlock": {
+    "message": "$value$回収穫すると解放",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenSeed": {
+    "message": "種が土の中で眠っています。"
+  },
+  "gardenSprout": {
+    "message": "芽が顔を出しました。"
+  },
+  "gardenLeaves": {
+    "message": "葉がすくすく育っています。"
+  },
+  "gardenBud": {
+    "message": "つぼみがつきました。"
+  },
+  "gardenBloom": {
+    "message": "満開です! 収穫できます。"
+  },
+  "gardenGrowth": {
+    "message": "育ち具合"
+  },
+  "gardenWater": {
+    "message": "水やり"
+  },
+  "gardenWateredToday": {
+    "message": "今日は水やり済み"
+  },
+  "gardenWaterHint": {
+    "message": "放っておいても育ちますが、1日1回水をあげると1日分多く育ちます。"
+  },
+  "gardenHarvest": {
+    "message": "収穫する"
+  },
+  "gardenHarvested": {
+    "message": "$value$を収穫!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenTickets": {
+    "message": "ぼうしガチャ券を$value$枚もらいました。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenShelf": {
+    "message": "押し花の箱:"
+  },
+  "plantDaisy": {
+    "message": "デイジー"
+  },
+  "plantStrawberry": {
+    "message": "イチゴ"
+  },
+  "plantSunflower": {
+    "message": "ヒマワリ"
+  },
+  "plantMoonflower": {
+    "message": "月見草"
+  },
+  "diarySowed": {
+    "message": "鉢に新しい種をまいた: $value$。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWatered": {
+    "message": "鉢植えに水をあげた。"
+  },
+  "diaryBloom": {
+    "message": "鉢植えの収穫: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -2553,5 +2553,116 @@
         "content": "$1"
       }
     }
+  },
+  "gardenButton": {
+    "message": "Maceta"
+  },
+  "gardenTitle": {
+    "message": "Maceta de la ventana"
+  },
+  "gardenThirsty": {
+    "message": "aún sin regar hoy"
+  },
+  "gardenBloomed": {
+    "message": "lista para cosechar"
+  },
+  "gardenEmpty": {
+    "message": "La maceta está vacía. Planta una semilla y crecerá un poco cada día."
+  },
+  "gardenDays": {
+    "message": "Unos $value$ días",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenUnlock": {
+    "message": "Se abre tras $value$ cosechas",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenSeed": {
+    "message": "La semilla duerme en la tierra."
+  },
+  "gardenSprout": {
+    "message": "Ha salido un brote."
+  },
+  "gardenLeaves": {
+    "message": "Las hojas crecen bien."
+  },
+  "gardenBud": {
+    "message": "Ya tiene un capullo."
+  },
+  "gardenBloom": {
+    "message": "¡En plena flor! Lista para cosechar."
+  },
+  "gardenGrowth": {
+    "message": "Crecimiento"
+  },
+  "gardenWater": {
+    "message": "Regar"
+  },
+  "gardenWateredToday": {
+    "message": "Regada hoy"
+  },
+  "gardenWaterHint": {
+    "message": "Crece sola, pero regarla una vez al día suma un día de crecimiento."
+  },
+  "gardenHarvest": {
+    "message": "Cosechar"
+  },
+  "gardenHarvested": {
+    "message": "¡Cosechaste: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenTickets": {
+    "message": "Recibiste $value$ boletos de gorro.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenShelf": {
+    "message": "Caja de flores secas:"
+  },
+  "plantDaisy": {
+    "message": "Margarita"
+  },
+  "plantStrawberry": {
+    "message": "Fresa"
+  },
+  "plantSunflower": {
+    "message": "Girasol"
+  },
+  "plantMoonflower": {
+    "message": "Onagra"
+  },
+  "diarySowed": {
+    "message": "Plantamos una semilla nueva: $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWatered": {
+    "message": "Regamos la maceta."
+  },
+  "diaryBloom": {
+    "message": "Cosecha de la maceta: ¡$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

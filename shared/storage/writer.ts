@@ -13,6 +13,7 @@ import { hasReturned, maxSouvenirCount, startAdventure, trips } from '../contrac
 import { closetOf, drawHat, grantTicket, wearHat } from '../contracts/hats';
 import { writeDiary } from '../contracts/diary';
 import { openPouch } from '../contracts/new-year';
+import { harvest, plant, water } from '../contracts/garden';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -414,6 +415,14 @@ export function createStateWriter(storage: LocalState) {
               base = grantTicket(base);
             }
           }
+          break;
+        }
+        case 'GARDEN': {
+          const now = Date.now(), request = command.payload;
+          const next = request.action === 'plant' ? plant(stored, request.kind, now)
+            : request.action === 'water' ? water(stored, now) : harvest(stored, now)?.state;
+          if (!next) return conflict();
+          base = next;
           break;
         }
         case 'NEW_YEAR_POUCH': {

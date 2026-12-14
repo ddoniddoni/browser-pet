@@ -4,6 +4,7 @@ import type { PetState } from '../../shared/contracts/state';
 import { projectCompanion, type CompanionId } from '../../shared/contracts/companions';
 import { places } from '../../shared/contracts/adventure';
 import { hats, type HatId } from '../../shared/contracts/hats';
+import { plants } from '../../shared/contracts/garden';
 import { localDay, wishKinds, type WishKind } from '../../shared/contracts/wishes';
 import { diaryFriends, diaryMood, type DiaryDay } from '../../shared/contracts/diary';
 import './diary.css';
@@ -42,7 +43,7 @@ export function DiaryPanel({ state }: { state: PetState }) {
   const index = Math.max(0, chosen ? pages.findIndex(page => page.day === chosen) : pages.length - 1);
   const page = pages[index] ?? pages.at(-1)!;
   const friends = diaryFriends(state, page);
-  const empty = !friends.length && !page.hats && !page.wishes && !page.pouch;
+  const empty = !friends.length && !page.hats && !page.wishes && !page.pouch && !page.sowed && !page.watered && !page.blooms;
   const mood = diaryMood(page);
   // 복주머니에서 받은 한정 모자와 뽑기로 나온 모자를 나눠 적는다.
   const gifts = (page.hats ?? []).filter(hat => hats[hat].rarity === 'seasonal');
@@ -65,6 +66,9 @@ export function DiaryPanel({ state }: { state: PetState }) {
           {friends.map(id => <li key={id}><b className="diary-name">{projectCompanion(state, id).pet.name}</b>{' '}{friendLines(page, id)}</li>)}
           {page.pouch && <li>{t('diaryPouch')}{gifts.length > 0 && gap + t('diaryPouchHat', names(gifts))}</li>}
           {drawn.length > 0 && <li>{t('diaryHat', names(drawn))}</li>}
+          {page.blooms && <li>{t('diaryBloom', page.blooms.map(kind => t(plants[kind].label)).join(', '))}</li>}
+          {page.sowed && <li>{t('diarySowed', t(plants[page.sowed].label))}</li>}
+          {page.watered && <li>{t('diaryWatered')}</li>}
           {page.wishes && <li>{t('diaryWishes', page.wishes)}</li>}
         </ul>
         <p className="diary-end">{t(moodEnds[mood])}</p>

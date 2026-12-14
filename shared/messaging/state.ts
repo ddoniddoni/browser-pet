@@ -8,7 +8,7 @@ import type { TimerAction } from '../contracts/timer';
 import type { PetSpeciesId } from '../../features/pet/definitions/species';
 import type { CareAction, CareReward } from '../contracts/care';
 import { browser } from 'wxt/browser';
-import { envelope, getState, type WireMutation, type SceneAction, type AdventureAction, type HatAction } from '../contracts/commands';
+import { envelope, getState, type WireMutation, type SceneAction, type AdventureAction, type HatAction, type GardenAction } from '../contracts/commands';
 import { inspectStoredState, isLegacyPetState, isRecord, stateKey, type PetState, type ResetTarget, type SettingsPatch } from '../contracts/state';
 
 // HTTP 페이지의 Content Script에는 randomUUID가 없을 수 있다. 영수증 ID는 UUID 형식이 아닌 불투명한 키다.
@@ -98,6 +98,11 @@ export function saveWalkPath(state: PetState, speciesId: CompanionId, points: Po
 
 export function sendAdventure(state: PetState, payload: AdventureAction) {
   return requestState({ ...envelope, type: 'ADVENTURE', expectedPetId: state.pet.id,
+    requestId: newRequestId(), payload }, true);
+}
+
+export function sendGarden(state: PetState, payload: GardenAction) {
+  return requestState({ ...envelope, type: 'GARDEN', expectedPetId: state.pet.id,
     requestId: newRequestId(), payload }, true);
 }
 

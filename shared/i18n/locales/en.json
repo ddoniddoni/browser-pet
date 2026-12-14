@@ -2553,5 +2553,116 @@
         "content": "$1"
       }
     }
+  },
+  "gardenButton": {
+    "message": "Plant"
+  },
+  "gardenTitle": {
+    "message": "Window plant"
+  },
+  "gardenThirsty": {
+    "message": "not watered today yet"
+  },
+  "gardenBloomed": {
+    "message": "ready to harvest"
+  },
+  "gardenEmpty": {
+    "message": "The window pot is empty. Plant a seed and it will grow a little every day."
+  },
+  "gardenDays": {
+    "message": "About $value$ days",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenUnlock": {
+    "message": "Opens after $value$ harvests",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenSeed": {
+    "message": "The seed is sleeping in the soil."
+  },
+  "gardenSprout": {
+    "message": "A sprout has popped up."
+  },
+  "gardenLeaves": {
+    "message": "The leaves are growing nicely."
+  },
+  "gardenBud": {
+    "message": "A bud has formed."
+  },
+  "gardenBloom": {
+    "message": "In full bloom! Ready to harvest."
+  },
+  "gardenGrowth": {
+    "message": "Growth"
+  },
+  "gardenWater": {
+    "message": "Water"
+  },
+  "gardenWateredToday": {
+    "message": "Watered today"
+  },
+  "gardenWaterHint": {
+    "message": "It grows on its own, but watering once a day adds a whole day of growth."
+  },
+  "gardenHarvest": {
+    "message": "Harvest"
+  },
+  "gardenHarvested": {
+    "message": "Harvested: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenTickets": {
+    "message": "You got $value$ hat tickets.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "gardenShelf": {
+    "message": "Pressed flower box:"
+  },
+  "plantDaisy": {
+    "message": "Daisy"
+  },
+  "plantStrawberry": {
+    "message": "Strawberry"
+  },
+  "plantSunflower": {
+    "message": "Sunflower"
+  },
+  "plantMoonflower": {
+    "message": "Evening primrose"
+  },
+  "diarySowed": {
+    "message": "Planted a new seed: $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWatered": {
+    "message": "Watered the plant."
+  },
+  "diaryBloom": {
+    "message": "Harvested from the pot: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }
