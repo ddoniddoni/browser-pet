@@ -56,6 +56,7 @@ interface ProfileState {
     hideInFullscreen: boolean;
     hiddenHostnames: string[];
     ambientSpeech?: boolean;
+    mischief?: boolean;
     personality?: Personality;
     scarf?: Scarf;
     outfit?: Outfit;
@@ -185,6 +186,7 @@ export function normalizePetName(value: unknown): string | null {
 export type SettingsPatch = Partial<Omit<PetState['settings'], 'hiddenHostnames'>>;
 const fieldChecks = {
   ambientSpeech: (v: unknown) => typeof v === 'boolean',
+  mischief: (v: unknown) => typeof v === 'boolean',
   personality: (v: unknown) => personalities.some(choice => choice.value === v),
   outfit: (v: unknown) => outfits.some(choice => choice.value === v),
   scarf: (v: unknown) => scarves.some(choice => choice.value === v),

@@ -222,3 +222,30 @@
 .pet-care-tools button:first-child { background: var(--pet-ui-selected); }
 .pet-care-tools button .pet-icon { height: 24px; width: 24px; }
 .pet-menu-footer { border-top-style: dashed; }
+
+/* 장난 모드: 걸어간 자리에 남았다 지워지는 발자국과, 가끔 두고 가는 쪽지. 원래 페이지 밖의 층에만 그린다. */
+.pet-mischief { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.pet-paw { position: absolute; top: 0; left: 0; display: block; opacity: 0; pointer-events: none;
+  animation: pet-paw-fade 9s ease-in forwards; }
+.pet-paw svg { display: block; width: 100%; height: 100%; fill: #7a5b47; }
+@keyframes pet-paw-fade { 0% { opacity: .5; } 55% { opacity: .38; } 100% { opacity: 0; } }
+.pet-note { position: absolute; z-index: 1; box-sizing: border-box; width: 156px; padding: 10px 26px 11px 12px;
+  border: 1px solid #e2cf9f; border-radius: 3px 3px 14px 3px; background: #fff7cf;
+  box-shadow: 0 3px 8px #3d2f1a2b, inset 0 -10px 0 -8px #f0dfa5;
+  color: #4b3a28; font: 500 13px/1.45 system-ui, sans-serif; word-break: keep-all; overflow-wrap: anywhere;
+  transform: rotate(-3deg); pointer-events: auto; }
+.pet-note::before { content: ''; position: absolute; top: -7px; left: 50%; width: 38px; height: 13px;
+  transform: translateX(-50%) rotate(2deg); background: #d9b8a080; border-radius: 2px; }
+.pet-note p { margin: 0; }
+.pet-note-close { position: absolute; top: 3px; right: 3px; width: 24px; height: 24px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: #8a6c4c; font: 600 16px/1 system-ui, sans-serif; cursor: pointer; }
+.pet-note-close:hover { background: #f3e3ad; }
+.pet-note-close:focus-visible { outline: 2px solid #5f7f55; outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-note:not([data-still]) { animation: pet-note-drop .45s cubic-bezier(.3,1.4,.5,1) both; }
+}
+@keyframes pet-note-drop { from { opacity: 0; transform: translateY(-14px) rotate(4deg); } to { opacity: 1; transform: rotate(-3deg); } }
+@media (forced-colors: active) {
+  .pet-paw svg { fill: CanvasText; }
+  .pet-note { border-color: CanvasText; background: Canvas; color: CanvasText; }
+}

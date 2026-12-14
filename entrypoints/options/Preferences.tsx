@@ -102,6 +102,9 @@ export function Preferences({ state }: { state: PetState }) {
           <ChoiceRow label={t('speechBubbles')} value={settings.ambientSpeech === false ? 'off' : 'on'} choices={speechChoices}
             note={t('speechHint')}
             onChange={choice => change({ ambientSpeech: choice === 'on' })} />
+          <ChoiceRow label={t('mischiefMode')} value={settings.mischief === true ? 'on' : 'off'} choices={speechChoices}
+            note={t('mischiefHint')}
+            onChange={choice => change({ mischief: choice === 'on' })} />
           <ChoiceRow label={t('walkSpeed')} value={settings.speed} choices={speeds} onChange={speed => change({ speed })} />
           <ChoiceRow label={t('reduceMotion')} value={settings.reduceMotion} choices={motion} onChange={reduceMotion => change({ reduceMotion })} />
         </div>

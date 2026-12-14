@@ -1975,5 +1975,41 @@
   },
   "wishHintWalk": {
     "message": "Start walks from the Walks tab."
+  },
+  "mischiefMode": {
+    "message": "Mischief mode"
+  },
+  "mischiefHint": {
+    "message": "Leaves fading paw prints where it walks and drops a note about every 10 minutes. Page content is never changed."
+  },
+  "noteClose": {
+    "message": "Put the note away"
+  },
+  "speechNote": {
+    "message": "I left you a note!"
+  },
+  "noteSnack": {
+    "message": "Give me a snack and I'll move."
+  },
+  "noteWater": {
+    "message": "Go drink a glass of water."
+  },
+  "noteMySeat": {
+    "message": "This is my spot. The paw prints prove it."
+  },
+  "noteOneTask": {
+    "message": "Let's finish just one task today."
+  },
+  "noteStretch": {
+    "message": "Stretch your shoulders."
+  },
+  "noteCallMe": {
+    "message": "Call me if you get bored."
+  },
+  "noteNap": {
+    "message": "I'm sneaking a nap. It's a secret."
+  },
+  "noteBlink": {
+    "message": "You've stared at the screen too long. Blink!"
   }
 }
