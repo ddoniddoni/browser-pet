@@ -1807,5 +1807,100 @@
   },
   "roomAtticNewYear": {
     "message": "お正月の屋根裏部屋"
+  },
+  "daisyCrown": {
+    "message": "デイジーの花冠"
+  },
+  "plaidBowtie": {
+    "message": "チェックの蝶ネクタイ"
+  },
+  "partyHat": {
+    "message": "パーティー帽"
+  },
+  "goldCrown": {
+    "message": "金色の王冠"
+  },
+  "roomStrawberry": {
+    "message": "いちごのクッション"
+  },
+  "roomCloud": {
+    "message": "雲のクッション"
+  },
+  "roomRainbow": {
+    "message": "虹のクッション"
+  },
+  "rewardMouse": {
+    "message": "ぜんまいネズミ遊び"
+  },
+  "rewardLevel": {
+    "message": "Lv.$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLockedAt": {
+    "message": "Lv.$value$で開放",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLocked": {
+    "message": "まだ開いていないごほうびです。この友だちがLv.$value$になると使えます。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelProgressLabel": {
+    "message": "次のレベルまで"
+  },
+  "levelNext": {
+    "message": "次のごほうび：$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelXpLeft": {
+    "message": "（あと $value$ XP）",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelMax": {
+    "message": "ごほうびを全部開きました。いつもありがとう！"
+  },
+  "rewardLadder": {
+    "message": "レベルのごほうび"
+  },
+  "rewardOpen": {
+    "message": "開放済み"
+  },
+  "rewardClosed": {
+    "message": "未開放"
+  },
+  "levelUp": {
+    "message": "Lv.$value$ 達成！",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardNew": {
+    "message": "新しいごほうび：$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

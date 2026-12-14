@@ -1,7 +1,7 @@
 import { isAlbumSpeciesId, type AlbumSpeciesId } from '../../features/pet/definitions/species';
 import { memoryKinds, type MemoryCard, type MemoryKind } from './keepsakes';
 
-export const cushions = ['moss', 'apricot', 'indigo'] as const;
+export const cushions = ['moss', 'apricot', 'indigo', 'strawberry', 'cloud', 'rainbow'] as const;
 export type Cushion = typeof cushions[number];
 export type PetRoom = { cushion: Cushion; picture: MemoryKind | null; box?: boolean };
 export type PetRooms = Partial<Record<AlbumSpeciesId, PetRoom>>;

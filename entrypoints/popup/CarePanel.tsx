@@ -1,9 +1,12 @@
 import { t, formatLocale } from '../../shared/i18n';
 import { useEffect, useRef, useState } from 'react';
 import type { PetState } from '../../shared/contracts/state';
+import { projectCompanion, type CompanionId } from '../../shared/contracts/companions';
 import { settleCare, type CareAction } from '../../shared/contracts/care';
 import { CareIcon } from './CareIcon';
 import { careForPet } from '../../shared/messaging/state';
+import { levelUp } from '../../shared/contracts/levels';
+import { LevelPanel } from './LevelPanel';
 
 type Feedback =
   | { kind: 'idle' }
@@ -19,6 +22,14 @@ function Gauge({ label, value }: { label: string; value: number }) {
       <span className="reading" aria-hidden="true"><b>{shown}</b><small> / 100</small></span>
     </div>
   );
+}
+
+// 돌봄 응답의 상태에서 같은 친구의 경험치를 읽어 레벨이 올랐는지 알려 준다.
+function levelUpText(speciesId: string, before: number, saved: PetState) {
+  const after = projectCompanion(saved, speciesId as CompanionId).care.xp;
+  const up = levelUp(speciesId, before, after);
+  if (!up) return '';
+  return [t('levelUp', up.level), ...up.rewards.map(reward => t('rewardNew', t(reward.label)))].join(' ');
 }
 
 export function CarePanel({ state }: { state: PetState }) {
@@ -39,10 +50,11 @@ export function CarePanel({ state }: { state: PetState }) {
     try {
       const reply = await careForPet(state, action);
       const fed = action === 'feed';
-      const text = reply.careReward === 'granted'
+      const base = reply.careReward === 'granted'
         ? fed ? t('fed') : t('petted')
         : fed ? t('feedCooldown')
           : t('petCooldown');
+      const text = [base, levelUpText(state.pet.speciesId, state.care.xp, reply.state)].filter(Boolean).join(' ');
       setFeedback({ kind: 'done', text });
       setNow(Date.now());
     } catch (error) {
@@ -62,6 +74,7 @@ export function CarePanel({ state }: { state: PetState }) {
         <Gauge label={t('fullness')} value={care.satiety} />
         <Gauge label={t('mood')} value={care.mood} />
       </div>
+      <LevelPanel xp={care.xp} speciesId={state.pet.speciesId} />
       <div className="care-actions">
         <button type="button" className="secondary" disabled={feedback.kind === 'pending'}
           onClick={() => void act('feed')}><CareIcon kind="food"/>{t('feed')}</button>

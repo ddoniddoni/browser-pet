@@ -61,3 +61,7 @@
   .photo-fitting-fields, .photo-controls { grid-template-columns: 1fr; gap: 14px; }
   .photo-mirror { min-height: 188px; }
 }
+.accessory-choice[data-locked] { cursor: default; background: #f6f1e8; color: var(--muted); }
+.accessory-choice[data-locked]:hover { border-color: var(--edge); }
+.accessory-choice[data-locked] .accessory-swatch { opacity: .4; filter: grayscale(.7); }
+.accessory-choice .reward-lock { color: #8a6f66; font-size: 12px; font-weight: 600; }

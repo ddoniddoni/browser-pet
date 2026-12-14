@@ -9,6 +9,7 @@ import { addImagePet, editImagePet, patchCompanion, removeImagePet } from '../sh
 import { preparePetImage } from '../shared/images/prepare-pet-image';
 import { maxFriendCardBytes, readFriendCard, type FriendCard } from '../shared/images/friend-card';
 import { friendCardFile } from '../shared/images/friend-card-art';
+import { accessoryLevel } from '../shared/contracts/levels';
 import { ImageLookEditor, ImagePetPreview } from './ImageLookEditor';
 import { PetTile } from './PetTile';
 import { Chevron } from './Chevron';
@@ -68,7 +69,8 @@ function PetEditor({ editor, state, close }: { editor: Editor; state: PetState; 
         // 카드에 담긴 크기와 장식은 등록 뒤 한 번 더 저장한다. 그림을 바꿨으면 장식 위치가 맞지 않으므로 뺀다.
         const extra: ImagePetEdit = {};
         if (card && card.sizePx !== 96) extra.sizePx = card.sizePx;
-        if (card?.accessories && picture.image === card.image && !picture.animation) extra.accessories = card.accessories;
+        const free = card?.accessories && Object.fromEntries(Object.entries(card.accessories).filter(([, piece]) => accessoryLevel(piece.kind) <= 1));
+        if (free && Object.keys(free).length && picture.image === card!.image && !picture.animation) extra.accessories = free;
         if (Object.keys(extra).length) await editImagePet(saved, id, extra);
       }
       close();

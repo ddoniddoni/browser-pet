@@ -1807,5 +1807,100 @@
   },
   "roomAtticNewYear": {
     "message": "The New Year attic"
+  },
+  "daisyCrown": {
+    "message": "Daisy crown"
+  },
+  "plaidBowtie": {
+    "message": "Plaid bow tie"
+  },
+  "partyHat": {
+    "message": "Party hat"
+  },
+  "goldCrown": {
+    "message": "Golden crown"
+  },
+  "roomStrawberry": {
+    "message": "Strawberry cushion"
+  },
+  "roomCloud": {
+    "message": "Cloud cushion"
+  },
+  "roomRainbow": {
+    "message": "Rainbow cushion"
+  },
+  "rewardMouse": {
+    "message": "Wind-up mouse"
+  },
+  "rewardLevel": {
+    "message": "Lv. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLockedAt": {
+    "message": "Opens at Lv. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLocked": {
+    "message": "This reward isn’t open yet. It unlocks when this friend reaches Lv. $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelProgressLabel": {
+    "message": "Progress to the next level"
+  },
+  "levelNext": {
+    "message": "Next reward: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelXpLeft": {
+    "message": "($value$ XP to go)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelMax": {
+    "message": "Every reward is open. Thanks for all the care!"
+  },
+  "rewardLadder": {
+    "message": "Level rewards"
+  },
+  "rewardOpen": {
+    "message": "Open"
+  },
+  "rewardClosed": {
+    "message": "Locked"
+  },
+  "levelUp": {
+    "message": "Reached Lv. $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardNew": {
+    "message": "New reward: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -10,6 +10,11 @@ export const accessoryCatalog = {
   sproutClip: { slot: 'head', height: 82, start: { x: 44, y: 24, width: 29, angle: -8 } },
   starBandana: { slot: 'neck', height: 68, start: { x: 50, y: 66, width: 46, angle: 0 } },
   bellCollar: { slot: 'neck', height: 61, start: { x: 50, y: 67, width: 42, angle: 0 } },
+  // 아래 장식은 사진 친구의 레벨 보상이다.
+  daisyCrown: { slot: 'head', height: 44, start: { x: 50, y: 22, width: 46, angle: 0 } },
+  plaidBowtie: { slot: 'neck', height: 50, start: { x: 50, y: 66, width: 36, angle: 0 } },
+  partyHat: { slot: 'head', height: 86, start: { x: 60, y: 20, width: 24, angle: 14 } },
+  goldCrown: { slot: 'head', height: 62, start: { x: 50, y: 20, width: 38, angle: 0 } },
 } as const;
 export type AccessoryKind = keyof typeof accessoryCatalog;
 export const accessoryKinds = Object.keys(accessoryCatalog) as AccessoryKind[];

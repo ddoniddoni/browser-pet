@@ -181,6 +181,24 @@ details[open] > .tool-row > .chevron { transform: rotate(180deg); }
 .pet-notebook .care-gauge meter::-webkit-meter-bar { background: #eee6d7; }
 .pet-notebook .care-gauge meter::-webkit-meter-optimum-value { background: #829476; }
 .pet-notebook .care-gauge:nth-child(2) meter::-webkit-meter-optimum-value { background: #bd7781; }
+/* 레벨: 배지와 진행 막대, 다음 보상, 접어 둔 보상 목록. */
+.care-level { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #e2d3c2; }
+.level-row { display: flex; align-items: center; gap: 8px; }
+.level-badge { flex: none; padding: 2px 9px; border-radius: 999px; background: #79465a; color: #fff8ef; font: 700 12px var(--figures, inherit); letter-spacing: .02em; }
+.level-row meter { flex: 1; min-width: 0; height: 8px; }
+.level-row meter::-webkit-meter-bar { height: 8px; border: 0; border-radius: 999px; background: #eee6d7; }
+.level-row meter::-webkit-meter-optimum-value { border-radius: 999px; background: linear-gradient(90deg, #e3a35c, #d27786); }
+.level-next { margin: 6px 0 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
+.level-next b { color: #5d4540; font-weight: 600; }
+.reward-ladder { margin-top: 4px; font-size: 12px; }
+.reward-ladder summary { min-height: 32px; display: flex; align-items: center; color: #79465a; font-weight: 600; cursor: pointer; }
+.reward-ladder summary:focus-visible { outline: 2px solid var(--leaf); outline-offset: 1px; }
+.reward-ladder ol { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.reward-ladder li { display: grid; grid-template-columns: 3.4em minmax(0,1fr) auto; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: #f6f0e4; color: var(--muted); }
+.reward-ladder li[data-open] { background: #edf2e3; color: var(--ink); }
+.reward-level { font-weight: 700; }
+.reward-state { font-size: 11px; }
+.reward-ladder li[data-open] .reward-state { color: #4c6a46; font-weight: 600; }
 .pet-notebook .care-actions { margin-top: 11px; }
 .pet-notebook .care-actions button { min-height: 42px; font-size: 14px; border-color: #cdbbaa; background: #faf4e5; }
 .pet-notebook .care-actions button:nth-child(2) { background: #fbedeb; border-color: #d9b8ba; }
