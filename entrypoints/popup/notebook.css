@@ -263,3 +263,18 @@ details[open] > .tool-row > .chevron { transform: rotate(180deg); }
 .first-meeting h2 { font-size: 1.5rem; }
 .first-meeting button { min-height: 44px; padding-inline: 24px; border-radius: 18px; }
 .first-meeting p { max-width: 26ch; color: var(--muted); text-wrap: pretty; }
+/* 오늘의 소원: 세 줄 체크리스트와 연속 기록. 모두 이루면 초록으로 바뀐다. */
+.wish-card { margin-top: 10px; padding: 9px 10px 8px; border: 1px solid #ead7bf; border-radius: 8px; background: #fff8ea; }
+.wish-card[data-done] { border-color: #c9d8b8; background: #f3f7ea; }
+.wish-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.wish-heading h3 { margin: 0; color: #5d4540; font-size: 13px; }
+.wish-streak { flex: none; padding: 1px 8px; border-radius: 999px; background: #f4dfc4; color: #8a4f2d; font-size: 11px; font-weight: 700; }
+.wish-card ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.wish-card li { display: grid; grid-template-columns: 14px minmax(0,1fr) auto; align-items: center; gap: 7px; min-height: 24px; font-size: 12px; color: var(--ink); }
+.wish-check { width: 14px; height: 14px; border: 1.5px solid #c9a98a; border-radius: 50%; background: #fffdf7; }
+.wish-card li[data-done] .wish-check { border-color: #6f8a5f; background: #6f8a5f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.2 4.6-4.8' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.wish-card li[data-done] .wish-name { color: var(--muted); text-decoration: line-through; text-decoration-color: #b9c7aa; }
+.wish-count { color: #8a6a55; font: 600 11px var(--figures, inherit); }
+.wish-card li[data-done] .wish-count { color: #56704a; }
+.wish-note, .wish-hint { margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.45; }
+.wish-hint { margin-top: 3px; }

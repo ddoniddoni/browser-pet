@@ -8,6 +8,7 @@ import { changeAgenda, dismissOccurrence, emptyAgenda, ringDue } from '../contra
 import { activeFive } from '../contracts/high-five';
 import { defaultRoom } from '../contracts/room';
 import { accessoryLevel, cushionLevel, levelOf } from '../contracts/levels';
+import { countWish, type WishKind } from '../contracts/wishes';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -42,6 +43,18 @@ function projectSelected(state: PetState) {
 }
 
 type WriterCommand = StateCommand | { type: 'AGENDA_TICK' };
+
+// 오늘의 소원에 세는 행동. 대기시간에 걸린 돌봄은 세지 않는다.
+function wishKindOf(command: StateCommand, careReward: CareReward | undefined): WishKind | undefined {
+  switch (command.type) {
+    case 'CARE_PET': return careReward === 'granted' ? 'pet' : undefined;
+    case 'CARE_FEED': return careReward === 'granted' ? 'feed' : undefined;
+    case 'SCENE_PLAY': case 'SCENE_MOUSE': return 'play';
+    case 'SCENE_FIVE_HIT': return 'highfive';
+    case 'START_DRAWN_WALK': case 'START_SAVED_WALKS': return 'walk';
+    default: return undefined;
+  }
+}
 
 export function createStateWriter(storage: LocalState) {
   let queue = Promise.resolve();
@@ -425,6 +438,13 @@ export function createStateWriter(storage: LocalState) {
       base = { ...base, scene: { anchor: base.scene.anchor, pettedAt: base.scene.pettedAt } };
     }
     base = routedRoot && routedId ? mergeCompanion(routedRoot, base, routedId) : syncCompanion(adoptCompanions(base));
+    const wish = wishKindOf(command, careReward);
+    if (wish) {
+      const walker = command.type === 'START_DRAWN_WALK' ? command.payload.speciesId
+        : command.type === 'START_SAVED_WALKS' ? atticFor(base).center : null;
+      const actor = routedId ?? walker ?? base.pet.speciesId as CompanionId;
+      base = countWish(base, wish, actor, Date.now()).state;
+    }
     if (!base.settings.enabled && base.companions) {
       base = projectSelected(mapCompanions(base, c => c.scene.five ? {
         ...c, scene: { anchor: c.scene.anchor, pettedAt: c.scene.pettedAt },

@@ -960,3 +960,13 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 175개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 23개 모두 통과했다. 새 시나리오는 먹이와 쓰다듬기로 Lv.2 달성 문구, 보상 목록, 잠긴 딸기 방석의 비활성과 안내, 잠긴 데이지 화관이 눌러도 선택되지 않는 것을 확인한다.
 - 번들 Chromium 화면 캡처로 돌봄 탭 레벨 패널, 방 꾸미기의 잠긴 방석, 옷장의 잠긴 장식을 눈으로 확인했다. 정식 Chrome에 설치한 확장에서의 수동 확인, Lv.3 이상에서 열린 방석과 장식의 실제 모습은 확인하지 않았다.
 - 다음 작업: 정식 Chrome에서 친구를 Lv.5까지 키워 새 방석과 장식을 실제로 적용해 보고, 레벨 간격이 너무 길거나 짧지 않은지 살펴본다.
+
+## 오늘의 소원 (2026-12-15, VERIFY_PENDING)
+
+- 규칙: `shared/contracts/wishes.ts`가 현지 날짜와 프로필 생성 시각으로 하루 세 소원을 고른다. 첫 소원은 쓰다듬기 3번이고, 나머지 둘은 먹이 주기 2번, 놀아 주기(공 또는 태엽 쥐) 1번, 하이파이브 1번, 그린 길 산책 1번 중에서 고른다. 생성 시각을 쓰므로 백업을 복원해 프로필 ID가 바뀌어도 같은 날의 소원은 그대로다.
+- 저장: 프로필에 선택 필드 `wishes`(`day`, `counts`, `streak`, `streakDay`)를 더하고 `isPetState`에서 검사한다. Background 단일 쓰기 경로가 보상이 지급된 `CARE_PET`, `CARE_FEED`와 `SCENE_PLAY`, `SCENE_MOUSE`, `SCENE_FIVE_HIT`, `START_DRAWN_WALK`, `START_SAVED_WALKS`를 센다. 대기시간에 걸린 돌봄은 세지 않는다. 세 소원을 다 채운 행동의 친구에게 10 XP, 연속 7일째마다 20 XP를 준다. 하루를 건너뛰면 연속 기록은 끊긴다. 응답 형식은 바꾸지 않고 화면이 저장 전후 상태를 비교해 알린다(`wishNews`).
+- 화면: 팝업 **돌봄** 탭 아래에 **오늘의 소원** 카드(`WishPanel`)를 두고 진행, 연속 기록, 보너스 안내와 남은 소원에 필요한 안내만 보여 준다. 다 이루면 초록 카드로 바뀐다. 팝업 돌봄 문구와 웹페이지 메뉴 알림에 이룬 소원과 보너스를 덧붙이고, 웹페이지에서 놀이나 하이파이브로 이루면 그 친구가 6초 동안 고맙다는 말풍선을 띄운다.
+- 변경 파일: `shared/contracts/{wishes,state}.ts`, `shared/storage/writer.ts`, `entrypoints/popup/{WishPanel,CarePanel}.tsx`, `entrypoints/popup/notebook.css`, `features/pet/runtime/page-cat.ts`, 네 언어 문구(16개 키 추가, 564개로 일치), 테스트(`tests/unit/wishes.test.ts`, `tests/e2e/wishes.spec.ts` 신규), README, 사용 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 182개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 24개 모두 통과했다. 새 시나리오는 돌봄 탭의 세 소원, 쓰다듬기 진행 1/3, 대기시간 중의 쓰다듬기를 세지 않는 것, 새로 고침 후 진행 유지를 확인한다.
+- 번들 Chromium 화면 캡처로 진행 중인 소원 카드와 모두 이룬 날의 카드(4일 연속)를 눈으로 확인했다. 모두 이룬 카드는 저장본에 진행을 넣어 만든 화면이다. 웹페이지의 고맙다는 말풍선, 자정을 넘길 때의 초기화, 정식 Chrome에서의 수동 확인은 하지 않았다.
+- 다음 작업: 정식 Chrome에서 하루 동안 세 소원을 실제로 이뤄 보고, 웹페이지 말풍선과 다음 날 연속 기록을 확인한다.

@@ -19,6 +19,7 @@ import { activeFive, fiveEndsAt } from '../../../shared/contracts/high-five';
 import { isMealTime, mealMs } from '../core/meal';
 import { mouseUnlockXp } from '../../../shared/contracts/keepsakes';
 import { levelUp } from '../../../shared/contracts/levels';
+import { wishNews, wishText } from '../../../shared/contracts/wishes';
 import { mouseFrame, mouseDuration } from '../core/mouse-game';
 import { ballFrame, playDuration } from '../core/ball-game';
 import type { Facing } from '../core/patrol';
@@ -98,6 +99,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   let frame: number | undefined;
   let timer: number | undefined;
   let tour: Tour | undefined;
+  // 이 페이지에서 소원을 이룬 친구만 잠깐 고마움을 말한다.
+  let cheer: { key: string; text: string; until: number } | undefined;
 
   function wantsQuiet() {
     let active = document.activeElement;
@@ -334,9 +337,11 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
     // 안내는 메뉴, 누르기, 끌기 중에만 잠깐 숨긴다. 포커스만 남은 상태에서는 다음 할 일을 계속 보여 준다.
     const guideQuiet = !!five || pressed || !menu.hidden || !!displayedDrag || !!game;
     const guide = !finished && tour && !guideQuiet ? { key: 'tour-' + tour.step, text: t(tourText[tour.step]), until: tour.until } : undefined;
-    const completion = finished ?? guide;
-    const speechAt = speech.sync(now, announcer && !alarm && !studying && (state.settings.ambientSpeech !== false || !!completion),
-      finished ? !!five || held || !!displayedDrag : guide ? false : quiet, point, viewport, completion, fiveSpace);
+    if (cheer && now >= cheer.until) cheer = undefined;
+    const thanks = !finished && !guide && cheer && !held && !displayedDrag ? cheer : undefined;
+    const completion = finished ?? guide ?? thanks;
+    const speechAt = speech.sync(now, (announcer || !!thanks) && !alarm && !studying && (state.settings.ambientSpeech !== false || !!completion),
+      finished ? !!five || held || !!displayedDrag : guide || thanks ? false : quiet, point, viewport, completion, fiveSpace);
     if (speechAt !== undefined) next = Math.min(next ?? Infinity, speechAt);
     if (!menu.hidden && (moved || badgeWasHidden !== timerLabel.badge.hidden)) controls.place();
     if (retryAt!==undefined) next=Math.min(retryAt,next ?? Infinity);
@@ -426,9 +431,19 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
 
   async function command(action: SceneAction) {
     notice.hidden = true;
+    const before = state;
     try {
       const saved = await sendSceneAction(state, action);
-      if (!signal.aborted && saved.settings.enabled) update(saved);
+      if (!signal.aborted && saved.settings.enabled) {
+        update(saved);
+        const news = wishNews(before, saved, Date.now());
+        if (news) {
+          const now = Date.now();
+          cheer = { key: 'wish-' + saved.revision, until: now + 6_000,
+            text: news.bonus ? t('speechWishAll', news.bonus) : t('speechWishOne') };
+          controls.announcement.textContent = wishText(news);
+        }
+      }
       return true;
     } catch (reason) {
       if (!signal.aborted && !document.hidden) {
@@ -522,7 +537,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   let caring = false;
   async function care(event: MouseEvent, action: CareAction) {
     if (!event.isTrusted || caring || menu.hidden || document.hidden || signal.aborted) return;
-    const speciesId = state.pet.speciesId, xpBefore = state.care.xp;
+    const speciesId = state.pet.speciesId, xpBefore = state.care.xp, before = state;
     caring = true;
     notice.hidden = true;
     let feedback: string;
@@ -535,6 +550,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       } else {
         feedback = saved.careReward === 'granted' ? t('pattedReward') : t('pattedWait');
       }
+      const news = wishNews(before, saved.state, Date.now());
+      if (news) feedback = [feedback, wishText(news)].join(' ');
       const up = state.pet.speciesId === speciesId ? levelUp(speciesId, xpBefore, state.care.xp) : undefined;
       if (up) feedback = [feedback, t('levelUp', up.level), ...up.rewards.map(reward => t('rewardNew', t(reward.label)))].join(' ');
     } catch (reason) {

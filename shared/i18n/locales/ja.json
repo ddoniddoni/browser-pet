@@ -1902,5 +1902,78 @@
         "content": "$1"
       }
     }
+  },
+  "wishTitle": {
+    "message": "今日のおねがい"
+  },
+  "wishPet": {
+    "message": "3回なでる"
+  },
+  "wishFeed": {
+    "message": "ごはんを2回あげる"
+  },
+  "wishPlay": {
+    "message": "ボールかぜんまいネズミで遊ぶ"
+  },
+  "wishHighFive": {
+    "message": "ハイタッチする"
+  },
+  "wishWalk": {
+    "message": "描いた道をおさんぽする"
+  },
+  "wishStreak": {
+    "message": "$value$日連続",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishDoneMark": {
+    "message": "できた"
+  },
+  "wishAllDone": {
+    "message": "今日のおねがいは全部かないました。明日また新しいおねがいがあります。"
+  },
+  "wishBonusNote": {
+    "message": "3つ全部かなえると、最後のおねがいを一緒にかなえた友だちが$value$ XPをもらえます。7日連続なら2倍です。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishFulfilled": {
+    "message": "おねがいがかないました: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishBonus": {
+    "message": "今日のおねがいコンプリート! 経験値 +$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "speechWishOne": {
+    "message": "おねがい、かなえてくれてありがとう!"
+  },
+  "speechWishAll": {
+    "message": "今日のおねがい、全部かなった! +$value$ XP!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "wishHintPage": {
+    "message": "ボール遊びとハイタッチは、ウェブページで基本の3匹をクリックしてメニューを開くとできます。"
+  },
+  "wishHintWalk": {
+    "message": "おさんぽは散歩道タブから始めます。"
   }
 }

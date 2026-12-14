@@ -7,6 +7,8 @@ import { CareIcon } from './CareIcon';
 import { careForPet } from '../../shared/messaging/state';
 import { levelUp } from '../../shared/contracts/levels';
 import { LevelPanel } from './LevelPanel';
+import { WishPanel } from './WishPanel';
+import { wishNews, wishText } from '../../shared/contracts/wishes';
 
 type Feedback =
   | { kind: 'idle' }
@@ -54,7 +56,8 @@ export function CarePanel({ state }: { state: PetState }) {
         ? fed ? t('fed') : t('petted')
         : fed ? t('feedCooldown')
           : t('petCooldown');
-      const text = [base, levelUpText(state.pet.speciesId, state.care.xp, reply.state)].filter(Boolean).join(' ');
+      const news = wishNews(state, reply.state, Date.now());
+      const text = [base, news && wishText(news), levelUpText(state.pet.speciesId, state.care.xp, reply.state)].filter(Boolean).join(' ');
       setFeedback({ kind: 'done', text });
       setNow(Date.now());
     } catch (error) {
@@ -85,6 +88,7 @@ export function CarePanel({ state }: { state: PetState }) {
         ? feedback.action === 'feed' ? t('feeding') : t('petting')
         : feedback.kind === 'done' ? feedback.text : ''}</p>
       {feedback.kind === 'error' && <p role="alert">{feedback.text}</p>}
+      <WishPanel state={state} now={now} />
     </section>
   );
 }
