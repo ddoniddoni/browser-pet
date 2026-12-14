@@ -41,6 +41,7 @@ export function speechText(index: number, at: number): string {
   // 다섯 번째 말은 특별한 날이나 계절 이야기다. 다락방 창밖 풍경과 같은 기준을 쓴다.
   const moment = momentOf(when);
   const seasonal = moment.occasion === 'christmas' ? t('speechChristmas') : moment.occasion === 'newYear' ? t('speechNewYear') :
+    moment.newYearWeek ? t(when.getMonth() === 11 ? 'speechNewYearEve' : 'speechNewYearAfter') :
     t(({ winter: 'speechWinter', spring: 'speechSpring', summer: 'speechSummer', autumn: 'speechAutumn' } as const)[moment.season]);
   const lines = [t('speechHello'), greeting, t('speechStretch'), t('speechHere'), seasonal];
   return lines[(index / 2) % lines.length] ?? greeting;

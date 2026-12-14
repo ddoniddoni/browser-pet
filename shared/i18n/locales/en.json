@@ -2445,5 +2445,113 @@
   },
   "diaryEndFestive": {
     "message": "What a joyful day!"
+  },
+  "raritySeasonal": {
+    "message": "New Year only"
+  },
+  "hatSunrise": {
+    "message": "Sunrise headband"
+  },
+  "hatJobawi": {
+    "message": "Jobawi winter cap"
+  },
+  "hatSeasonalUnknown": {
+    "message": "A hat that only comes from New Year pouches"
+  },
+  "diaryPouch": {
+    "message": "Opened a New Year lucky pouch."
+  },
+  "pouchTitle": {
+    "message": "New Year lucky pouch"
+  },
+  "pouchCount": {
+    "message": "This year $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchIntro": {
+    "message": "Open one a day from December 29 to January 4. Each holds a hat ticket and a New Year blessing."
+  },
+  "pouchOpen": {
+    "message": "Open the pouch"
+  },
+  "pouchFortuneLabel": {
+    "message": "Blessing"
+  },
+  "pouchTicket": {
+    "message": "You got a hat ticket."
+  },
+  "pouchHat": {
+    "message": "There was a New Year hat inside too: $value$. Try it on in the Hats tab.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchTomorrow": {
+    "message": "You can open another tomorrow."
+  },
+  "pouchLast": {
+    "message": "You opened every pouch this year. Happy New Year!"
+  },
+  "pouchHatHint": {
+    "message": "The first and third pouches hold New Year hats."
+  },
+  "pouchClosed": {
+    "message": "Pouches open once a day during New Year week only."
+  },
+  "speechNewYearEve": {
+    "message": "Did you open a lucky pouch? New Year is almost here!"
+  },
+  "speechNewYearAfter": {
+    "message": "I had rice cake soup, so I'm a year older!"
+  },
+  "fortuneNap": {
+    "message": "Your naps will be extra sweet this year."
+  },
+  "fortuneSnack": {
+    "message": "Tasty snacks will come your way often."
+  },
+  "fortuneSunny": {
+    "message": "Sunshine will linger by your window all year."
+  },
+  "fortuneFriend": {
+    "message": "You'll often meet faces you're glad to see."
+  },
+  "fortuneWalk": {
+    "message": "Every walk hides a little bit of luck."
+  },
+  "fortuneHat": {
+    "message": "Luck will settle softly on your head."
+  },
+  "fortunePaws": {
+    "message": "A year of light, fluffy steps."
+  },
+  "fortuneStar": {
+    "message": "A star in the night sky will grant a wish."
+  },
+  "fortuneCozy": {
+    "message": "Many days will feel like a warm blanket."
+  },
+  "fortuneBrave": {
+    "message": "You'll find courage for something new. You've got this!"
+  },
+  "fortuneSong": {
+    "message": "You'll catch yourself humming often."
+  },
+  "fortuneWish": {
+    "message": "A small wish in your heart will come true."
+  },
+  "diaryPouchHat": {
+    "message": "Inside the pouch: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -129,4 +129,36 @@ const hatwear: Record<HatId,(m: Clay)=>void> = {
     m.egg([0,top+.07,mid+.30],[.055,.05,.03],[200,52,70],12,10);
     for(const s of [-1,1]) m.egg([s*.21,top+.07,mid+.23],[.04,.04,.025],[70,120,200],10,8);
   },
+  // 새해 한정: 머리띠 위로 붉은 해가 뜨고 작은 구름이 받친다.
+  sunrise(m) {
+    const band: Vec=[214,64,58], sun: Vec=[232,72,52], gold: Vec=[244,190,82];
+    const arc: Vec[]=[];
+    for(let i=0;i<=10;i++){const a=Math.PI*i/10; arc.push([-.40*Math.cos(a),top-.16+.22*Math.sin(a),mid+.02]);}
+    m.tube(arc,()=>.035,()=>band,34,10);
+    m.egg([0,top+.25,mid+.03],[.19,.19,.06],sun,26,16);
+    m.egg([0,top+.25,mid+.005],[.215,.215,.05],gold,26,12);
+    for(let i=0;i<7;i++){
+      const a=Math.PI*(.1+.8*i/6);
+      m.tube([[.24*Math.cos(a),top+.25+.24*Math.sin(a),mid+.02],[.31*Math.cos(a),top+.25+.31*Math.sin(a),mid+.02]],()=>.018,()=>gold,6,6);
+    }
+    for(const [x,s] of [[-.13,.075],[.0,.085],[.13,.075]] as const) m.egg([x,top+.09,mid+.09],[s,s*.8,s*.8],[252,250,246],14,10);
+  },
+  // 새해 한정: 정수리가 트인 겨울 쓰개. 앞뒤로 붉은 끈과 구슬이 지나간다.
+  jobawi(m) {
+    const silk: Vec=[56,48,82], trim: Vec=[198,62,70], jade: Vec=[96,170,140], coral: Vec=[232,112,96];
+    // 앞은 이마에서 멈추고 옆은 귀 아래까지 내려와 볼을 감싼다.
+    m.grid(48,12,(u,v)=>{
+      const a=u*Math.PI*2, sn=Math.sin(a), cs=Math.cos(a), low=top-.12-.30*sn*sn*(cs<.3?1:.55);
+      // 머리 달걀의 단면을 따라 감싸고 조금 띄운다.
+      const y=low+(top+.12-low)*v, fit=Math.sqrt(Math.max(.12,1-((y-1.53)/.6)**2)), puff=.05+.03*Math.sin(Math.PI*v);
+      return [(.63*fit+puff)*sn,y,mid+(.51*fit+puff)*cs,sn,.2,cs,...(v<.12||v>.88?trim:silk)];
+    });
+    const over: Vec[]=[];
+    for(let i=0;i<=8;i++){const a=Math.PI*i/8; over.push([0,top+.06+.12*Math.sin(a),mid+.31*Math.cos(a)]);}
+    m.tube(over,()=>.022,()=>trim,26,8);
+    m.egg([0,top+.02,mid+.38],[.07,.07,.045],coral,14,10);
+    for(const s of [-1,1]) m.egg([s*.12,top-.03,mid+.37],[.04,.04,.03],jade,10,8);
+    m.tube([[0,top+.04,mid-.33],[0,top-.14,mid-.40],[0,top-.32,mid-.42]],t=>.03*(1-.4*t),()=>trim,14,8);
+    m.egg([0,top-.36,mid-.42],[.05,.07,.05],coral,12,8);
+  },
 };

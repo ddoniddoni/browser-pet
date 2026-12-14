@@ -101,6 +101,11 @@ export function sendAdventure(state: PetState, payload: AdventureAction) {
     requestId: newRequestId(), payload }, true);
 }
 
+export function openNewYearPouch(state: PetState) {
+  return requestState({ ...envelope, type: 'NEW_YEAR_POUCH', expectedPetId: state.pet.id,
+    requestId: newRequestId(), payload: {} }, true);
+}
+
 export function sendHat(state: PetState, payload: HatAction) {
   return requestState({ ...envelope, type: 'HAT', expectedPetId: state.pet.id,
     requestId: newRequestId(), payload }, true);

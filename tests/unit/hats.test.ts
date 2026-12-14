@@ -9,16 +9,17 @@ import { createStateWriter } from '../../shared/storage/writer';
 describe('모자 뽑기 규칙', () => {
   it('희귀도 확률의 합은 100이고, 많이 뽑으면 흔한 모자가 가장 많이 나온다', () => {
     expect(Object.values(rarityOdds).reduce((a, b) => a + b, 0)).toBe(100);
-    const tally = { common: 0, uncommon: 0, rare: 0, legendary: 0 };
+    const tally = { common: 0, uncommon: 0, rare: 0, legendary: 0, seasonal: 0 };
     for (let i = 0; i < 5000; i++) tally[hats[rollHat('seed-' + i)].rarity]++;
     expect(tally.common).toBeGreaterThan(2700);
     expect(tally.common).toBeLessThan(3300);
     expect(tally.legendary).toBeGreaterThan(40);
     expect(tally.legendary).toBeLessThan(180);
     expect(tally.uncommon).toBeGreaterThan(tally.rare);
-    // 모든 모자가 언젠가는 나온다.
+    // 한정 모자를 뺀 모든 모자가 언젠가는 나오고, 한정 모자는 뽑기에서 나오지 않는다.
+    expect(tally.seasonal).toBe(0);
     const seen = new Set(Array.from({ length: 5000 }, (_, i) => rollHat('seed-' + i)));
-    expect([...seen].sort()).toEqual([...hatIds].sort());
+    expect([...seen].sort()).toEqual(hatIds.filter(id => hats[id].rarity !== 'seasonal').sort());
     expect(rollHat('same')).toBe(rollHat('same'));
   });
   it('처음에는 뽑기권 한 장이 있고, 뽑으면 한 장을 쓴다. 뽑기권이 없으면 뽑지 않는다', () => {

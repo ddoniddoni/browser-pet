@@ -5,7 +5,8 @@ import type { PetSpeciesId } from '../definitions/species';
 import { sculpt } from './model';
 import { rigFor } from './pose';
 import { samplePose, type MotionSpan } from '../core/action-clock';
-import { openBook, supperDish } from './props';
+import { openBook, riceCakeSoup, supperDish } from './props';
+import { newYearSeason } from '../core/season';
 import { createRaster } from './raster';
 
 const wrap=(n:number)=>((n%360)+360)%360;
@@ -62,16 +63,18 @@ export function createPageFigure(facingNode:HTMLElement) {
       if(pixels!==width){width=pixels;canvas.width=canvas.height=width;frames.clear();drawn='';}
       liftedAt=action==='DRAG' ? liftedAt ?? now : undefined;
       const {count,index:phase,nextAt}=samplePose(action,reduced,now,span,liftedAt);
-      const key=action+':'+count+':'+phase+':'+yaw+':'+facing;
+      // 새해 주간에는 밥그릇 대신 떡국을 먹는다. 날짜가 바뀌면 다른 그림으로 캐시한다.
+      const kind=action==='EAT'&&newYearSeason(new Date(now))?'SOUP':action;
+      const key=kind+':'+count+':'+phase+':'+yaw+':'+facing;
       if(drawn!==key){
         let image=frames.get(key);
         if(!image){
           image=ctx.createImageData(width,width);
           let draw=raster;
           if(action==='EAT'||action==='READ'){
-            if(accessory?.action!==action) {
-              const prop=action==='EAT'?supperDish():openBook();
-              accessory={action,raster:createRaster(model.withProp(prop))};
+            if(accessory?.action!==kind) {
+              const prop=kind==='SOUP'?riceCakeSoup():action==='EAT'?supperDish():openBook();
+              accessory={action:kind,raster:createRaster(model.withProp(prop))};
             }
             draw=accessory.raster;
           }

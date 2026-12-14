@@ -64,6 +64,23 @@ export function supperDish() {
   return m;
 }
 
+// 새해 주간의 밥그릇: 놋그릇에 떡국. 떡, 지단, 김, 파를 얹는다.
+export function riceCakeSoup() {
+  const m = new Clay(.82), z = .96, rim = .48;
+  const bowl: Vec = [214,168,82], broth: Vec = [246,236,214], cake: Vec = [252,250,244];
+  m.grid(36,8,(u,v)=>{
+    const a=tau*u, r=rim*(.72+.28*v)+.02*(1-v);
+    return [Math.sin(a)*r,.03+.30*v,z+Math.cos(a)*r,Math.sin(a),.30,Math.cos(a),...(v>.82 ? brass : bowl)];
+  });
+  m.egg([0,.318,z],[rim-.02,.05,rim-.02],broth);
+  for (const [x,d,tilt] of [[-.20,.08,.3],[.02,.18,-.2],[.21,.04,.5],[-.06,-.14,-.4],[.18,-.17,.1],[-.25,-.10,-.1]] as const)
+    m.egg([x,.355,z+d],[.105,.03,.07],cake,14,8,tilt*.2);
+  for (const [x,d] of [[-.08,.02],[.10,-.04],[.0,-.22]] as const) m.egg([x,.385,z+d],[.09,.012,.022],[244,200,74],10,6);
+  m.egg([.05,.39,z+.07],[.10,.01,.05],[48,58,44],10,6);
+  for (const [x,d] of [[-.14,-.03],[.12,.12],[.27,-.08],[-.02,.10]] as const) m.egg([x,.392,z+d],[.025,.015,.025],[112,168,82],8,6);
+  return m;
+}
+
 export function openBook() {
   const m = new Clay(.85);
   for (const s of [-1,1]) {

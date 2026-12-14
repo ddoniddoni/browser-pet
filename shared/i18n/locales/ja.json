@@ -2445,5 +2445,113 @@
   },
   "diaryEndFestive": {
     "message": "本当にわくわくする一日だった!"
+  },
+  "raritySeasonal": {
+    "message": "新年限定"
+  },
+  "hatSunrise": {
+    "message": "初日の出カチューシャ"
+  },
+  "hatJobawi": {
+    "message": "チョバウィ"
+  },
+  "hatSeasonalUnknown": {
+    "message": "新年の福袋からだけ出るぼうし"
+  },
+  "diaryPouch": {
+    "message": "新年の福袋を開けた。"
+  },
+  "pouchTitle": {
+    "message": "新年の福袋"
+  },
+  "pouchCount": {
+    "message": "今年 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchIntro": {
+    "message": "12月29日から1月4日まで1日1回開けられます。ぼうしガチャ券1枚とお祝いの言葉が入っています。"
+  },
+  "pouchOpen": {
+    "message": "福袋を開ける"
+  },
+  "pouchFortuneLabel": {
+    "message": "お祝いの言葉"
+  },
+  "pouchTicket": {
+    "message": "ぼうしガチャ券を1枚もらいました。"
+  },
+  "pouchHat": {
+    "message": "新年限定のぼうしも入っていました: $value$。ぼうしタブでかぶせてみてください。",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "pouchTomorrow": {
+    "message": "明日また開けられます。"
+  },
+  "pouchLast": {
+    "message": "今年の福袋を全部開けました。あけましておめでとう!"
+  },
+  "pouchHatHint": {
+    "message": "1つ目と3つ目の福袋には新年限定のぼうしが入っています。"
+  },
+  "pouchClosed": {
+    "message": "福袋は新年の週に1日1回だけ開けられます。"
+  },
+  "speechNewYearEve": {
+    "message": "福袋開けてみた? もうすぐ新年だよ!"
+  },
+  "speechNewYearAfter": {
+    "message": "お雑煮を食べてひとつ大きくなったよ!"
+  },
+  "fortuneNap": {
+    "message": "今年はお昼寝がとても気持ちいいはず。"
+  },
+  "fortuneSnack": {
+    "message": "おいしいおやつがよくやってきます。"
+  },
+  "fortuneSunny": {
+    "message": "窓辺に日ざしが長くとどまる一年になります。"
+  },
+  "fortuneFriend": {
+    "message": "うれしい顔によく会えるでしょう。"
+  },
+  "fortuneWalk": {
+    "message": "散歩道ごとにいいことがひとつ隠れているそう。"
+  },
+  "fortuneHat": {
+    "message": "頭の上に幸運がそっと乗るでしょう。"
+  },
+  "fortunePaws": {
+    "message": "足取りが軽くてふかふかの一年です。"
+  },
+  "fortuneStar": {
+    "message": "夜空の星がお願いをひとつかなえてくれます。"
+  },
+  "fortuneCozy": {
+    "message": "あたたかい毛布のような日がたくさんあるでしょう。"
+  },
+  "fortuneBrave": {
+    "message": "新しいことに挑戦する日が来ます。きっとうまくいく!"
+  },
+  "fortuneSong": {
+    "message": "思わず鼻歌が出る日が多いでしょう。"
+  },
+  "fortuneWish": {
+    "message": "心の中の小さな願いがきっとかないます。"
+  },
+  "diaryPouchHat": {
+    "message": "福袋の中には$value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

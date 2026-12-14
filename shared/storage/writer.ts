@@ -12,6 +12,7 @@ import { countWish, type WishKind } from '../contracts/wishes';
 import { hasReturned, maxSouvenirCount, startAdventure, trips } from '../contracts/adventure';
 import { closetOf, drawHat, grantTicket, wearHat } from '../contracts/hats';
 import { writeDiary } from '../contracts/diary';
+import { openPouch } from '../contracts/new-year';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -413,6 +414,12 @@ export function createStateWriter(storage: LocalState) {
               base = grantTicket(base);
             }
           }
+          break;
+        }
+        case 'NEW_YEAR_POUCH': {
+          const gift = openPouch(stored, Date.now());
+          if (!gift) return failure('CONFLICT', t('pouchClosed'));
+          base = gift.state;
           break;
         }
         case 'HAT': {

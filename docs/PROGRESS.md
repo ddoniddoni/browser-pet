@@ -1026,3 +1026,16 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 206개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 29개 모두 통과했다. 새 시나리오는 빈 오늘 장, 팝업 쓰다듬기 뒤의 문장과 도장, 지난 장 넘기기와 돌아오기를 확인한다. 지난 장은 임시 프로필 저장본에 넣어 만들었다.
 - 번들 Chromium 화면 캡처로 여러 친구, 모험, 모자, 레벨업, 소원이 적힌 신남 장을 눈으로 확인했다. 정식 Chrome에서 자정을 넘길 때의 새 장과 영어, 일본어, 스페인어 문장 길이는 확인하지 않았다.
 - 다음 작업: 정식 Chrome에서 며칠 동안 사용해 일기 장이 날마다 쌓이는지 보고, 다른 언어에서 문장과 도장이 겹치지 않는지 확인한다.
+
+## 새해 주간 (2026-12-15, VERIFY_PENDING)
+
+- 배경: 경쟁 제품 조사 뒤 제안한 기간 한정 행사다. 기존에는 1월 1일 하루만 방 이름과 한마디가 바뀌었고, 이를 12월 29일부터 1월 4일까지의 새해 주간으로 넓혔다.
+- 복주머니: `shared/contracts/new-year.ts`가 주간 판정(`newYearSeason`, `features/pet/core/season.ts`), 하루 한 번 열기, 열 때마다 모자 뽑기권 한 장, 첫째와 셋째 주머니의 한정 모자(해돋이 머리띠, 조바위), 날짜와 프로필 생성 시각으로 정하는 덕담 12가지를 정한다. 프로필 선택 필드 `newYear`(`season`, 연 날짜 목록)를 더하고 `isPetState`에서 검사한다. 팝업 전용 명령 `NEW_YEAR_POUCH`를 Background 단일 쓰기 경로가 처리하며, 주간이 아니거나 이미 연 날이면 CONFLICT로 거절한다. 날짜 판단은 Background의 시각을 쓴다.
+- 모자: 희귀도에 `seasonal`(새해 한정)을 더하고 뽑기 확률표에서는 뺐다. 두 모자를 점토 모형과 모자장 그림으로 만들었다. 모자장은 12칸(4열)이 되었다.
+- 분위기: 새해 주간에는 밥그릇 대신 놋그릇 떡국 모형(`riceCakeSoup`)을 웹페이지와 팝업 견본에서 쓴다. 밤에는 다락방 창밖에 불꽃이 터진다(동작 줄이기에서는 멈춘 그림). 웹페이지 친구의 다섯 번째 한마디에 주간 전후로 다른 새해 인사를 넣었다.
+- 일기: 복주머니를 연 날을 적고, 복주머니에서 받은 모자는 뽑기 모자와 나눠 적는다.
+- 버그 수정: 일기와 복주머니 날짜 목록이 기기 시계가 거꾸로 갈 때 순서를 어겨 프로필 전체가 손상으로 판정될 수 있었다. 화면 캡처 중 발견했고, 같은 날의 장을 찾아 이어 쓰고 날짜순으로 정렬하도록 고쳤다.
+- 변경 파일: `shared/contracts/{new-year,hats,diary,state,commands}.ts`, `shared/storage/writer.ts`, `shared/messaging/state.ts`, `features/pet/core/{season,speech}.ts`, `features/pet/sculpture/{wardrobe,props,page-figure,miniature}.ts`, `entrypoints/popup/{NewYearCard,DiaryPanel,HatPanel,HatArt,RoomSky,App}.tsx`, `entrypoints/popup/{new-year,hats,room}.css`, 네 언어 문구(31개 키 추가), 테스트(`tests/unit/new-year.test.ts`, `tests/e2e/new-year.spec.ts` 신규, 모자와 일기 테스트 갱신), README, 사용 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 213개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 31개 모두 통과했다. 새 시나리오는 팝업 시계를 12월 31일 밤으로 맞춘 복주머니 카드와 불꽃, 연 뒤의 덕담과 한정 모자, 모자장의 한정 칸, 주간이 아닐 때 카드가 없는 것을 확인한다. Background 시계는 바꿀 수 없어 연 결과는 저장본으로 넣었고, 실제 열기는 단위 테스트에서 가짜 시계로 확인했다.
+- 세 친구에게 씌운 한정 모자 두 종과 떡국 모형을 렌더링해 확인하고, 조바위가 머리를 감싸도록 고쳤다. 새해 주간 밤의 팝업(닫힌 복주머니, 연 복주머니, 불꽃, 일기)을 화면 캡처로 확인했다. 콘텐츠 스크립트의 시계는 테스트에서 바꿀 수 없어 웹페이지에서 떡국을 먹는 모습은 확인하지 못했다.
+- 다음 작업: 12월 29일 이후 정식 Chrome에서 복주머니를 실제로 열어 보고, 웹페이지의 떡국과 창밖 불꽃을 확인한다.
