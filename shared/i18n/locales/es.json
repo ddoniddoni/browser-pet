@@ -2195,5 +2195,11 @@
   },
   "souvenirSnowButton": {
     "message": "botón de muñeco de nieve"
+  },
+  "aimBall": {
+    "message": "Arrastra la pelota para lanzarla. Pulsa Intro para lanzarla ya o Esc para dejarla."
+  },
+  "aimHint": {
+    "message": "¡Arrastra y lanza!"
   }
 }

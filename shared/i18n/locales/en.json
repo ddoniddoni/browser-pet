@@ -2195,5 +2195,11 @@
   },
   "souvenirSnowButton": {
     "message": "snowman button"
+  },
+  "aimBall": {
+    "message": "Drag the ball to throw it. Press Enter to throw right away or Esc to put it down."
+  },
+  "aimHint": {
+    "message": "Drag and fling!"
   }
 }

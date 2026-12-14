@@ -2195,5 +2195,11 @@
   },
   "souvenirSnowButton": {
     "message": "雪だるまのボタン"
+  },
+  "aimBall": {
+    "message": "ボールをドラッグして投げてください。Enterですぐ投げ、Escで置きます。"
+  },
+  "aimHint": {
+    "message": "ドラッグしてポイ!"
   }
 }

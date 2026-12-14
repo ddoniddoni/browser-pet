@@ -249,3 +249,25 @@
   .pet-paw svg { fill: CanvasText; }
   .pet-note { border-color: CanvasText; background: Canvas; color: CanvasText; }
 }
+
+/* 마우스로 던질 공: 펫 앞에 내려놓은 공을 끌어서 놓으면 날아간다. 떨어질 자리를 점선 고리로 미리 보여 준다. */
+.pet-aim-layer { position: absolute; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.pet-aim-ball { position: absolute; top: 0; left: 0; box-sizing: border-box; padding: 0; border: 0; border-radius: 50%;
+  pointer-events: auto; touch-action: none; cursor: grab; box-shadow: inset 0 0 0 1px #663c36, 0 3px 6px #3d2a1f40;
+  background: radial-gradient(circle at 34% 24%, #ffdda6 0 12%, transparent 14%),
+    linear-gradient(48deg, #ce694a 0 42%, #ffde93 43% 57%, #c25540 58%); }
+.pet-aim-ball[data-held] { cursor: grabbing; }
+.pet-aim-ball:focus-visible { outline: 2px solid #5f7f55; outline-offset: 3px; }
+.pet-aim-hint { position: absolute; top: calc(100% + 6px); left: 50%; translate: -50% 0; padding: 2px 8px; border-radius: 999px;
+  background: #fffdf6; box-shadow: 0 0 0 1px #b6beb2; color: #2c4034; font: 600 12px/1.5 system-ui, sans-serif; white-space: nowrap; }
+.pet-aim-ball[data-held] .pet-aim-hint { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .pet-aim-ball:not([data-held]) { animation: pet-aim-bob 1.1s ease-in-out infinite; }
+}
+@keyframes pet-aim-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+.pet-aim-target:not([hidden]) { position: absolute; top: 0; left: 0; display: block; width: 18px; height: 18px; box-sizing: border-box;
+  border: 2px dashed #c25540; border-radius: 50%; pointer-events: none; }
+@media (forced-colors: active) {
+  .pet-aim-ball { forced-color-adjust: none; border: 2px solid CanvasText; }
+  .pet-aim-target:not([hidden]) { border-color: Highlight; }
+}
