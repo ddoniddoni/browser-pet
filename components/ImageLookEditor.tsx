@@ -1,7 +1,8 @@
 import type { PhotoOutfit } from '../shared/contracts/photo-accessories';
 import { useEffect, useId, useRef, useState } from 'react';
 import { movements, movementLabel, type Movement } from '../shared/contracts/companions';
-import { sameAnimation, type ImageLook, type PetPicture } from '../shared/contracts/image-pet';
+import { defaultTolerance, maxTolerance, minTolerance, sameAnimation, sameCut, type ImageLook, type PetPicture } from '../shared/contracts/image-pet';
+import { CutoutTouchUp } from './CutoutTouchUp';
 import { createStickerPlayer, type PreviewStatus } from '../shared/images/sticker-player';
 import { t } from '../shared/i18n';
 import { Chevron } from './Chevron';
@@ -32,8 +33,7 @@ export function ImagePetPreview({ image, animation, look, accessories, angle = 1
     if (!canvas.current || !player.current) return;
     const old = last.current;
     // 저장 이벤트는 같은 그림도 새 객체로 전달한다. 등록된 프레임은 교체하지 않는다.
-    if (old && image === old.image && sameAnimation(animation, old.animation) &&
-        look.cutout === old.look.cutout && look.relief === old.look.relief) return;
+    if (old && image === old.image && sameAnimation(animation, old.animation) && sameCut(look, old.look)) return;
     last.current = { image, look, animation };
     canvas.current.hidden = true;
     player.current.load(image, look, animation);
@@ -70,6 +70,21 @@ export function ImageLookEditor({image, animation, accessories, look, movement, 
     </div>
     <label className="image-look-check"><input type="checkbox" checked={look.cutout}
       onChange={e => onChange({ ...look, cutout: e.target.checked })} />{t('imageCutout')}</label>
+    {look.cutout && <>
+      <label className="image-look-angle">{t('imageTolerance')}
+        <input type="range" min={minTolerance} max={maxTolerance} step="4" value={look.tolerance ?? defaultTolerance} onChange={e => {
+          const next = { ...look }, value = Number(e.target.value);
+          if (value === defaultTolerance) delete next.tolerance; else next.tolerance = value;
+          onChange(next);
+        }} /></label>
+      <details className="image-touch-up"><summary>{t('imageTouchUp')}</summary>
+        <CutoutTouchUp image={image} look={look} onChange={onChange} disabled={disabled} /></details>
+    </>}
+    <label className="image-look-check"><input type="checkbox" checked={!!look.trim} onChange={e => {
+      const next = { ...look };
+      if (e.target.checked) next.trim = true; else delete next.trim;
+      onChange(next);
+    }} />{t('imageTrim')}</label>
     <label className="image-look-check"><input type="checkbox" checked={look.relief}
       onChange={e => onChange({ ...look, relief: e.target.checked })} />{t('imageRelief')}</label>
     <label className="image-orientation">{t('imageHeading')}<span className="image-select"><select value={look.faces ?? ''}

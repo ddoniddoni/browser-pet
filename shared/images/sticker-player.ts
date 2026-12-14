@@ -1,6 +1,6 @@
 import { sameOutfit, type PhotoOutfit } from '../contracts/photo-accessories';
 import type { ImageLook, PetAnimation } from '../contracts/image-pet';
-import { drawSticker, makeSticker, type Sticker } from './sticker';
+import { drawSticker, joinBoxes, makeSticker, type Sticker } from './sticker';
 
 export type PreviewStatus = Sticker['background'] | 'error';
 
@@ -50,6 +50,9 @@ export function createStickerPlayer(canvas: HTMLCanvasElement, report?: (status:
           duration += frame.ms; deadlines.push(duration);
         }
         if (ticket !== generation) return;
+        // 프레임마다 자른 영역이 다르면 캐릭터가 떨리므로 전체 프레임을 감싼 한 영역을 쓴다.
+        const box = joinBoxes(prepared.map(frame => frame.box));
+        for (const frame of prepared) frame.box = box;
         frames = prepared; ends = deadlines; total = duration; drawn = -1; paint();
       })().catch(() => { if (ticket === generation) report?.('error'); });
     },

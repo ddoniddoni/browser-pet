@@ -917,3 +917,23 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - 나와 있는 친구 중 길을 저장한 친구가 둘 이상이면 팝업에서 동시에 출발시킬 수 있다. 각 친구는 마지막으로 저장한 자기 길을 자기 속도로 걷는다. 기본 친구와 이미지 펫이 함께 참여할 수 있다.
 - `entrypoints/popup/WalkPathPanel.tsx`와 네 언어 문구에 출발 버튼과 사용 조건을 추가했다. `shared/contracts/commands.ts`와 `shared/messaging/state.ts`로 팝업 요청을 전달하고, `shared/storage/writer.ts`가 저장된 길을 읽어 한 번에 출발 시각을 기록한다. README와 사용 안내에 조작 방법을 추가했다.
 - 사용자 요청에 따라 타입 검사, 린트, 빌드, 테스트와 브라우저 확인은 실행하지 않았다. 다음 확인 항목은 일반 웹페이지에서 서로 다른 길을 저장한 두 친구를 동시에 출발시키고, 길을 저장하지 않은 세 번째 친구의 행동과 탭 전환 뒤 각 친구의 위치를 살펴보는 것이다.
+
+## 이미지 펫 따오기 다듬기 (2026-12-15, VERIFY_PENDING)
+
+- 이미지 펫의 배경 제거에 세 가지를 더했다. **배경 지우는 세기**로 색 허용 범위를 8~96 사이에서 조절한다. **남은 배경 직접 지우기**에서 누른 자리의 색과 이어진 영역을 지운다. 다리 사이처럼 테두리와 닿지 않는 배경, 두 번째 배경색, 자동 판별이 실패한 그림에 쓴다. 그림마다 여덟 곳까지 저장하며 방향키와 Enter로도 조작한다. **여백을 잘라 크게 보기**는 보이는 픽셀만 감싸 칸을 채우고, GIF는 모든 프레임을 합친 영역을 쓴다.
+- 원본 표시용 PNG는 그대로 두고 `ImageLook`에 선택 필드 `tolerance`, `erase`, `trim`만 추가했다. 기존 저장본과 백업은 그대로 읽는다. 새로 등록하는 그림은 여백 자르기가 켜진 상태로 시작한다. 기존 이미지 펫은 사용자가 켜기 전까지 모습이 바뀌지 않는다. 여백 자르기를 켜면 그림이 커지므로 이미 맞춰 둔 머리와 목 장식의 위치는 옷장에서 다시 맞춰야 할 수 있다.
+- 변경 파일: `shared/contracts/image-pet.ts`, `shared/images/sticker.ts`, `shared/images/sticker-player.ts`, `components/CutoutTouchUp.tsx`(신규), `components/ImageLookEditor.tsx`, `components/ImagePets.tsx`, `components/image-pets.css`, `features/pet/rendering/page-image.ts`, `features/pet/runtime/page-cat.ts`, 네 언어 문구, `tests/unit/sticker.test.ts`(신규), `tests/e2e/image-cutout.spec.ts`(신규), README와 사용 안내.
+- 지운 영역이 그림의 99.5%를 넘는 차례는 캐릭터까지 번진 것으로 보고 되돌린다. 웹페이지와 설정 화면은 같은 그리기 코드를 쓰며, 세기나 지울 자리가 바뀌면 웹페이지의 펫도 다시 그린다.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 162개(신규 7개 포함), Chrome MV3 프로덕션 빌드. 네 언어의 번역 키 수가 일치한다.
+- `npm run test:e2e`는 19개 중 18개 통과. 신규 `image-cutout.spec.ts`는 번들 Chromium에서 고리 모양 그림을 등록해 안쪽 배경을 마우스와 키보드로 지우고, 저장된 설정과 얼굴 카드의 실제 픽셀(가운데 투명, 여백 없이 채움)을 확인한다.
+- 실패 1개는 `shared-state.spec.ts`의 "누룽 또또와 꼬깃 보리의 이름을 구분하며" 시나리오다. 팝업에 `.attic-summary` 버튼이 두 개여서 선택자가 모호하다는 오류이며, 이번 변경을 뺀 상태에서도 같은 오류로 실패했다. 검사 없이 들어간 산책길 변경 이후의 기존 문제로 보이며 이번 작업에서는 고치지 않았다.
+- 미검증: 정식 Chrome에 설치한 확장에서의 수동 조작, 실제 사진(JPEG 잡음, 그라데이션 배경)에서의 품질, 터치스크린 조작, 일반 웹페이지 위 펫의 눈 확인. 그래서 상태는 VERIFY_PENDING이다.
+- 다음 작업: 실제 사진 몇 장으로 세기 기본값과 직접 지우기의 결과를 눈으로 검수한다.
+
+## 다락방 친구 목록이 두 번 그려지던 문제 (2026-12-15, DONE)
+
+- 원인: `entrypoints/popup/App.tsx`에서 나란히 놓인 `AtticRoster`와 `WalkPathPanel`이 같은 key(`base.pet.id`)를 썼다. 저장 중 `WalkPathPanel`이 잠깐 빠졌다가 돌아올 때 React가 형제를 구분하지 못해 "나와 있는 펫" 목록이 하나 더 남았다. 테스트만의 문제가 아니라 친구를 바꾸면 실제 팝업에 목록이 두 개 보이는 결함이었다.
+- 수정: 두 컴포넌트의 key를 `roster:`와 `walk:` 접두어로 구분했다. 변경 파일은 `entrypoints/popup/App.tsx` 하나다.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 162개, 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 19개 모두 통과했고, 실패하던 `shared-state.spec.ts`의 "누룽 또또와 꼬깃 보리" 시나리오가 포함된다.
+- 정식 Chrome 툴바 팝업에서의 수동 확인은 하지 않았다.
+

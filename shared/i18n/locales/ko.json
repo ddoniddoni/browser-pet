@@ -1419,7 +1419,28 @@
     "message": "정면으로"
   },
   "imageBackgroundUncertain": {
-    "message": "배경색을 구분하기 어려워 원래 배경을 유지했어요. 투명 PNG나 단색 배경 그림을 써 보세요."
+    "message": "배경색을 구분하기 어려워 원래 배경을 유지했어요. 아래 ‘남은 배경 직접 지우기’에서 지울 곳을 눌러 보세요."
+  },
+  "imageTolerance": {
+    "message": "배경 지우는 세기"
+  },
+  "imageTrim": {
+    "message": "여백을 잘라 크게 보기"
+  },
+  "imageTouchUp": {
+    "message": "남은 배경 직접 지우기"
+  },
+  "imageTouchUpHint": {
+    "message": "지울 곳을 누르면 그 색과 이어진 부분이 사라져요. 다리 사이나 색이 다른 배경에 써 보세요."
+  },
+  "imageTouchUpCanvas": {
+    "message": "배경을 지운 그림. 방향키로 십자 표시를 옮기고 Enter로 그 자리를 지워요."
+  },
+  "imageTouchUpUndo": {
+    "message": "마지막 자리 취소"
+  },
+  "imageTouchUpReset": {
+    "message": "모두 되돌리기"
   },
   "imagePreviewError": {
     "message": "효과를 미리 볼 수 없어 원본 그림을 표시했어요."
