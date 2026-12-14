@@ -2340,5 +2340,110 @@
         "content": "$1"
       }
     }
+  },
+  "diaryTitle": {
+    "message": "Attic diary"
+  },
+  "diaryToday": {
+    "message": "Today"
+  },
+  "diaryPrev": {
+    "message": "Previous page"
+  },
+  "diaryNext": {
+    "message": "Next page"
+  },
+  "diaryEmpty": {
+    "message": "Today's page is still blank. Pet or play with your friends and they'll write it down here."
+  },
+  "diaryPet": {
+    "message": "Got petted $value$ times.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryFeed": {
+    "message": "Had $value$ meals.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryPlay": {
+    "message": "Played with the ball and wind-up mouse $value$ times.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHighFive": {
+    "message": "Did $value$ high fives.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWalk": {
+    "message": "Walked a drawn path $value$ times.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryTrip": {
+    "message": "Came back from $value$ with a souvenir.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryHat": {
+    "message": "Opened a hat box and found: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryWishes": {
+    "message": "Granted all of today's wishes. Day $value$ in a row.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryMood": {
+    "message": "Stamp of the day: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "diaryCozy": {
+    "message": "Cozy"
+  },
+  "diaryBusy": {
+    "message": "Busy"
+  },
+  "diaryFestive": {
+    "message": "Joyful"
+  },
+  "diaryEndCozy": {
+    "message": "A quiet, cozy day."
+  },
+  "diaryEndBusy": {
+    "message": "A busy day full of little things."
+  },
+  "diaryEndFestive": {
+    "message": "What a joyful day!"
   }
 }
