@@ -50,7 +50,7 @@ export function AdventurePanel({ base, friend }: { base: PetState; friend: PetSt
     void act({ action: 'claim' }, saved => {
       const after = hasCompanion(saved, adventure.id) ? projectCompanion(saved, adventure.id).care.xp : before;
       const up = levelUp(adventure.id, before, after);
-      return [t('adventureClaimed', t(places[adventure.place].souvenir)), t('adventureXp', trips[adventure.trip].xp),
+      return [t('adventureClaimed', t(places[adventure.place].souvenir)), t('adventureXp', trips[adventure.trip].xp), t('hatTicketEarned'),
         ...(up ? [t('levelUp', up.level), ...up.rewards.map(r => t('rewardNew', t(r.label)))] : [])].join(' ');
     });
   }

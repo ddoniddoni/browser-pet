@@ -61,6 +61,8 @@ describe('소원 세기와 보상', () => {
     expect(projectCompanion(done, 'kkogit').care.xp).toBe(before + 10);
     expect(done.care.xp).toBe(state.care.xp);
     expect(viewWishes(done, noon)).toMatchObject({ allDone: true, streak: 1 });
+    // 모자 뽑기권도 한 장 받는다. 처음 받은 한 장에 더해진다.
+    expect(done.hats?.tickets).toBe(2);
     // 다 이룬 뒤에는 더 세지 않는다.
     expect(countWish(done, 'pet', 'nurung', noon).state).toBe(done);
   });

@@ -1,4 +1,5 @@
 import type { Outfit, Scarf } from '../../../shared/contracts/character';
+import type { HatId } from '../../../shared/contracts/hats';
 import type { Facing } from '../core/patrol';
 import type { PetSpeciesId } from '../definitions/species';
 import { sculpt } from './model';
@@ -35,11 +36,11 @@ export function createPageFigure(facingNode:HTMLElement) {
     return from+delta*t*t*(3-2*t);
   }
   return {
-    dress(id:PetSpeciesId, scarf:Scarf, outfit:Outfit){
-      const key=id+':'+scarf+':'+outfit;
+    dress(id:PetSpeciesId, scarf:Scarf, outfit:Outfit, hat?:HatId){
+      const key=id+':'+scarf+':'+outfit+':'+(hat??'');
       if(key===shape)return;
       species=id; shape=key;
-      model=sculpt(id,scarf,outfit,.52); raster=createRaster(model); accessory=undefined; frames.clear(); drawn='';
+      model=sculpt(id,scarf,outfit,.52,hat); raster=createRaster(model); accessory=undefined; frames.clear(); drawn='';
     },
     paint(action:string,facing:Facing,reduced:boolean,now:number,size:number,inspect?:number,span?:MotionSpan,walkYaw?:number) {
       if(!raster || !model || size<=0)return;

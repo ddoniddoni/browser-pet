@@ -6,6 +6,7 @@ import type { HighFive } from './high-five';
 import { validRooms, type PetRooms } from './room';
 import { validWishDiary, type WishDiary } from './wishes';
 import { validAdventure, validSouvenirs, type Adventure, type Souvenirs } from './adventure';
+import { validHatCloset, type HatCloset } from './hats';
 import { validAlbum, validPortrait, type MemoryCard, type Portrait } from './keepsakes';
 import { t } from '../i18n';
 import { defaultPetName, defaultSpeciesId, getPetDefinition, isLegacySpeciesId, legacyStartingCare, petDefinitions } from '../../features/pet/definitions/species';
@@ -86,6 +87,7 @@ export interface PetState extends ProfileState {
   wishes?: WishDiary;
   adventure?: Adventure;
   souvenirs?: Souvenirs;
+  hats?: HatCloset;
   focusPortrait?: Portrait;
   schemaVersion: 4;
   care: CareState;
@@ -238,9 +240,11 @@ function validState(value: unknown, version: 1 | 2 | 3 | 4) {
   const hasAdventure = Object.hasOwn(value, 'adventure'), hasSouvenirs = Object.hasOwn(value, 'souvenirs');
   if (hasAdventure && (version !== 4 || !validAdventure(value.adventure))) return false;
   if (hasSouvenirs && (version !== 4 || !validSouvenirs(value.souvenirs))) return false;
+  const hasHats = Object.hasOwn(value, 'hats');
+  if (hasHats && (version !== 4 || !validHatCloset(value.hats))) return false;
   if (hasPortrait && (version !== 4 || !isStudyTimer(value.timer) || value.timer.mode !== 'focus' ||
       value.timer.minutes < 25 || !validPortrait(value.focusPortrait))) return false;
-  if (Object.keys(value).length !== 5 + Number(firstPet) + Number(hasAttic) + Number(hasImagePets) + Number(hasCompanions) + Number(hasAgenda) + Number(hasRooms) + Number(hasWishes) + Number(hasAdventure) + Number(hasSouvenirs) + Number(hasAlbum) + Number(hasPortrait) + Number(hasTimer) + Number(hasScene) + Number(version !== 1) + Number(version >= 3) ||
+  if (Object.keys(value).length !== 5 + Number(firstPet) + Number(hasAttic) + Number(hasImagePets) + Number(hasCompanions) + Number(hasAgenda) + Number(hasRooms) + Number(hasWishes) + Number(hasAdventure) + Number(hasSouvenirs) + Number(hasHats) + Number(hasAlbum) + Number(hasPortrait) + Number(hasTimer) + Number(hasScene) + Number(version !== 1) + Number(version >= 3) ||
     (hasScene && !isSharedScene(value.scene, version)) || (version !== 1 && !isCareState(value.care))) return false;
   const { pet, settings, recentRequests, revision } = value;
   if (!isRecord(pet) || Object.keys(pet).length !== 4 || !isId(pet.id) ||

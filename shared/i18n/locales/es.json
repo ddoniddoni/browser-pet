@@ -2201,5 +2201,144 @@
   },
   "aimHint": {
     "message": "¡Arrastra y lanza!"
+  },
+  "tabHats": {
+    "message": "Gorros"
+  },
+  "hatTitle": {
+    "message": "Sorteo de gorros"
+  },
+  "hatTickets": {
+    "message": "$value$ boletos",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatDraw": {
+    "message": "Usar un boleto"
+  },
+  "hatDrawing": {
+    "message": "Abriendo la caja"
+  },
+  "hatHint": {
+    "message": "Cumple todos los deseos del día o recibe a un amigo que vuelve de una aventura para ganar un boleto."
+  },
+  "hatSpares": {
+    "message": "$value$ gorros repetidos. Cada tres se vuelven un boleto.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatNew": {
+    "message": "¡Un gorro nuevo! $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatAgain": {
+    "message": "Otra vez. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatRefund": {
+    "message": "Tres gorros repetidos se volvieron un boleto."
+  },
+  "hatNoTicket": {
+    "message": "No quedan boletos. Gana más con deseos y aventuras."
+  },
+  "hatTicketEarned": {
+    "message": "También ganaste un boleto de gorro."
+  },
+  "hatCollection": {
+    "message": "Gorros encontrados $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatUnknown": {
+    "message": "Gorro aún no encontrado"
+  },
+  "hatWearHint": {
+    "message": "Toca un gorro para ponérselo a $value$. Tócalo otra vez para quitarlo.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatWorn": {
+    "message": "Lleva $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatBare": {
+    "message": "Sin gorro"
+  },
+  "hatOnlySignature": {
+    "message": "Los gorros son para los amigos originales. Los amigos de foto eligen adornos en la pestaña Amigos."
+  },
+  "rarityCommon": {
+    "message": "Común"
+  },
+  "rarityUncommon": {
+    "message": "Poco común"
+  },
+  "rarityRare": {
+    "message": "Raro"
+  },
+  "rarityLegendary": {
+    "message": "Legendario"
+  },
+  "hatAcorn": {
+    "message": "Gorro de bellota"
+  },
+  "hatBeanie": {
+    "message": "Gorro de lana"
+  },
+  "hatStraw": {
+    "message": "Sombrero de paja"
+  },
+  "hatBeret": {
+    "message": "Boina"
+  },
+  "hatFrog": {
+    "message": "Gorro de rana"
+  },
+  "hatMushroom": {
+    "message": "Gorro de seta"
+  },
+  "hatWizard": {
+    "message": "Sombrero de mago"
+  },
+  "hatTopHat": {
+    "message": "Sombrero de copa"
+  },
+  "hatCloud": {
+    "message": "Nube arcoíris"
+  },
+  "hatCrown": {
+    "message": "Corona dorada"
+  },
+  "hatPutOn": {
+    "message": "Ponérselo a $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

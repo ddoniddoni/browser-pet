@@ -2201,5 +2201,144 @@
   },
   "aimHint": {
     "message": "끌어서 휙!"
+  },
+  "tabHats": {
+    "message": "모자"
+  },
+  "hatTitle": {
+    "message": "모자 뽑기"
+  },
+  "hatTickets": {
+    "message": "뽑기권 $value$장",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatDraw": {
+    "message": "한 장 써서 뽑기"
+  },
+  "hatDrawing": {
+    "message": "상자를 여는 중이에요"
+  },
+  "hatHint": {
+    "message": "오늘의 소원을 모두 들어주거나 모험에서 돌아온 친구를 맞이하면 뽑기권을 한 장 받아요."
+  },
+  "hatSpares": {
+    "message": "겹친 모자 $value$개. 세 개가 모이면 뽑기권 한 장으로 바꿔 줘요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatNew": {
+    "message": "새 모자예요! $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatAgain": {
+    "message": "또 나왔어요. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatRefund": {
+    "message": "겹친 모자 세 개가 뽑기권 한 장이 됐어요."
+  },
+  "hatNoTicket": {
+    "message": "뽑기권이 없어요. 소원과 모험으로 모아 보세요."
+  },
+  "hatTicketEarned": {
+    "message": "모자 뽑기권도 한 장 받았어요."
+  },
+  "hatCollection": {
+    "message": "모은 모자 $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatUnknown": {
+    "message": "아직 못 찾은 모자"
+  },
+  "hatWearHint": {
+    "message": "모은 모자를 누르면 $value$에게 씌워요. 한 번 더 누르면 벗어요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatWorn": {
+    "message": "$value$ 쓰는 중",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatBare": {
+    "message": "모자를 안 썼어요"
+  },
+  "hatOnlySignature": {
+    "message": "모자는 기본 친구들이 써요. 사진 친구는 친구 탭에서 머리 장식을 골라요."
+  },
+  "rarityCommon": {
+    "message": "흔함"
+  },
+  "rarityUncommon": {
+    "message": "조금 귀함"
+  },
+  "rarityRare": {
+    "message": "귀함"
+  },
+  "rarityLegendary": {
+    "message": "전설"
+  },
+  "hatAcorn": {
+    "message": "도토리 모자"
+  },
+  "hatBeanie": {
+    "message": "털실 비니"
+  },
+  "hatStraw": {
+    "message": "밀짚모자"
+  },
+  "hatBeret": {
+    "message": "베레모"
+  },
+  "hatFrog": {
+    "message": "개구리 모자"
+  },
+  "hatMushroom": {
+    "message": "버섯 모자"
+  },
+  "hatWizard": {
+    "message": "마법사 모자"
+  },
+  "hatTopHat": {
+    "message": "실크해트"
+  },
+  "hatCloud": {
+    "message": "무지개 구름"
+  },
+  "hatCrown": {
+    "message": "황금 왕관"
+  },
+  "hatPutOn": {
+    "message": "$value$에게 씌우기",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -12,6 +12,7 @@ import { MemoryPicture, memoryTitles } from './MemoryPicture';
 import { PetWindow, FlowerPrint } from './PetWindow';
 import { atticName, useMoment } from './RoomSky';
 import { wornScarf } from '../../shared/contracts/character';
+import { wornHat } from '../../shared/contracts/hats';
 import { cushionLevel, levelOf } from '../../shared/contracts/levels';
 import './room.css';
 
@@ -53,7 +54,7 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
         </svg>{t(viewing?'sculptRoom':'sculptOpen')}</button>}
       <div id={id+'-display'}>{occupied && viewing && isPetSpeciesId(speciesId)
         ? <Suspense fallback={<p className="clay-loading" role="status">{t('sculptLoading')}</p>}>
-            <SculptureViewer key={speciesId} id={speciesId} name={name} outfit={state.settings.outfit??'none'} scarf={wornScarf(speciesId,state.settings.scarf)}/>
+            <SculptureViewer key={speciesId} id={speciesId} name={name} outfit={state.settings.outfit??'none'} hat={wornHat(state,speciesId)} scarf={wornScarf(speciesId,state.settings.scarf)}/>
           </Suspense>
         : <PetWindow key={boxTurn} moment={moment} state={state} guests={guests} occupied={occupied} box={occupied && room.box === true} fabric={room.cushion} card={framed}
       label={t('roomCushion') + ': ' + t(swatches[room.cushion]) + '. ' + t('roomWall') + ': ' +

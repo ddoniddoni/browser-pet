@@ -2201,5 +2201,144 @@
   },
   "aimHint": {
     "message": "Drag and fling!"
+  },
+  "tabHats": {
+    "message": "Hats"
+  },
+  "hatTitle": {
+    "message": "Hat draw"
+  },
+  "hatTickets": {
+    "message": "$value$ draw tickets",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatDraw": {
+    "message": "Use a ticket to draw"
+  },
+  "hatDrawing": {
+    "message": "Opening the box"
+  },
+  "hatHint": {
+    "message": "Grant all of today's wishes or welcome a friend home from an adventure to get a ticket."
+  },
+  "hatSpares": {
+    "message": "$value$ spare hats. Every three become one ticket.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatNew": {
+    "message": "A new hat! $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatAgain": {
+    "message": "Got it again. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatRefund": {
+    "message": "Three spare hats turned into a ticket."
+  },
+  "hatNoTicket": {
+    "message": "No tickets left. Earn more from wishes and adventures."
+  },
+  "hatTicketEarned": {
+    "message": "You also got a hat ticket."
+  },
+  "hatCollection": {
+    "message": "Hats found $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatUnknown": {
+    "message": "Hat not found yet"
+  },
+  "hatWearHint": {
+    "message": "Tap a hat to put it on $value$. Tap again to take it off.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatWorn": {
+    "message": "Wearing $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hatBare": {
+    "message": "No hat on"
+  },
+  "hatOnlySignature": {
+    "message": "Hats are for the original friends. Photo friends choose head accessories in the Friends tab."
+  },
+  "rarityCommon": {
+    "message": "Common"
+  },
+  "rarityUncommon": {
+    "message": "Uncommon"
+  },
+  "rarityRare": {
+    "message": "Rare"
+  },
+  "rarityLegendary": {
+    "message": "Legendary"
+  },
+  "hatAcorn": {
+    "message": "Acorn cap"
+  },
+  "hatBeanie": {
+    "message": "Knit beanie"
+  },
+  "hatStraw": {
+    "message": "Straw hat"
+  },
+  "hatBeret": {
+    "message": "Beret"
+  },
+  "hatFrog": {
+    "message": "Frog hat"
+  },
+  "hatMushroom": {
+    "message": "Mushroom cap"
+  },
+  "hatWizard": {
+    "message": "Wizard hat"
+  },
+  "hatTopHat": {
+    "message": "Top hat"
+  },
+  "hatCloud": {
+    "message": "Rainbow cloud"
+  },
+  "hatCrown": {
+    "message": "Golden crown"
+  },
+  "hatPutOn": {
+    "message": "Put it on $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { photoOutfit } from '../../shared/contracts/photo-accessories';
+import { wornHat } from '../../shared/contracts/hats';
 import { useCallback, useSyncExternalStore } from 'react';
 import { type CompanionId, projectCompanion } from '../../shared/contracts/companions';
 import { originalLook, isImagePetId } from '../../shared/contracts/image-pet';
@@ -38,7 +39,7 @@ function Resident({ state, action = 'SIT', yaw, still = true, startedAt }: {
   }
   return <PetMiniature {...state.pet} action={action} yaw={yaw} still={still} startedAt={startedAt}
     mode={action === 'EAT' ? 'meal' : action === 'SLEEP' ? 'bedtime' : 'pose'}
-    scarf={state.settings.scarf} outfit={state.settings.outfit} />;
+    scarf={state.settings.scarf} outfit={state.settings.outfit} hat={wornHat(state, species)} />;
 }
 
 export function PetWindow({ state, guests, occupied, fabric, card, label, box, moment }: {

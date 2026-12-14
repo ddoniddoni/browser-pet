@@ -1,5 +1,6 @@
 import type { Outfit } from '../../../shared/contracts/character';
-import { Clay, mark, type Vec } from './clay';
+import type { HatId } from '../../../shared/contracts/hats';
+import { Clay, mark, smooth, type Vec } from './clay';
 
 const fleece: Vec=[255,235,200], berry: Vec=[181,63,70], pine: Vec=[65,114,82], gold: Vec=[238,186,85];
 // 몸통의 법선 좌표를 옷감의 좌표로 쓴다. 뒷면까지 한 벌로 이어진다.
@@ -19,7 +20,9 @@ export function coatPaint(outfit: Outfit, x:number, y:number, z:number, fur:Vec)
   if (outfit==='elf') return y>.32+.12*Math.cos(9*Math.atan2(x,z))?[154,177,116]:pine;
   return Math.abs(y-(.14+.3*Math.abs(x)))<.10?fleece:[169,116,77];
 }
-export function headwear(m: Clay, outfit: Outfit) {
+export function headwear(m: Clay, outfit: Outfit, hat?: HatId) {
+  // 뽑은 모자를 쓰면 옷에 딸린 머리 장식 대신 모자를 얹는다.
+  if(hat){hatwear[hat](m);return;}
   if(outfit==='none'||outfit==='denim')return;
   if(outfit==='reindeer'){
     for(const s of [-1,1]) {
@@ -37,3 +40,93 @@ export function headwear(m: Clay, outfit: Outfit) {
   m.egg([0,2.042,.1],[.38,.085,.322],santa?fleece:berry);
   m.egg([sign*.30,2.31,.10],[.077,.085,.078],santa?fleece:gold);
 }
+
+// 모자의 기준은 고양이 머리 꼭대기다. 강아지는 sculpt에서 같은 만큼 옮긴다.
+const top=2.04, mid=.10, ink: Vec=[52,40,36], cream: Vec=[250,238,214];
+function ring(m: Clay, y0: number, rx: number, rz: number, height: (a: number) => number, paint: (a: number, v: number) => Vec) {
+  m.grid(40,10,(u,v)=>{
+    const a=u*Math.PI*2, sn=Math.sin(a), cs=Math.cos(a);
+    return [rx*sn,y0+height(a)*v,mid+rz*cs,sn,0,cs,...paint(a,v)];
+  });
+}
+function cone(m: Clay, base: number, rx: number, rz: number, tall: number, lean: number, color: (v: number) => Vec) {
+  m.grid(32,18,(u,v)=>{
+    const a=u*Math.PI*2, r=(1-v)**.9;
+    return [lean*v**3+rx*r*Math.sin(a),base+tall*v,mid+rz*r*Math.cos(a),.86*Math.sin(a),.45,.86*Math.cos(a),...color(v)];
+  });
+}
+// 단위 구면 위의 점무늬. 방향이 가까우면 1에 가깝다.
+function spots(dirs: Vec[], x: number, y: number, z: number, size: number) {
+  return Math.max(0,...dirs.map(d=>smooth(((d[0]*x+d[1]*y+d[2]*z)-(1-size))/size*3)));
+}
+const mushroomDots: Vec[] = [[0,1,0],[.55,.55,.62],[-.55,.55,.62],[.8,.45,-.4],[-.8,.45,-.4],[0,.45,-.9],[.9,.42,.12],[-.9,.42,.12]];
+const hatwear: Record<HatId,(m: Clay)=>void> = {
+  acorn(m) {
+    const shell: Vec=[146,97,58], seam: Vec=[112,72,44];
+    m.egg([0,top+.03,mid],[.37,.17,.32],(x,y,z)=>Math.sin(10*Math.atan2(x,z))*Math.sin(y*14)>.15?seam:shell,32,18);
+    m.tube([[0,top+.16,mid],[.02,top+.25,mid-.01],[.07,top+.31,mid-.02]],t=>.034*(1-.4*t),()=>[96,64,40],10,8);
+  },
+  beanie(m) {
+    const knit: Vec=[214,110,74], rib: Vec=[192,92,62];
+    m.egg([0,top+.04,mid],[.40,.25,.34],(x,_y,z)=>Math.sin(16*Math.atan2(x,z))>0?knit:rib,36,18);
+    m.egg([0,top+.005,mid],[.42,.075,.36],[236,156,104],32,10);
+    m.egg([0,top+.29,mid],[.10,.10,.10],cream,16,12);
+  },
+  straw(m) {
+    const straw: Vec=[234,198,122], weave: Vec=[214,174,98];
+    m.egg([0,top+.01,mid],[.64,.028,.56],(x,_y,z)=>Math.sin(Math.hypot(x,z)*40)>.6?weave:straw,40,10);
+    m.egg([0,top+.09,mid],[.30,.15,.27],straw,30,16);
+    m.egg([0,top+.055,mid],[.306,.045,.276],[190,72,64],30,8);
+  },
+  beret(m) {
+    m.egg([.07,top+.08,mid-.02],[.44,.11,.39],[62,74,112],34,16,-.16);
+    m.egg([.12,top+.19,mid-.02],[.03,.05,.03],[48,58,90],10,8);
+  },
+  frog(m) {
+    const green: Vec=[118,171,92];
+    m.egg([0,top+.04,mid],[.41,.23,.35],(_x,y,z)=>z>.55&&y<.1?[156,198,118]:green,34,18);
+    for(const s of [-1,1]){
+      m.egg([s*.17,top+.24,mid+.15],[.095,.09,.085],green,16,12);
+      m.egg([s*.17,top+.25,mid+.21],[.062,.062,.04],[250,248,236],14,10);
+      m.egg([s*.17,top+.255,mid+.245],[.032,.036,.015],ink,10,8);
+    }
+  },
+  mushroom(m) {
+    m.egg([0,top+.10,mid],[.50,.23,.44],(x,y,z)=>y<-.5?[240,222,196]:spots(mushroomDots,x,y,z,.05)>.5?cream:[196,60,58],44,22);
+  },
+  wizard(m) {
+    const cloth: Vec=[92,70,150], gold: Vec=[238,186,85];
+    m.egg([0,top+.01,mid],[.52,.03,.46],[78,58,130],36,10);
+    cone(m,top,.34,.30,.78,-.16,v=>Math.abs(v-.55)<.035||Math.abs(v-.3)<.03?gold:cloth);
+    m.egg([0,top+.05,mid],[.345,.045,.305],gold,30,8);
+    m.egg([-.16,top+.80,mid],[.05,.05,.05],gold,12,10);
+  },
+  tophat(m) {
+    const felt: Vec=[50,45,54];
+    m.egg([0,top+.01,mid],[.50,.03,.44],felt,36,10);
+    ring(m,top,.28,.25,()=>.42,(_a,v)=>v<.17?[150,52,74]:felt);
+    m.egg([0,top+.42,mid],[.28,.02,.25],felt,30,8);
+  },
+  cloud(m) {
+    const puff: Vec=[250,251,255];
+    const bands: [number,Vec][] = [[.40,[226,96,92]],[.34,[240,196,92]],[.28,[110,176,120]],[.22,[104,148,214]]];
+    for(const [r,color] of bands) {
+      const arc: Vec[]=[];
+      for(let i=0;i<=8;i++){const a=Math.PI*i/8; arc.push([r*Math.cos(a),top+.10+r*.9*Math.sin(a),mid-.04]);}
+      m.tube(arc,()=>.032,()=>color,28,8);
+    }
+    for(const [x,y,z,s] of [[-.30,.08,.10,.15],[.30,.08,.10,.15],[-.13,.13,.18,.16],[.14,.13,.18,.16],[0,.06,.0,.22]] as const)
+      m.egg([x,top+y,mid+z],[s,s*.85,s*.9],puff,18,12);
+  },
+  crown(m) {
+    const gold: Vec=[238,186,85], deep: Vec=[205,146,58];
+    const peak=(a: number)=>.16+.15*(.5+.5*Math.cos(5*a))**5;
+    ring(m,top-.01,.33,.29,peak,(_a,v)=>v<.25?deep:gold);
+    for(let i=0;i<5;i++){
+      const a=i*Math.PI*2/5;
+      m.egg([.33*Math.sin(a),top+.30,mid+.29*Math.cos(a)],[.04,.04,.04],gold,10,8);
+    }
+    m.egg([0,top+.07,mid+.30],[.055,.05,.03],[200,52,70],12,10);
+    for(const s of [-1,1]) m.egg([s*.21,top+.07,mid+.23],[.04,.04,.025],[70,120,200],10,8);
+  },
+};
