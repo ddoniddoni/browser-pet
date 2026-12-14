@@ -14,6 +14,7 @@ import { closetOf, drawHat, grantTicket, wearHat } from '../contracts/hats';
 import { writeDiary } from '../contracts/diary';
 import { openPouch } from '../contracts/new-year';
 import { harvest, plant, water } from '../contracts/garden';
+import { awardBadges } from '../contracts/badges';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -502,7 +503,10 @@ export function createStateWriter(storage: LocalState) {
       base = countWish(base, wish, actor, Date.now()).state;
     }
     // 프로필을 통째로 바꾸는 초기화와 복원은 일기에 적지 않는다.
-    if (!replacing && !('ok' in stored)) base = writeDiary(routedRoot ?? stored, base, { wish, actor }, Date.now());
+    if (!replacing && !('ok' in stored)) {
+      base = writeDiary(routedRoot ?? stored, base, { wish, actor }, Date.now());
+      base = awardBadges(base, wish, Date.now());
+    }
     if (!base.settings.enabled && base.companions) {
       base = projectSelected(mapCompanions(base, c => c.scene.five ? {
         ...c, scene: { anchor: c.scene.anchor, pettedAt: c.scene.pettedAt },

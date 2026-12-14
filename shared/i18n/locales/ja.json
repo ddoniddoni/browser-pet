@@ -2664,5 +2664,152 @@
         "content": "$1"
       }
     }
+  },
+  "badgeTitle": {
+    "message": "バッジ"
+  },
+  "badgeCount": {
+    "message": "集めたバッジ $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeEarned": {
+    "message": "新しいバッジ: $value$!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeNew": {
+    "message": "NEW"
+  },
+  "badgeOn": {
+    "message": "$value$に獲得",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "badgeLocked": {
+    "message": "まだ獲得していないバッジ"
+  },
+  "speechBadge": {
+    "message": "バッジをもらったよ! ポップアップのアルバムで見てね。"
+  },
+  "badgeFirstPet": {
+    "message": "はじめてのなでなで"
+  },
+  "badgeFirstPetHint": {
+    "message": "1回なでる"
+  },
+  "badgePetMaster": {
+    "message": "なでなで名人"
+  },
+  "badgePetMasterHint": {
+    "message": "100回なでる"
+  },
+  "badgeChef": {
+    "message": "いつもの料理人"
+  },
+  "badgeChefHint": {
+    "message": "ごはんを50回あげる"
+  },
+  "badgePlaymate": {
+    "message": "遊び友だち"
+  },
+  "badgePlaymateHint": {
+    "message": "ボールかぜんまいネズミで30回遊ぶ"
+  },
+  "badgeHighFive": {
+    "message": "ハイタッチ名人"
+  },
+  "badgeHighFiveHint": {
+    "message": "ハイタッチを20回"
+  },
+  "badgePathPainter": {
+    "message": "散歩道の画家"
+  },
+  "badgePathPainterHint": {
+    "message": "描いた道で10回散歩"
+  },
+  "badgeWishWeek": {
+    "message": "お願いの一週間"
+  },
+  "badgeWishWeekHint": {
+    "message": "今日のお願いを7日連続"
+  },
+  "badgeFirstTrip": {
+    "message": "はじめての冒険"
+  },
+  "badgeFirstTripHint": {
+    "message": "記念品を1つ"
+  },
+  "badgeWorldTour": {
+    "message": "冒険地めぐり"
+  },
+  "badgeWorldTourHint": {
+    "message": "8か所すべての記念品"
+  },
+  "badgeFirstHat": {
+    "message": "はじめてのぼうし"
+  },
+  "badgeFirstHatHint": {
+    "message": "ぼうしを1つ"
+  },
+  "badgeLegend": {
+    "message": "伝説に出会う"
+  },
+  "badgeLegendHint": {
+    "message": "伝説のぼうしを1つ"
+  },
+  "badgeHatCollector": {
+    "message": "ぼうしコレクター"
+  },
+  "badgeHatCollectorHint": {
+    "message": "ガチャのぼうし10種すべて"
+  },
+  "badgeGreenThumb": {
+    "message": "緑の手"
+  },
+  "badgeGreenThumbHint": {
+    "message": "鉢植えを1回収穫"
+  },
+  "badgeFlorist": {
+    "message": "お花屋さん"
+  },
+  "badgeFloristHint": {
+    "message": "4種類すべて収穫"
+  },
+  "badgeTopLevel": {
+    "message": "最高レベル"
+  },
+  "badgeTopLevelHint": {
+    "message": "友だちひとりをLv.5に"
+  },
+  "badgeDiarist": {
+    "message": "日記の一週間"
+  },
+  "badgeDiaristHint": {
+    "message": "日記7ページ"
+  },
+  "badgeLuckyYear": {
+    "message": "福いっぱいの年"
+  },
+  "badgeLuckyYearHint": {
+    "message": "1年で福袋を7つ"
+  },
+  "badgeFocusFriend": {
+    "message": "集中のおとも"
+  },
+  "badgeFocusFriendHint": {
+    "message": "25分以上の集中タイマーを完了"
+  },
+  "badgeClose": {
+    "message": "バッジのお知らせを閉じる"
   }
 }

@@ -20,6 +20,7 @@ import { isMealTime, mealMs } from '../core/meal';
 import { mouseUnlockXp } from '../../../shared/contracts/keepsakes';
 import { levelUp } from '../../../shared/contracts/levels';
 import { wishNews, wishText } from '../../../shared/contracts/wishes';
+import { badgeText, newBadges } from '../../../shared/contracts/badges';
 import { noteBeat } from '../core/mischief';
 import { createMischief } from '../rendering/mischief';
 import { mouseFrame, mouseDuration } from '../core/mouse-game';
@@ -497,6 +498,11 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
             text: news.bonus ? t('speechWishAll', news.bonus) : t('speechWishOne') };
           controls.announcement.textContent = wishText(news);
         }
+        const earned = newBadges(before, saved);
+        if (earned.length) {
+          cheer = { key: 'badge-' + saved.revision, until: Date.now() + 6_000, text: t('speechBadge') };
+          controls.announcement.textContent = [news && wishText(news), badgeText(earned)].filter(Boolean).join(' ');
+        }
       }
       return true;
     } catch (reason) {
@@ -608,6 +614,11 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       if (news) feedback = [feedback, wishText(news)].join(' ');
       const up = state.pet.speciesId === speciesId ? levelUp(speciesId, xpBefore, state.care.xp) : undefined;
       if (up) feedback = [feedback, t('levelUp', up.level), ...up.rewards.map(reward => t('rewardNew', t(reward.label)))].join(' ');
+      const earned = newBadges(before, saved.state);
+      if (earned.length) {
+        feedback = [feedback, badgeText(earned)].join(' ');
+        cheer = { key: 'badge-' + saved.state.revision, until: Date.now() + 6_000, text: t('speechBadge') };
+      }
     } catch (reason) {
       feedback = reason instanceof Error ? reason.message : t('careResultError');
     } finally {
