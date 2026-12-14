@@ -18,6 +18,7 @@ import { finishBubbleMs } from '../../../shared/contracts/timer';
 import { activeFive, fiveEndsAt } from '../../../shared/contracts/high-five';
 import { isMealTime, mealMs } from '../core/meal';
 import { mouseUnlockXp } from '../../../shared/contracts/keepsakes';
+import { levelUp } from '../../../shared/contracts/levels';
 import { mouseFrame, mouseDuration } from '../core/mouse-game';
 import { ballFrame, playDuration } from '../core/ball-game';
 import type { Facing } from '../core/patrol';
@@ -521,7 +522,7 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
   let caring = false;
   async function care(event: MouseEvent, action: CareAction) {
     if (!event.isTrusted || caring || menu.hidden || document.hidden || signal.aborted) return;
-    const speciesId = state.pet.speciesId;
+    const speciesId = state.pet.speciesId, xpBefore = state.care.xp;
     caring = true;
     notice.hidden = true;
     let feedback: string;
@@ -534,6 +535,8 @@ export function mountPagePet(container: HTMLElement, initialRoot: PetState, spec
       } else {
         feedback = saved.careReward === 'granted' ? t('pattedReward') : t('pattedWait');
       }
+      const up = state.pet.speciesId === speciesId ? levelUp(speciesId, xpBefore, state.care.xp) : undefined;
+      if (up) feedback = [feedback, t('levelUp', up.level), ...up.rewards.map(reward => t('rewardNew', t(reward.label)))].join(' ');
     } catch (reason) {
       feedback = reason instanceof Error ? reason.message : t('careResultError');
     } finally {

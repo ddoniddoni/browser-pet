@@ -5,7 +5,26 @@ const fabrics = {
   moss: { top: '#9eaf81', hem: '#75876a', line: '#485f49', thread: '#e8ebbf' },
   apricot: { top: '#efb490', hem: '#c98b6d', line: '#93664d', thread: '#ffebca' },
   indigo: { top: '#7e95ac', hem: '#60758b', line: '#475d76', thread: '#f7dfa3' },
+  strawberry: { top: '#f3b0b6', hem: '#d48990', line: '#94525b', thread: '#fff6ec' },
+  cloud: { top: '#a9cfe6', hem: '#86b0cb', line: '#4f7891', thread: '#ffffff' },
+  rainbow: { top: '#f7e7bd', hem: '#dcc48f', line: '#8f7650', thread: '#fffaf0' },
 };
+const berries = [[20, 26], [44, 15], [62, 33], [86, 16], [112, 31], [136, 20]] as const;
+const puffs = [[24, 22], [70, 14], [102, 32], [138, 19]] as const;
+const bands = ['#e88f8f', '#f2b872', '#efd77a', '#9cc58a', '#86b4d6', '#b39ad1'];
+
+// 레벨 보상으로 열리는 세 방석의 무늬.
+function RewardPattern({ fabric, thread }: { fabric: 'strawberry' | 'cloud' | 'rainbow'; thread: string }) {
+  if (fabric === 'strawberry') return <g>{berries.map(([x, y]) => <g key={x} transform={`translate(${x} ${y})`}>
+    <path d="M0 6C-5 3-6-2-3-4Q0-5 3-4C6-2 5 3 0 6Z" fill="#d8505e" stroke="#94525b" strokeWidth=".7"/>
+    <path d="M-3-4-1-6 0-4 1-6 3-4Q0-3-3-4Z" fill="#6f9a57"/>
+    <g fill={thread}><circle cx="-1.4" cy="-1" r=".55"/><circle cx="1.3" cy="0" r=".55"/><circle cx="-.2" cy="2.2" r=".55"/></g>
+  </g>)}</g>;
+  if (fabric === 'cloud') return <g fill={thread} opacity=".92">{puffs.map(([x, y]) =>
+    <path key={x} transform={`translate(${x} ${y})`} d="M-9 3Q-12 3-12 0Q-12-4-7-3Q-6-7-1-7Q4-7 5-3Q10-4 10 0Q10 3 7 3Z"/>)}</g>;
+  return <g fill="none" strokeWidth="3.4" opacity=".8">{bands.map((color, i) =>
+    <path key={color} stroke={color} d={`M-4 ${10 + i * 5.4}Q81 ${i * 5.4 - 4} 166 ${10 + i * 5.4}`}/>)}</g>;
+}
 const top = 'M5 27C5 17 24 10 49 7C68 4 94 4 117 7C138 9 153 15 156 23C160 32 146 37 125 41C99 46 54 46 30 40C15 37 6 33 5 27Z';
 
 export function Cushion({ fabric }: { fabric: Fabric }) {
@@ -17,7 +36,8 @@ export function Cushion({ fabric }: { fabric: Fabric }) {
     <path d="M5 26C3 34 10 41 31 45C58 52 102 52 128 46C148 42 159 35 156 24Z" fill={hem} stroke={line} strokeWidth="1.7"/>
     <path d={top} fill={cloth} stroke={line} strokeWidth="1.7"/>
     <g clipPath={'url(#' + shape + ')'}>
-      {fabric === 'apricot' ? <g stroke={thread} strokeWidth="5" opacity=".63">
+      {fabric === 'strawberry' || fabric === 'cloud' || fabric === 'rainbow' ? <RewardPattern fabric={fabric} thread={thread}/> :
+        fabric === 'apricot' ? <g stroke={thread} strokeWidth="5" opacity=".63">
         {[-20,0,20,40,60,80,100,120,140,160].map(x => <path key={x} d={`M${x} 0l25 55`}/>)}
         <path d="M0 15q80 7 162-2M0 28q80 10 162-2M0 41q80 10 162-2"/></g> :
         fabric === 'indigo' ? <g fill={thread}>

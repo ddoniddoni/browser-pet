@@ -5,6 +5,7 @@ import { accessoryCatalog, accessoryKinds, accessorySlots, angleLimit, applyOutf
   widthRange, type AccessoryKind, type AccessorySlot, type OutfitPatch, type PhotoAccessory } from '../../shared/contracts/photo-accessories';
 import type { PetState } from '../../shared/contracts/state';
 import { paintAccessory } from '../../shared/images/photo-accessory-art';
+import { accessoryLevel, levelOf } from '../../shared/contracts/levels';
 import { t } from '../../shared/i18n';
 import { editImagePet } from '../../shared/messaging/state';
 import { SaveNotice, useSaveFeedback } from './Preferences';
@@ -53,6 +54,7 @@ export function PhotoFittingRoom({ state, id, pet }: { state: PetState; id: Imag
   const dirtySlots = accessorySlots.filter(key => !samePiece(saved?.[key], outfit[key]));
   const busy = feedback.kind === 'pending';
   const look = pet.look ?? originalLook;
+  const level = levelOf(pet.care.xp);
 
   function changeSlot(target: AccessorySlot, next: PhotoAccessory | null) {
     setDraft(previous => ({ ...previous, [target]: next }));
@@ -117,11 +119,16 @@ export function PhotoFittingRoom({ state, id, pet }: { state: PetState; id: Imag
       <div className="accessory-shelves">
         {accessorySlots.map(target => <fieldset key={target} className="accessory-shelf">
           <legend>{t(target === 'head' ? 'headAccessories' : 'neckAccessories')}</legend>
-          <div>{accessoryKinds.filter(kind => accessoryCatalog[kind].slot === target).map(kind =>
-            <button key={kind} className="accessory-choice" type="button" aria-pressed={outfit[target]?.kind === kind}
-              onClick={() => choose(kind)}>
+          <div>{accessoryKinds.filter(kind => accessoryCatalog[kind].slot === target).map(kind => {
+            // 잠긴 보상도 포커스할 수 있게 두어 몇 레벨에 열리는지 읽을 수 있게 한다.
+            const need = accessoryLevel(kind), locked = need > level;
+            return <button key={kind} className="accessory-choice" type="button" aria-pressed={outfit[target]?.kind === kind}
+              aria-disabled={locked || undefined} data-locked={locked || undefined}
+              onClick={() => { if (!locked) choose(kind); }}>
               <AccessorySwatch kind={kind} /><span>{t(kind)}</span>
-            </button>)}</div>
+              {locked && <small className="reward-lock">{t('rewardLockedAt', need)}</small>}
+            </button>;
+          })}</div>
         </fieldset>)}
       </div>
       {piece && <div className="photo-controls">

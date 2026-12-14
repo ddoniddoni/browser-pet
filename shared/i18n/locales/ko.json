@@ -1807,5 +1807,100 @@
   },
   "roomAtticNewYear": {
     "message": "새해 다락방"
+  },
+  "daisyCrown": {
+    "message": "데이지 화관"
+  },
+  "plaidBowtie": {
+    "message": "체크 나비넥타이"
+  },
+  "partyHat": {
+    "message": "파티 고깔모자"
+  },
+  "goldCrown": {
+    "message": "금빛 왕관"
+  },
+  "roomStrawberry": {
+    "message": "딸기 방석"
+  },
+  "roomCloud": {
+    "message": "구름 방석"
+  },
+  "roomRainbow": {
+    "message": "무지개 방석"
+  },
+  "rewardMouse": {
+    "message": "태엽 쥐 놀이"
+  },
+  "rewardLevel": {
+    "message": "Lv.$value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLockedAt": {
+    "message": "Lv.$value$에 열려요",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLocked": {
+    "message": "아직 열리지 않은 보상이에요. 이 친구가 Lv.$value$이 되면 쓸 수 있어요.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelProgressLabel": {
+    "message": "다음 레벨까지"
+  },
+  "levelNext": {
+    "message": "다음 보상: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelXpLeft": {
+    "message": "($value$ XP 남음)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelMax": {
+    "message": "모든 보상을 열었어요. 늘 고마워요!"
+  },
+  "rewardLadder": {
+    "message": "레벨 보상 보기"
+  },
+  "rewardOpen": {
+    "message": "열림"
+  },
+  "rewardClosed": {
+    "message": "잠김"
+  },
+  "levelUp": {
+    "message": "Lv.$value$ 달성!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardNew": {
+    "message": "새 보상: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }

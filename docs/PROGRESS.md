@@ -949,3 +949,14 @@ P5의 사이트별 숨김과 세부 설정 화면은 진행하지 않았다. 추
 - `npm run check` 통과: 타입 검사, 린트, 단위 테스트 170개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 22개 모두 통과했다. 새 시나리오는 첫 만남 안내 세 단계, 눈 찍기와 친구 카드 내보내기 및 다시 가져오기(크기와 모습 유지), 수첩 탭 키보드 이동과 크리스마스 밤 다락방을 확인한다.
 - 번들 Chromium 화면 캡처로 크리스마스 밤과 봄 낮의 다락방, 첫 만남 말풍선, 눈 찍기 화면, 실제 친구 카드 PNG를 눈으로 확인했다. 정식 Chrome에 설치한 확장에서의 수동 확인, 실제 사진에서 눈꺼풀 색의 자연스러움, 메신저로 주고받은 카드는 확인하지 않았다.
 - 다음 작업: 정식 Chrome에서 실제 사진 두세 장으로 눈 깜빡임과 숨쉬기를 확인하고, 카드를 메신저 파일 전송과 사진 전송으로 각각 주고받아 본다.
+
+## 경험치 레벨과 보상 (2026-12-15, VERIFY_PENDING)
+
+- 레벨 규칙: `shared/contracts/levels.ts`가 누적 XP로 Lv.1~5를 정한다(0, 7, 25, 60, 120 XP). Lv.2 기준은 기존 태엽 쥐 해금값 `mouseUnlockXp`를 그대로 쓴다. 기본 세 친구의 보상은 Lv.2 태엽 쥐 놀이, Lv.3 딸기 방석, Lv.4 구름 방석, Lv.5 무지개 방석이다. 사진 친구의 보상은 Lv.2 데이지 화관, Lv.3 체크 나비넥타이, Lv.4 파티 고깔모자, Lv.5 금빛 왕관이다. XP를 소모하지 않으며 기존 방석과 장식은 계속 Lv.1에서 쓸 수 있다.
+- 저장 검증: Background 단일 쓰기 경로(`shared/storage/writer.ts`)가 해당 친구의 레벨보다 높은 방석(`ROOM_DECORATE`)과 사진 장식(`IMAGE_PET_LOOK`)을 거절한다. 친구 카드를 가져올 때는 Lv.1 장식만 이어받는다.
+- 화면: 팝업 **돌봄** 탭에 레벨 배지, 다음 보상까지의 막대와 남은 XP, 펼치는 **레벨 보상 보기** 목록을 더했다(`LevelPanel`). 레벨이 오르면 팝업 돌봄 문구와 웹페이지 메뉴 알림에 달성 레벨과 새 보상을 덧붙인다. **방 꾸미기**의 잠긴 방석과 옵션 **옷장**의 잠긴 장식은 흐리게 표시하고 “Lv.3에 열려요”처럼 안내하며, 방석 라디오는 비활성, 장식 버튼은 `aria-disabled`로 둔다.
+- 새 그림: 딸기, 구름, 무지개 방석 무늬와 데이지 화관, 체크 나비넥타이, 파티 고깔모자, 금빛 왕관을 코드로 그렸다. 외부 에셋은 없다.
+- 변경 파일: `shared/contracts/{levels,room,photo-accessories}.ts`, `shared/storage/writer.ts`, `shared/images/photo-accessory-art.ts`, `entrypoints/popup/{LevelPanel,CarePanel,PetRoom,Cushion}.tsx`, `entrypoints/popup/{notebook,room}.css`, `entrypoints/options/PhotoFittingRoom.tsx`, `entrypoints/options/photo-fitting-room.css`, `components/ImagePets.tsx`, `features/pet/runtime/page-cat.ts`, 네 언어 문구(20개 키 추가), 테스트(`tests/unit/levels.test.ts`, `tests/e2e/levels.spec.ts` 신규), README, 사용 안내.
+- `npm run check` 통과: 타입 검사, 린트, 단위 테스트 175개, Chrome MV3 프로덕션 빌드. `npm run test:e2e`는 번들 Chromium에서 23개 모두 통과했다. 새 시나리오는 먹이와 쓰다듬기로 Lv.2 달성 문구, 보상 목록, 잠긴 딸기 방석의 비활성과 안내, 잠긴 데이지 화관이 눌러도 선택되지 않는 것을 확인한다.
+- 번들 Chromium 화면 캡처로 돌봄 탭 레벨 패널, 방 꾸미기의 잠긴 방석, 옷장의 잠긴 장식을 눈으로 확인했다. 정식 Chrome에 설치한 확장에서의 수동 확인, Lv.3 이상에서 열린 방석과 장식의 실제 모습은 확인하지 않았다.
+- 다음 작업: 정식 Chrome에서 친구를 Lv.5까지 키워 새 방석과 장식을 실제로 적용해 보고, 레벨 간격이 너무 길거나 짧지 않은지 살펴본다.

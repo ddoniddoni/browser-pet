@@ -6,6 +6,11 @@ const fold = 'M46 12 Q58 4 68 13 Q82 23 89 30 L84 36 Q72 27 59 27 Q52 24 46 12 Z
 const trim = 'M7 49 C23 46 48 44 65 46 Q72 47 73 55 L73 59 Q74 64 68 65 C53 64 26 69 12 70 Q5 70 4 64 L3 57 Q2 52 7 49 Z';
 const pom = 'M82 29 C85 24 90 25 93 28 Q100 29 98 35 Q100 40 94 43 Q88 47 84 42 Q78 42 79 36 Q77 32 82 29 Z';
 type Layer = readonly [fill: string, path: string, stroke?: string];
+const circle = (x: number, y: number, r: number) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
+// 화관의 데이지는 가운데를 둘러싼 꽃잎 여덟 장이다.
+const daisies = [[14, 30], [32, 22], [50, 19], [68, 22], [86, 30]] as const;
+const petals = daisies.map(([x, y]) => Array.from({ length: 8 }, (_, i) =>
+  circle(+(x + 5 * Math.cos(i * Math.PI / 4)).toFixed(2), +(y + 5 * Math.sin(i * Math.PI / 4)).toFixed(2), 3.1)).join(' ')).join(' ');
 const art: Record<AccessoryKind, readonly Layer[]> = {
   santaHat: [
     ['#c74750', cloth, '#713f3c'], ['#a23645', fold, '#713f3c'],
@@ -39,6 +44,33 @@ const art: Record<AccessoryKind, readonly Layer[]> = {
     ['#eebf64', 'M35 32 Q35 25 46 24 Q62 21 66 34 Q71 48 57 54 Q46 58 38 51 Q28 44 35 32Z', '#79603d'],
     ['#ffe9ac', 'M37 33 Q40 26 49 27 Q51 29 48 31 Q42 32 40 37 Q36 38 37 33Z'],
     ['#745a3f', 'M34 42 Q49 46 65 39 L65 42 Q58 45 53 46 L54 49 Q53 52 50 51 Q48 50 49 46 Q40 47 34 45Z'],
+  ],
+  daisyCrown: [
+    ['#7d9a5e', 'M3 33 Q50 13 97 33 L96 38 Q50 19 4 38Z', '#4d6949'],
+    ['#97b87c', 'M23 31 Q16 22 23 15 Q29 24 23 31Z M77 31 Q84 22 77 15 Q71 24 77 31Z M41 25 Q38 14 45 10 Q47 20 41 25Z M59 25 Q62 14 55 10 Q53 20 59 25Z', '#4d6949'],
+    ['#fffaf0', petals, '#b9a88f'],
+    ['#f2c14e', daisies.map(([x, y]) => circle(x, y, 3.2)).join(' '), '#a3782f'],
+  ],
+  plaidBowtie: [
+    ['#c9566a', 'M50 25 L12 7 Q3 9 3 25 Q3 41 12 43Z M50 25 L88 7 Q97 9 97 25 Q97 41 88 43Z', '#7a3442'],
+    ['#e98b9a', 'M18 11h4v29h-4Z M31 16h3v19h-3Z M66 16h3v19h-3Z M78 11h4v29h-4Z M7 20h86v3H7Z M9 29h82v2H9Z'],
+    ['#a8445a', 'M41 16 Q50 12 59 16 L59 34 Q50 38 41 34Z', '#7a3442'],
+    ['#d8687b', 'M44 19 Q50 17 56 19 L56 23 Q50 21 44 23Z'],
+  ],
+  partyHat: [
+    ['#8fb3d9', 'M29 72 L50 9 L71 72 Q50 79 29 72Z', '#435a74'],
+    ['#f3d37a', 'M35 55 L65 55 L67 62 Q50 66 33 62Z M42 33 L58 33 L60 40 Q50 43 40 40Z'],
+    ['#f4a2b5', 'M26 70 Q50 79 74 70 L75 77 Q50 87 25 77Z', '#435a74'],
+    ['#f7b9c8', circle(50, 8, 7), '#a55a6c'],
+    ['#ffffff', circle(45, 50, 1.6) + circle(56, 46, 1.4) + circle(50, 24, 1.3) + circle(60, 68, 1.5) + circle(39, 67, 1.4)],
+  ],
+  goldCrown: [
+    ['#f2c14e', 'M8 52 L14 15 L32 35 L50 7 L68 35 L86 15 L92 52 Q50 60 8 52Z', '#8a6424'],
+    ['#ffe39a', 'M18 23 L30 37 L22 37Z M50 16 L57 30 L50 35 L43 30Z M82 23 L78 37 L70 37Z'],
+    ['#e0a93a', 'M9 45 Q50 53 91 45 L92 55 Q50 63 8 55Z', '#8a6424'],
+    ['#fbe39a', circle(14, 14, 4.2) + circle(50, 6, 4.4) + circle(86, 14, 4.2), '#8a6424'],
+    ['#d0546a', circle(50, 50, 4.6), '#7a3442'],
+    ['#5b8fc9', circle(29, 49, 3.4) + circle(71, 49, 3.4), '#3c5b80'],
   ],
 };
 const paths = new Map<AccessoryKind, Path2D[]>();

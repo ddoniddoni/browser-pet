@@ -12,12 +12,13 @@ import { MemoryPicture, memoryTitles } from './MemoryPicture';
 import { PetWindow, FlowerPrint } from './PetWindow';
 import { atticName, useMoment } from './RoomSky';
 import { wornScarf } from '../../shared/contracts/character';
+import { cushionLevel, levelOf } from '../../shared/contracts/levels';
 import './room.css';
 
 const SculptureViewer = lazy(() => import('./SculptureViewer'));
 
 const boxScenes={kkogit:'boxKkogit',nurung:'boxNurung',pongdang:'boxPongdang'} as const;
-const swatches = { moss: 'roomMoss', apricot: 'roomApricot', indigo: 'roomIndigo' } as const;
+const swatches = { moss: 'roomMoss', apricot: 'roomApricot', indigo: 'roomIndigo', strawberry: 'roomStrawberry', cloud: 'roomCloud', rainbow: 'roomRainbow' } as const;
 
 function StudioIcon() {
   return <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.45"
@@ -37,6 +38,7 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
   const boxNote = t(boxScenes[getPetDefinition(speciesId).id]);
   const framed = cards.find(c => c.kind === room.picture);
   const moment = useMoment();
+  const level = levelOf(state.care.xp);
   return <section className="pet-room" aria-label={occupied ? t('roomOf', name) : t('roomAttic')}>
     <div className="room-turntable" onKeyDown={e=>{
       if(viewing && e.key==='Escape'){e.stopPropagation(); e.preventDefault(); setViewing(false); viewToggle.current?.focus();}
@@ -65,10 +67,15 @@ export function PetRoom({ state, guests, occupied, cards, decor, children }: { s
     </div>
     <div id={id} className="room-studio" hidden={!editing} aria-busy={busy}>
       <fieldset disabled={busy}><legend>{t('roomCushion')}</legend>
-        <div className="room-fabrics">{cushions.map(c => <label key={c}>
-          <input type="radio" name={id+'-cushion'} checked={room.cushion === c} onChange={() => void change({ cushion: c })}/>
-          <span className="fabric-sample"><Cushion fabric={c}/></span><span>{t(swatches[c])}</span>
-        </label>)}</div>
+        <div className="room-fabrics">{cushions.map(c => {
+          const need = cushionLevel(c), locked = need > level;
+          return <label key={c} data-locked={locked || undefined}>
+            <input type="radio" name={id+'-cushion'} checked={room.cushion === c} disabled={locked}
+              aria-describedby={locked ? id + '-lock-' + c : undefined} onChange={() => void change({ cushion: c })}/>
+            <span className="fabric-sample"><Cushion fabric={c}/></span><span>{t(swatches[c])}</span>
+            {locked && <small id={id + '-lock-' + c} className="reward-lock">{t('rewardLockedAt', need)}</small>}
+          </label>;
+        })}</div>
       </fieldset>
       <fieldset disabled={busy} className="box-shelf"><legend>{t('roomToy')}</legend>
         <button className="box-choice" type="button" aria-pressed={room.box===true}

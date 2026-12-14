@@ -7,6 +7,7 @@ import { adoptSignatureRoster } from './signature-roster';
 import { changeAgenda, dismissOccurrence, emptyAgenda, ringDue } from '../contracts/agenda';
 import { activeFive } from '../contracts/high-five';
 import { defaultRoom } from '../contracts/room';
+import { accessoryLevel, cushionLevel, levelOf } from '../contracts/levels';
 import { mouseUnlockXp, portraitOf, remember, withFinishedFocus } from '../contracts/keepsakes';
 import { t } from '../i18n';
 import { changeTimer, patrolDelay } from '../contracts/timer';
@@ -280,6 +281,9 @@ export function createStateWriter(storage: LocalState) {
           const { id, look, movement, name, sizePx, accessories } = command.payload, pet = stored.imagePets?.[id];
           if (!pet) return conflict();
           if (accessories && pet.animation) return failure('VALIDATION_ERROR', t('hatStillOnly'));
+          // 레벨 보상 장식은 그 친구가 레벨에 닿은 뒤에만 새로 걸 수 있다.
+          const locked = Object.values(accessories ?? {}).find(piece => piece && accessoryLevel(piece.kind) > levelOf(pet.care.xp));
+          if (locked) return failure('VALIDATION_ERROR', t('rewardLocked', accessoryLevel(locked.kind)));
           const updated = {
             ...pet, name: name ?? pet.name, ...(look && { look }),
             companion: { ...pet.companion, movement: movement ?? pet.companion.movement,
@@ -349,7 +353,11 @@ export function createStateWriter(storage: LocalState) {
             if (picture !== null && !base.memories?.some(c => c.speciesId === speciesId && c.kind === picture)) return conflict();
             next = { ...room, picture };
           } else if ('box' in command.payload) next = { ...room, box: command.payload.box };
-          else next = { ...room, cushion: command.payload.cushion };
+          else {
+            const need = cushionLevel(command.payload.cushion);
+            if (need > levelOf(projectCompanion(stored, speciesId).care.xp)) return failure('VALIDATION_ERROR', t('rewardLocked', need));
+            next = { ...room, cushion: command.payload.cushion };
+          }
           base = { ...base, rooms: { ...base.rooms, [speciesId]: next } };
           break;
         }

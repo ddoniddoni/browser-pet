@@ -1807,5 +1807,100 @@
   },
   "roomAtticNewYear": {
     "message": "El ático de Año Nuevo"
+  },
+  "daisyCrown": {
+    "message": "Corona de margaritas"
+  },
+  "plaidBowtie": {
+    "message": "Pajarita de cuadros"
+  },
+  "partyHat": {
+    "message": "Gorro de fiesta"
+  },
+  "goldCrown": {
+    "message": "Corona dorada"
+  },
+  "roomStrawberry": {
+    "message": "Cojín de fresas"
+  },
+  "roomCloud": {
+    "message": "Cojín de nubes"
+  },
+  "roomRainbow": {
+    "message": "Cojín arcoíris"
+  },
+  "rewardMouse": {
+    "message": "Ratón de cuerda"
+  },
+  "rewardLevel": {
+    "message": "Nv. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLockedAt": {
+    "message": "Se abre en el Nv. $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardLocked": {
+    "message": "Esta recompensa aún no está disponible. Se abre cuando este amigo llegue al Nv. $value$.",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelProgressLabel": {
+    "message": "Progreso hasta el siguiente nivel"
+  },
+  "levelNext": {
+    "message": "Próxima recompensa: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelXpLeft": {
+    "message": "(faltan $value$ XP)",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "levelMax": {
+    "message": "Ya abriste todas las recompensas. ¡Gracias por tanto cariño!"
+  },
+  "rewardLadder": {
+    "message": "Recompensas por nivel"
+  },
+  "rewardOpen": {
+    "message": "Abierta"
+  },
+  "rewardClosed": {
+    "message": "Bloqueada"
+  },
+  "levelUp": {
+    "message": "¡Nivel $value$ alcanzado!",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "rewardNew": {
+    "message": "Nueva recompensa: $value$",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
   }
 }
